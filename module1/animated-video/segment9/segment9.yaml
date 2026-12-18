@@ -1,0 +1,749 @@
+profile: maia
+motif: model
+module: Foundations and Prompting for Agents
+segment: 9
+title: Tiers and Prices
+description: Choosing a model tier on capability, cost and speed, pricing one real workload, and knowing when a smaller model is enough.
+topic: 'Choosing models: capability, cost and speed; when a smaller model is enough'
+learning_outcomes:
+- Pick a model tier, effort level and token surface for a prompt or agent, and justify the choice on accuracy, cost and speed (this segment covers the tier and the price; supported by all three briefs)
+voice_notes:
+- Conversational pace, a host thinking aloud with a colleague. Plain sentences, no rush.
+- '"Claude" is read "clawd". "Fable" is read "fay bull", "Opus" is read "oh pus", "Haiku" is read "high koo". "Sonnet" is the ordinary word. "FrugalGPT" is read "frugal G P T", "GPT-4" is read "G P T four",
+  "BCG" is read "B C G".'
+- Model versions are read as spoken numbers, "Claude Opus five point five". Prices in words, "eight dollars", "ten cents". Percentages and counts in words.
+pronounce:
+  Claude: clawd
+  Fable: fay bull
+  Opus: oh pus
+  Haiku: high koo
+  FrugalGPT: frugal G P T
+  GPT-4: G P T four
+  BCG: B C G
+slides:
+- layout: cover
+  title: Tiers and Prices
+  tagline: Which model is enough for sorting tickets?
+  idea: Tickets drop into two trays, billing and shipping, while a large bill arrives beside them; the question lands
+  labels:
+  - Sorted tickets
+  - The bill
+  - Which model?
+  narration: We saved the prompt, and the reason for every change sits beside it, so the next question is which model should read it. Picture a support lead who sends ten thousand tickets a month to a frontier
+    model at its highest effort, when all it has to do is sort each ticket into billing or shipping. That is like paying a senior trial attorney eight hundred dollars an hour to sort the office mail. The
+    attorney will sort it correctly, and so would anyone else in the building. The difference shows up on the invoice, and in the wait for every answer. Nobody notices in the first week, because the sorting
+    works. People notice when the bill arrives, and by then the habit has set. Choosing the model is a decision with a price attached, and someone on the team makes it whether they mean to or not. So how
+    do we find the model that is enough for the job, without paying for one that is far more than enough?
+  sources:
+  - claim: Sending a frontier model at maximum effort to sort emails into billing or shipping is like paying a senior trial attorney $800 an hour to sort office mail; up to 80 times more per token
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/about-claude/pricing
+    date: 2026-12-15
+  - claim: The ten thousand tickets a month is an illustrative workload to picture, not a reported case
+    refs:
+    - research-brief-gemini
+  cues:
+  - text: We saved the prompt, and the reason for every change sits beside it,
+    beat: A Saved prompt card with a Reason for change chip appears
+  - text: so the next question is which model should read it.
+    beat: A bot with a question mark appears; a dotted path joins prompt and bot
+  - text: Picture a support lead who sends ten thousand tickets a month
+    beat: The prompt fades; a stack of tickets appears at the left
+  - text: to a frontier model at its highest effort,
+    beat: A bot labelled Frontier model appears; tickets fly into it
+  - text: when all it has to do is sort each ticket into billing or shipping.
+    beat: Two trays, Billing and Shipping, appear; tickets fly into them
+  - text: That is like paying a senior trial attorney
+    beat: A person labelled Senior trial attorney appears below the bot
+  - text: eight hundred dollars an hour to sort the office mail.
+    beat: A price pill, $800 an hour, appears beside the attorney
+  - text: The attorney will sort it correctly,
+    beat: Green checks land on both trays; Sorted tickets appears
+  - text: and so would anyone else in the building.
+    beat: A second, plainer person appears labelled Anyone else
+  - text: The difference shows up on the invoice,
+    beat: An invoice card labelled The bill arrives at the right
+  - text: and in the wait for every answer.
+    beat: A clock labelled The wait appears under the invoice
+  - text: Nobody notices in the first week, because the sorting works.
+    beat: The trays glow; the invoice stays quiet
+  - text: People notice when the bill arrives, and by then the habit has set.
+    beat: The invoice grows and a red warning badge lands on it
+  - text: Choosing the model is a decision with a price attached,
+    beat: The scene clears; one large bot appears with a Which model? label
+  - text: and someone on the team makes it whether they mean to or not.
+    beat: A person joins with a dotted link to the bot
+  - text: So how do we find the model that is enough for the job,
+    beat: A green check lands on the bot
+  - text: without paying for one that is far more than enough?
+    beat: A small bill tag appears beside the bot and the question holds
+- layout: agenda
+  title: What this segment covers
+  tagline: Five questions, in the order the answers build
+  idea: Five numbered chips appear as each item is spoken; the first chip shows three term pills
+  labels:
+  - Define three terms
+  - Compare four tiers
+  - Price one month
+  - Start small or strong
+  - When smaller is enough
+  bullets:
+  - Define model tier, list price and latency.
+  - Compare four tiers on price and speed.
+  - Price one monthly workload on each tier.
+  - Decide whether to start small or start strong.
+  - Decide when a smaller model is enough.
+  narration: 'So that question breaks into five smaller ones, and we take them in the order each answer builds on the last. First we define three terms the rest depends on: model tier, list price and latency.
+    Then we compare four tiers on price and speed, and price one month of the ticket workload on each of them. After that we choose the unit to compare models by, and settle whether to start small or start
+    strong, since sensible teams argue for both. Last, we ask when a smaller model is enough. That question sits behind the whole segment.'
+  cues:
+  - text: So that question breaks into five smaller ones,
+    beat: Five numbered circles appear down the left
+  - text: and we take them in the order each answer builds on the last.
+    beat: A dotted line draws down through the circles
+  - text: 'First we define three terms the rest depends on:'
+    beat: Item one appears beside its circle
+  - text: model tier, list price and latency.
+    beat: Three term pills appear one by one beside item one
+  - text: Then we compare four tiers on price and speed,
+    beat: Item two appears
+  - text: and price one month of the ticket workload on each of them.
+    beat: Item three appears
+  - text: After that we choose the unit to compare models by,
+    beat: Circle three stays lit; item three glows
+  - text: and settle whether to start small or start strong,
+    beat: Item four appears
+  - text: since sensible teams argue for both.
+    beat: Item four lights
+  - text: Last, we ask when a smaller model is enough.
+    beat: Item five appears
+  - text: That question sits behind the whole segment.
+    beat: All five items stay lit; item five glows
+- layout: definition
+  title: Tier, price and speed
+  tagline: Three words that decide which model we pick
+  idea: Three term pills, each with an example object; four size classes, a price tag per million tokens, and a stopwatch
+  labels:
+  - Model tier
+  - List price
+  - Latency
+  - Small to frontier
+  - Per million tokens
+  - Time to answer
+  narration: Before we choose, we need three words we can use without squinting. Take the ticket sorter again, and suppose the vendor offers four models for it, from a small, quick one up to a very large,
+    slow one. Those four size classes are what we call model tiers, so a model tier is a class of model that trades capability for price and speed. Each tier costs something, and the vendor publishes the
+    rate. That published rate is the list price, quoted in dollars per million tokens, with the tokens going in priced apart from the tokens coming out. A token is a small chunk of text, a little shorter
+    than a word. Then there is the clock. The time from sending the ticket to getting the answer is latency, and for a support queue with a customer waiting, it matters as much as the bill. Can one of the
+    three decide the choice alone? Each can be bought with the others, so the three move together, and the rest of this segment is about the exchange rate.
+  sources:
+  - claim: Choosing a model balances accuracy (capability), cost and latency (speed); providers offer tiers from large models for hardest tasks to smaller ones
+    refs:
+    - research-brief-openai
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/models/overview
+    date: 2026-12-15
+  - claim: Learn the tiers (small, middle, top, frontier) rather than the names
+    refs:
+    - prompt-template-seed
+  - claim: Input tokens and output tokens are billed at separate rates, per million tokens
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/about-claude/pricing
+    date: 2026-12-15
+  cues:
+  - text: Before we choose, we need three words we can use without squinting.
+    beat: Three empty cards appear
+  - text: Take the ticket sorter again,
+    beat: A ticket icon appears in the first card
+  - text: and suppose the vendor offers four models for it,
+    beat: Four bars of rising height appear one by one
+  - text: from a small, quick one up to a very large, slow one.
+    beat: The label Small to frontier appears under the bars
+  - text: Those four size classes are what we call model tiers,
+    beat: The term pill Model tier appears
+  - text: so a model tier is a class of model
+    beat: The four bars light in turn
+  - text: that trades capability for price and speed.
+    beat: The tallest bar glows
+  - text: Each tier costs something, and the vendor publishes the rate.
+    beat: A price tag with In and Out rows appears in the second card
+  - text: That published rate is the list price,
+    beat: The term pill List price appears
+  - text: quoted in dollars per million tokens,
+    beat: The label Per million tokens appears
+  - text: with the tokens going in priced apart from the tokens coming out.
+    beat: The In bar and the longer Out bar draw
+  - text: A token is a small chunk of text, a little shorter than a word.
+    beat: Five small token chips appear under the tag
+  - text: Then there is the clock.
+    beat: A stopwatch appears in the third card
+  - text: The time from sending the ticket to getting the answer is latency,
+    beat: The term pill Latency and the label Time to answer appear
+  - text: and for a support queue with a customer waiting,
+    beat: A fast bot appears beside the stopwatch; the hand sweeps
+  - text: it matters as much as the bill.
+    beat: The stopwatch and the price tag pulse together
+  - text: Can one of the three decide the choice alone?
+    beat: The three cards dim a little
+  - text: Each can be bought with the others, so the three move together,
+    beat: Dotted links join the three term pills
+  - text: and the rest of this segment is about the exchange rate.
+    beat: The three term pills pulse
+- layout: comparison
+  title: Four tiers on one price list
+  tagline: Each step down costs less and answers faster
+  idea: Four rows build one per line, frontier to small; each shows model, price in and out, and a speed bar that lengthens down the list
+  labels:
+  - Frontier
+  - Claude Fable 5.2
+  - $8 in, $40 out
+  - Top
+  - Claude Opus 5.5
+  - $4 in, $20 out
+  - Middle
+  - Claude Sonnet 5.5
+  - $2 in, $10 out
+  - Small
+  - Claude Haiku 5.5
+  - $0.10 in, $0.50 out
+  narration: Now we can read an actual price list. Anthropic's frontier model, Claude Fable five point two, costs eight dollars per million tokens going in and forty coming out, and Anthropic points it
+    at demanding reasoning and long agentic work. One tier down, Claude Opus five point five takes four dollars in and twenty out, and Anthropic aims it at long-running coding and knowledge work. The middle
+    tier is Claude Sonnet five point five, at two dollars in and ten out, which Anthropic calls the best combination of speed and intelligence. The small tier is Claude Haiku five point five, from ten cents
+    in and fifty cents out, and it is the fastest of the four. Speed rises as the price falls, so every step down shortens the wait as well as the bill. Why learn the tiers when we could learn the names?
+    Names change every few months. Vendors retire models and rename levels, and OpenAI and Google sell the same four-step shape under other labels. So we keep the tiers in our heads, small, middle, top
+    and frontier, and look the names up when we need them.
+  sources:
+  - claim: Claude Fable 5.2 $8 input / $40 output per million tokens, moderate speed, demanding reasoning and long-horizon agentic work
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/models/overview
+    date: 2026-12-15
+    contradiction: The OpenAI brief lists Fable at about $10 / $50, Opus about $5 / $25, Sonnet about $3 / $15 and Haiku about $1 / $5 per million tokens.
+    side_taken: Used the Claude and Gemini briefs, which both cite the vendor's pricing page with the same figures; the OpenAI brief gives approximate values and mixes per-thousand and per-million units.
+    monitor: true
+  - claim: Claude Opus 5.5 $4 / $20 (long-running agentic coding and knowledge work), Claude Sonnet 5.5 $2 / $10 ("best combination of speed and intelligence", fast), Claude Haiku 5.5 from $0.10 / $0.50
+      (fastest)
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/models/overview
+    date: 2026-12-15
+    monitor: true
+  - claim: OpenAI and Google sell the same four-step tier shape under other names (GPT-6.3 Astra to GPT-6 Luna; Gemini 4 Carbon to Gemini Flash)
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://developers.openai.com/api/docs/pricing
+    date: 2026-12-15
+  - claim: Expect the names to change; learn the tiers (small, middle, top, frontier) rather than the names
+    refs:
+    - prompt-template-seed
+  cues:
+  - text: Now we can read an actual price list.
+    beat: Four empty rows appear one under another
+  - text: Anthropic's frontier model, Claude Fable five point two,
+    beat: Row one gets its Frontier pill and its model name
+  - text: costs eight dollars per million tokens going in and forty coming out,
+    beat: Row one shows $8 in, $40 out
+  - text: and Anthropic points it at demanding reasoning and long agentic work.
+    beat: Row one glows
+  - text: One tier down,
+    beat: Row two gets its Top pill
+  - text: Claude Opus five point five takes four dollars in and twenty out,
+    beat: Row two shows its model name and $4 in, $20 out
+  - text: and Anthropic aims it at long-running coding and knowledge work.
+    beat: Row two glows
+  - text: The middle tier is Claude Sonnet five point five,
+    beat: Row three gets its Middle pill and its model name
+  - text: at two dollars in and ten out,
+    beat: Row three shows $2 in, $10 out
+  - text: which Anthropic calls the best combination of speed and intelligence.
+    beat: Row three glows
+  - text: The small tier is Claude Haiku five point five,
+    beat: Row four gets its Small pill and its model name
+  - text: from ten cents in and fifty cents out,
+    beat: Row four shows $0.10 in, $0.50 out
+  - text: and it is the fastest of the four.
+    beat: Row four's speed bar fills fully; the Speed heading appears
+  - text: Speed rises as the price falls,
+    beat: The speed bars of rows three, two and one fill, shorter each time
+  - text: so every step down shortens the wait as well as the bill.
+    beat: A downward arrow labelled Cheaper, faster appears
+  - text: Why learn the tiers when we could learn the names?
+    beat: The model names fade out; the tier pills remain
+  - text: Names change every few months.
+    beat: A warning badge and the label Names change appear
+  - text: Vendors retire models and rename levels,
+    beat: The warning badge pulses
+  - text: and OpenAI and Google sell the same four-step shape
+    beat: The four rows brighten as one set
+  - text: under other labels.
+    beat: The tier pills pulse
+  - text: So we keep the tiers in our heads, small, middle, top and frontier,
+    beat: The four tier pills light from small up to frontier
+  - text: and look the names up when we need them.
+    beat: The tier pills stay lit
+- layout: number
+  title: Output costs more
+  tagline: The frontier tier charges eighty times the small tier
+  idea: The figure 80 times counts up between two bars, frontier output at $40 and small output at $0.50
+  labels:
+  - 80 times
+  - Frontier output
+  - Small output
+  narration: 'That price list has a gap of eighty times between its ends, and it hides in the half of the bill most of us forget to read. Every call bills the tokens going in and the tokens coming out at
+    different rates. Output costs five times what input costs, on every tier we just saw, and the hidden thinking a reasoning model does before it answers counts as output. So the model bills the higher
+    rate for every word of that thinking. On the frontier tier, a million output tokens cost forty dollars. On the small tier, the same million cost fifty cents. Forty dollars divided by fifty cents is
+    eighty. Does the gap shrink if we only look at input? Eight dollars against ten cents is eighty again, and Anthropic and OpenAI both price their tiers this way. For a lead planning a budget, the sentence
+    to carry is short: the frontier tier costs eighty times the small tier per token, so we should be sure the job needs it.'
+  sources:
+  - claim: Output tokens on the top tier cost 80 times those of the bottom tier at both vendors ($40 against $0.50)
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/models/overview
+    date: 2026-12-15
+    monitor: true
+  - claim: Thinking tokens are billed at the output rate, 5 times the input rate across every major tier; input $8 against $0.10 is also 80 times
+    refs:
+    - research-brief-gemini
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/about-claude/pricing
+    date: 2026-12-15
+    monitor: true
+  cues:
+  - text: That price list has a gap of eighty times between its ends,
+    beat: A bill card appears with empty Input and Output rows
+  - text: and it hides in the half of the bill most of us forget to read.
+    beat: The Output row glows
+  - text: Every call bills the tokens going in
+    beat: A short Input tokens bar draws
+  - text: and the tokens coming out at different rates.
+    beat: A longer Output tokens bar draws
+  - text: Output costs five times what input costs, on every tier we just saw,
+    beat: A pill, 5 times, appears between the bars
+  - text: and the hidden thinking a reasoning model does
+    beat: A Hidden thinking chip appears beside the Output bar
+  - text: before it answers counts as output.
+    beat: The chip joins the Output bar
+  - text: So the model bills the higher rate for every word of that thinking.
+    beat: The Output bar glows and pulses
+  - text: On the frontier tier, a million output tokens cost forty dollars.
+    beat: The bill clears; the long Frontier output bar draws with $40
+  - text: On the small tier, the same million cost fifty cents.
+    beat: The tiny Small output bar draws with $0.50
+  - text: Forty dollars divided by fifty cents is eighty.
+    beat: The figure 80 times counts up above the bars
+  - text: Does the gap shrink if we only look at input?
+    beat: The output bars fade out
+  - text: Eight dollars against ten cents is eighty again,
+    beat: Input bars, $8 and $0.10, appear with the same ratio; the figure pulses
+  - text: and Anthropic and OpenAI both price their tiers this way.
+    beat: Two vendor pills, Anthropic and OpenAI, appear
+  - text: 'For a lead planning a budget, the sentence to carry is short:'
+    beat: The vendor pills fade out; an empty takeaway tile appears
+  - text: the frontier tier costs eighty times the small tier per token,
+    beat: The takeaway sentence appears in the tile
+  - text: so we should be sure the job needs it.
+    beat: The tile and the figure pulse
+- layout: process
+  title: One month, three tiers
+  tagline: Ten thousand tickets, priced on each tier
+  idea: A stack of 10,000 tickets travels a dotted path through three tier stations; a bill tag appears at each
+  labels:
+  - 10,000 tickets
+  - Small tier
+  - Top tier
+  - Frontier tier
+  narration: Now we can price the support lead's whole month. Picture ten thousand tickets, each one carrying about fifteen hundred tokens of ticket and instructions going in, with about four hundred tokens
+    written back. Multiplied out, that is fifteen million tokens in and four million out. On the small tier, the input costs a dollar fifty and the output costs two dollars, so the month comes to three
+    dollars fifty. On the top tier, Claude Opus five point five, the input costs sixty dollars and the output eighty, which makes one hundred forty. On the frontier tier, the input costs one hundred twenty
+    dollars and the output one hundred sixty, for two hundred eighty. The tickets are the same, the prompt is the same, and so are the two piles. The same month of work costs eighty times more on the frontier
+    tier. These are list prices before retries and thinking tokens, so a real bill runs higher on every tier. The ratio between them still holds, and it is the part to remember. Prices like these change
+    every few months.
+  sources:
+  - claim: 10,000 tickets a month at 1,500 input and 400 output tokens each (15M in, 4M out); small tier $1.50 + $2.00 = $3.50, Opus $60 + $80 = $140, frontier $120 + $160 = $280; an 80-fold difference
+      before retries or thinking tokens
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/about-claude/pricing
+    date: 2026-12-15
+    monitor: true
+  cues:
+  - text: Now we can price the support lead's whole month.
+    beat: A stack of tickets appears at the left
+  - text: Picture ten thousand tickets,
+    beat: The label 10,000 tickets appears
+  - text: each one carrying about fifteen hundred tokens of ticket
+    beat: A pill reading 1,500 in appears under the stack
+  - text: and instructions going in,
+    beat: The In pill glows
+  - text: with about four hundred tokens written back.
+    beat: A pill reading 400 out appears
+  - text: Multiplied out,
+    beat: A dotted path draws to the right
+  - text: that is fifteen million tokens in and four million out.
+    beat: The pills change to 15M in and 4M out
+  - text: On the small tier, the input costs a dollar fifty
+    beat: The Small tier station appears; a marker travels to it; a $1.50 in pill appears
+  - text: and the output costs two dollars,
+    beat: A $2.00 out pill appears
+  - text: so the month comes to three dollars fifty.
+    beat: A $3.50 a month tag appears
+  - text: On the top tier, Claude Opus five point five,
+    beat: The Top tier station appears; the marker travels to it
+  - text: the input costs sixty dollars and the output eighty,
+    beat: The $60 in and $80 out pills appear
+  - text: which makes one hundred forty.
+    beat: A $140 a month tag appears
+  - text: On the frontier tier, the input costs one hundred twenty dollars
+    beat: The Frontier tier station appears; the marker travels; $120 in appears
+  - text: and the output one hundred sixty, for two hundred eighty.
+    beat: The $160 out pill and the $280 a month tag appear
+  - text: The tickets are the same, the prompt is the same,
+    beat: The stack glows
+  - text: and so are the two piles.
+    beat: The stack glows again
+  - text: The same month of work costs eighty times more on the frontier tier.
+    beat: A takeaway tile appears at the bottom
+  - text: These are list prices before retries and thinking tokens,
+    beat: A warning badge appears beside the totals
+  - text: so a real bill runs higher on every tier.
+    beat: The three totals pulse
+  - text: The ratio between them still holds, and it is the part to remember.
+    beat: The takeaway tile pulses
+  - text: Prices like these change every few months.
+    beat: The tile and the note hold
+- layout: comparison
+  title: Price per finished task
+  tagline: A cheap token can still make an expensive task
+  idea: Two bills face each other; the cheap model's per-token price is small but three runs and a human fix stack its cost above the one-run model's
+  labels:
+  - Per token
+  - Per completed task
+  - Three runs
+  - Human fix
+  narration: A price per token is only half a price, though. The work still has to get finished. Say a cheap model misses the ticket's second question, so we run it again, and a third time, and then a teammate
+    fixes the reply by hand. That is three runs and a human fix. The expensive model answers in one run and nobody touches it. Which one cost more? Add up the three runs and the teammate's time, and the
+    cheap model often does. OpenAI's guide to building agents warns that a cheap model that retries five times or fails its tool calls can cost more than a middle-tier model that finishes cleanly on the
+    first turn. Anthropic's cost guidance and OpenAI's own token help page say the same thing in their own words. So we compare models on cost per completed task, and we keep cost per token for the price
+    list. Completed here means the output passed the checks we wrote for it, which is why the checks come before the comparison.
+  sources:
+  - claim: Compare models on cost per completed task, not cost per token; a cheap model that needs three runs and a human repair costs more than an expensive model that gets it right once
+    refs:
+    - prompt-template-seed
+  - claim: A cheap model that retries five times or fails tool calls can cost more than a mid-tier model that finishes cleanly on turn one (OpenAI's practical guide to building agents)
+    refs:
+    - research-brief-gemini
+    url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+    date: 2026-12-15
+  - claim: OpenAI's token help page says a lower price per million tokens does not necessarily produce a lower total cost; Anthropic's cost guide says to compare per completed task
+    refs:
+    - prompt-template-seed
+  cues:
+  - text: A price per token is only half a price, though.
+    beat: Two cards appear, Cheap model and Expensive model, each with a price tag; the label Per token appears
+  - text: The work still has to get finished.
+    beat: Per token crossfades to Per completed task
+  - text: Say a cheap model misses the ticket's second question,
+    beat: The first run block lands in the cheap card with a warning badge
+  - text: so we run it again, and a third time,
+    beat: Run blocks two and three stack up; the label Three runs appears
+  - text: and then a teammate fixes the reply by hand.
+    beat: A taller Human fix block stacks on top
+  - text: That is three runs and a human fix.
+    beat: The whole cheap stack glows
+  - text: The expensive model answers in one run and nobody touches it.
+    beat: One block labelled One run appears in the other card with a green check
+  - text: Which one cost more?
+    beat: A dotted level line from the one-run block crosses the cheap stack
+  - text: Add up the three runs and the teammate's time,
+    beat: The cheap stack's top is outlined above the level line
+  - text: and the cheap model often does.
+    beat: A warning badge lands on the cheap stack
+  - text: OpenAI's guide to building agents warns that a cheap model
+    beat: A document card, OpenAI agent guide, appears at the bottom
+  - text: that retries five times or fails its tool calls can cost more
+    beat: The cheap stack pulses
+  - text: than a middle-tier model that finishes cleanly on the first turn.
+    beat: The one-run block pulses
+  - text: Anthropic's cost guidance and OpenAI's own token help page
+    beat: The guide card is replaced by two cards, Anthropic cost guide and OpenAI token help
+  - text: say the same thing in their own words.
+    beat: Both cards glow
+  - text: So we compare models on cost per completed task,
+    beat: The Per completed task label lights; the expensive card is outlined
+  - text: and we keep cost per token for the price list.
+    beat: The Per token label dims
+  - text: Completed here means the output passed the checks we wrote for it,
+    beat: A green check lands on the One run block
+  - text: which is why the checks come before the comparison.
+    beat: The check and the block pulse
+- layout: comparison
+  title: Two ways to start
+  tagline: Start small and climb, or start strong and step down
+  idea: Two paths face each other; a bot on the small tier upgrades where tests show a gap, a bot on a strong tier steps down where tests still pass; a tile joins them
+  labels:
+  - Start small
+  - Start strong
+  - Routine work
+  - Goals
+  narration: 'With cost counted per finished task, the next choice is where to begin. Anthropic describes an efficiency-first path: start on the small tier, test, and upgrade only where the tests show a
+    gap. OpenAI describes the reverse sequence: reach the accuracy target with the strongest model first, then swap in smaller ones, step by step, wherever the tests keep passing. Tests here mean a test
+    set, a fixed list of cases with known correct answers. Both paths end in the same place, a cheaper model that still passes, and they differ in what a mistake costs on the way. A task like sorting a
+    ticket has criteria we can check at a glance, so a cheap attempt costs one glance if it fails. A goal, like an agent working for an hour, may only fail at the end of that hour, and by then the cheap
+    attempt has cost us the hour. So tasks start in the middle tier, with the small tier getting its turn once the tests pass, and goals start at the top. Which path suits a team depends on which mistake
+    it can afford.'
+  sources:
+  - claim: Anthropic describes an efficiency-first path, start with Claude Haiku 5.5, test, and "Upgrade only if necessary"
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model
+    date: 2026-12-15
+  - claim: OpenAI's pragmatic sequence is to set up evals, hit the accuracy target with the strongest model first, then replace larger models with smaller ones step by step wherever evals continue to pass
+    refs:
+    - research-brief-gemini
+    url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+    date: 2026-12-15
+  - claim: Tasks start in the middle tier and goals start at the top, because a task's failure costs one glance and a goal's failure may surface only after an hour of agent time
+    refs:
+    - prompt-template-seed
+  cues:
+  - text: With cost counted per finished task,
+    beat: Two cards appear, each with a four-step staircase
+  - text: the next choice is where to begin.
+    beat: The cards hold; the staircases brighten
+  - text: 'Anthropic describes an efficiency-first path:'
+    beat: The pill Start small appears; a bot marker stands on the lowest step
+  - text: start on the small tier, test, and upgrade
+    beat: The marker pulses on the lowest step
+  - text: only where the tests show a gap.
+    beat: A warning badge lands on the low step; the marker climbs one step
+  - text: 'OpenAI describes the reverse sequence: reach the accuracy target'
+    beat: The pill Start strong appears; a bot marker stands on the highest step
+  - text: with the strongest model first, then swap in smaller ones,
+    beat: The marker steps down one step
+  - text: step by step, wherever the tests keep passing.
+    beat: The marker steps down again
+  - text: Tests here mean a test set,
+    beat: A document labelled Test set appears between the cards
+  - text: a fixed list of cases with known correct answers.
+    beat: The test set glows
+  - text: Both paths end in the same place, a cheaper model that still passes,
+    beat: Both markers rest on the same step with green checks
+  - text: and they differ in what a mistake costs on the way.
+    beat: A dotted link joins the two markers
+  - text: A task like sorting a ticket has criteria we can check at a glance,
+    beat: The tag Routine work appears on the left card
+  - text: so a cheap attempt costs one glance if it fails.
+    beat: The tag pulses
+  - text: A goal, like an agent working for an hour,
+    beat: The tag Goals appears on the right card
+  - text: may only fail at the end of that hour,
+    beat: The Goals tag pulses
+  - text: and by then the cheap attempt has cost us the hour.
+    beat: A warning badge lands on the Goals tag
+  - text: So tasks start in the middle tier,
+    beat: A takeaway tile appears at the bottom
+  - text: with the small tier getting its turn once the tests pass,
+    beat: The left staircase pulses
+  - text: and goals start at the top.
+    beat: The right staircase pulses
+  - text: Which path suits a team depends on which mistake it can afford.
+    beat: Both staircases and the tile hold lit
+- layout: process
+  title: Routing by difficulty
+  tagline: Easy items go to the small tier; failures climb
+  idea: 50,000 archived PDFs flow to the small tier on batch pricing, a schema check follows, passes are filed and only failures climb to a stronger tier
+  labels:
+  - Easy items
+  - Small tier
+  - Schema check
+  - Stronger tier
+  - Batch halves rates
+  narration: Starting small works best when the work arrives as a mix, so we look at a job where it does. Picture a data team with fifty thousand archived PDFs, where the task is to pull a few structured
+    fields out of each one overnight. Nothing about the job is urgent, so it can use batch pricing, where the vendor runs the requests later and halves the rates. The small tier reads every file. Then a
+    schema check, a rule saying which fields must exist and what type each one is, looks at every result. Files that pass go straight into the archive, and only the files that fail go on to a stronger tier.
+    Is that safe? It is as safe as the check is strict. The check decides which files ever reach a stronger model. Anthropic lists routing easy questions to smaller models and hard ones to capable models
+    as a documented pattern. One research team's paper, FrugalGPT, matched GPT-4 accuracy with up to ninety-eight percent lower cost, by sending queries to cheaper models first and escalating only when
+    confidence was low.
+  sources:
+  - claim: An overnight job extracting structured fields from 50,000 archived PDFs runs on a small-tier model on asynchronous batch pricing (halving standard rates) and escalates only schema-check failures
+      to a stronger tier
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/about-claude/pricing
+    date: 2026-12-15
+    monitor: true
+  - claim: Routing easy questions to smaller models and hard ones to capable models is a documented workflow pattern
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: FrugalGPT matched GPT-4 accuracy with up to 98 percent lower cost by sending queries to cheaper models first and escalating on low confidence
+    refs:
+    - prompt-template-seed
+    url: https://arxiv.org/abs/2305.05176
+  cues:
+  - text: Starting small works best when the work arrives as a mix,
+    beat: A stack of PDFs, mixed in tint, appears at the left
+  - text: so we look at a job where it does.
+    beat: The stack holds and brightens
+  - text: Picture a data team with fifty thousand archived PDFs,
+    beat: The label 50,000 PDFs appears
+  - text: where the task is to pull a few structured fields
+    beat: Small field chips lift out of the top document
+  - text: out of each one overnight.
+    beat: A pill, Overnight, appears under the stack
+  - text: Nothing about the job is urgent, so it can use batch pricing,
+    beat: A pill, Batch halves rates, appears above the middle
+  - text: where the vendor runs the requests later and halves the rates.
+    beat: The pill glows
+  - text: The small tier reads every file.
+    beat: The Small tier bot appears; documents fly to it
+  - text: Then a schema check, a rule saying which fields must exist
+    beat: The Schema check card appears
+  - text: and what type each one is, looks at every result.
+    beat: Check lines tick inside the card
+  - text: Files that pass go straight into the archive,
+    beat: The Archive appears; documents fly to it with a green badge
+  - text: and only the files that fail go on to a stronger tier.
+    beat: A few documents fly to the Stronger tier bot with a warning badge
+  - text: Is that safe?
+    beat: The schema check card pulses
+  - text: It is as safe as the check is strict.
+    beat: The check card outline thickens
+  - text: The check decides which files ever reach a stronger model.
+    beat: The path to the stronger tier lights
+  - text: Anthropic lists routing easy questions to smaller models
+    beat: The small tier bot glows
+  - text: and hard ones to capable models as a documented pattern.
+    beat: The stronger tier bot glows
+  - text: One research team's paper, FrugalGPT, matched GPT-4 accuracy
+    beat: A paper card labelled FrugalGPT appears at the bottom
+  - text: with up to ninety-eight percent lower cost,
+    beat: The takeaway sentence appears on the card
+  - text: by sending queries to cheaper models first
+    beat: The small tier bot glows
+  - text: and escalating only when confidence was low.
+    beat: The stronger tier bot glows
+- layout: number
+  title: Where a bigger model stops helping
+  tagline: A stronger model still fails outside its reach
+  idea: The figure 19% counts up as a consultant document moves to a task just outside the model's reach
+  labels:
+  - 19%
+  - 758 consultants
+  - Outside its reach
+  narration: Routing sends hard work to a stronger model, which makes it tempting to think the strongest model solves anything we hand it. A field experiment says otherwise. Researchers at Harvard Business
+    School and Wharton gave seven hundred fifty-eight consultants at Boston Consulting Group realistic tasks to do with and without AI. On tasks inside the model's competence, AI raised quality and speed.
+    On one task built to sit just outside it, the consultants who used AI were nineteen percent less likely to reach the correct answer. The model sounded as sure as ever, and the consultants had no reason
+    to doubt it. A bigger model moves that edge a little, and past the edge it still produces fluent answers that are wrong. So how do we know when a smaller model is enough? Anthropic's advice is that
+    a smaller model is enough only when our own test set says so, and the same set tells us when a bigger one has earned its price. That is the evidence worth paying for, so the test cases come before the
+    model choice.
+  sources:
+  - claim: In the field experiment on 758 BCG knowledge workers, AI raised quality and speed on tasks inside the model's competence and made participants 19 percent less likely to produce a correct answer
+      on a task designed to sit just outside it
+    refs:
+    - prompt-template-seed
+    url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321
+    date: 2023
+  - claim: A smaller model is enough only when your own eval says so
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model
+    date: 2026-12-15
+  cues:
+  - text: Routing sends hard work to a stronger model,
+    beat: A dotted reach boundary appears with task documents inside
+  - text: which makes it tempting to think
+    beat: A large bot appears inside the boundary
+  - text: the strongest model solves anything we hand it.
+    beat: The bot glows
+  - text: A field experiment says otherwise.
+    beat: A person labelled 758 consultants appears at the left
+  - text: Researchers at Harvard Business School and Wharton
+    beat: A paper card, Field experiment, appears at the top
+  - text: gave seven hundred fifty-eight consultants at Boston Consulting Group
+    beat: A dotted link joins the consultants to the boundary
+  - text: realistic tasks to do with and without AI.
+    beat: The consultants' link pulses
+  - text: On tasks inside the model's competence, AI raised quality and speed.
+    beat: Green checks land on the inside tasks
+  - text: On one task built to sit just outside it,
+    beat: A task document appears outside the boundary, labelled Outside its reach
+  - text: the consultants who used AI were nineteen percent less likely
+    beat: The figure 19% counts up
+  - text: to reach the correct answer.
+    beat: A red stop badge lands on the outside task
+  - text: The model sounded as sure as ever,
+    beat: The bot pulses
+  - text: and the consultants had no reason to doubt it.
+    beat: The link pulses
+  - text: A bigger model moves that edge a little,
+    beat: The boundary grows slightly; the outside task stays outside
+  - text: and past the edge it still produces fluent answers that are wrong.
+    beat: The stop badge pulses
+  - text: So how do we know when a smaller model is enough?
+    beat: The scene clears; a Test set document appears at the centre
+  - text: Anthropic's advice is that a smaller model is enough
+    beat: A small bot appears at the left with a link to the test set
+  - text: only when our own test set says so,
+    beat: A green check lands on the small bot
+  - text: and the same set tells us when a bigger one has earned its price.
+    beat: A large bot appears at the right with a link to the test set
+  - text: That is the evidence worth paying for,
+    beat: A green check lands on the large bot
+  - text: so the test cases come before the model choice.
+    beat: The test set glows
+- layout: summary
+  title: What we established
+  tagline: Five points, in the order we met them
+  idea: Five points build one per line with the ticket stack as a small anchor, then all light for the closing tip
+  labels:
+  - Tiers trade capability for price
+  - Frontier output costs eighty times
+  - Compare cost per task
+  - Start small or strong
+  - Smaller is enough when tests say so
+  bullets:
+  - Tiers trade capability for price and speed.
+  - Frontier output costs eighty times small output.
+  - Compare cost per completed task.
+  - Start small or strong, then route down.
+  - Smaller is enough when our tests say so.
+  narration: So where have we got to? A model tier trades capability for price and speed. Frontier output costs eighty times small-tier output, and ten thousand tickets a month make that visible. We compare
+    models on cost per completed task. A cheap model that needs three runs and a human fix costs more than it looks. We start small or start strong depending on what a mistake costs, and we route the easy
+    items down. A smaller model is enough when our own test set says so. Before choosing, we price one month of our own workload on two tiers. That leaves how long a model should think and how many tokens
+    it may spend, which is where effort and tokens begin.
+  cues:
+  - text: So where have we got to?
+    beat: The ticket stack appears as a small anchor
+  - text: A model tier trades capability for price and speed.
+    beat: Point one appears
+  - text: Frontier output costs eighty times small-tier output,
+    beat: Point two appears
+  - text: and ten thousand tickets a month make that visible.
+    beat: Point two glows
+  - text: We compare models on cost per completed task.
+    beat: Point three appears
+  - text: A cheap model that needs three runs
+    beat: Point three glows
+  - text: and a human fix costs more than it looks.
+    beat: The anchor stack pulses
+  - text: We start small or start strong depending on what a mistake costs,
+    beat: Point four appears
+  - text: and we route the easy items down.
+    beat: Point four glows
+  - text: A smaller model is enough when our own test set says so.
+    beat: Point five appears
+  - text: Before choosing, we price one month of our own workload on two tiers.
+    beat: All five points light; two small bill tags appear by the stack
+  - text: That leaves how long a model should think
+    beat: The bill tags fade; a question mark appears by the stack
+  - text: and how many tokens it may spend,
+    beat: The question mark pulses
+  - text: which is where effort and tokens begin.
+    beat: All points hold lit

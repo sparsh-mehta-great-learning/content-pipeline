@@ -1,0 +1,34 @@
+points:
+- head: Yes or no lines
+  body: Each criterion ends in a yes or a no, checked in a minute.
+- head: Rule out known mistakes
+  body: Mistakes we have already seen are named and ruled out.
+- head: Self-check is a first pass
+  body: A fresh grader or a person audits what the agent says it checked.
+- head: Twenty cases first
+  body: Real failures become cases before the first feature ships.
+known: The delay notes
+unknown: Any agent we change
+cues:
+- text: A good criterion is a line that ends in a yes or a no,
+  show: p1
+- text: with the mistakes we have already seen ruled out by name.
+  show: p2
+- text: The agent's own check is a first pass, and a fresh grader audits it.
+  show: p3
+- text: And twenty cases from real failures come before the first feature.
+  show: p4
+- text: We built that set for the shipment delay notes,
+  show: known
+- text: and any agent we change can run against one.
+  show: unknown
+- text: Every feature now gets a score we can compare with last week's.
+  show: output
+module: Foundations and Prompting for Agents
+segment: 11
+video_title: Criteria and Test Sets
+pronounce:
+  Hamel Husain: hah mel hoo sane
+  SQL: sequel
+  JSON: Jason
+  Q3: Q three

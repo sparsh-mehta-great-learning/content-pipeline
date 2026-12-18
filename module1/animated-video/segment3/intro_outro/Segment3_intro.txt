@@ -1,0 +1,11 @@
+INTRO: When Tools Fail
+Format: speaker full screen, talking to camera. About 30 seconds (85 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A shipment agent asks the order system for a parcel on a slow afternoon. The request times out, the tool hands back an empty result, and the agent tells the customer the order doesn't exist.
+3. The easy way through: The fix sits inside the tool: every call returns a result, and every error says what to do. We rebuild that timeout so the agent reads it correctly.
+
+SCRIPT (as spoken)
+Hi everyone. A shipment agent asks the order system for a parcel, and the system is slow that afternoon. The request times out, the tool hands back an empty result, and the agent tells the customer the order doesn't exist. It shipped yesterday. One quiet failure, and the support team spends the afternoon apologising. The fix sits inside the tool. Every call returns a result, and every error says what to do about it. Once we rebuild that one timeout, the agent reads it correctly.

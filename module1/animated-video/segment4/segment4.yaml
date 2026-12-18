@@ -1,0 +1,743 @@
+profile: maia
+motif: shape
+module: Foundations and Prompting for Agents
+segment: 4
+title: Answers as Data
+topic: 'Structured outputs: schemas the next step can check; handling malformed output'
+learning_outcomes:
+- 'LO5: set up a project for a piece of their own work and specify a tool for the coding agent to build with its inputs, outputs, failure behaviour and structured output a script can check (supported by the Claude and Gemini briefs; partly by the OpenAI brief)'
+- 'LO8: write a short, concrete success criteria list and a test set before adding features; this segment gives the output check those depend on (supported by the Claude brief)'
+description: 'Structured output as data a script can check: the schema, what it removes, what our code still checks, malformed output, and what a schema cannot promise.'
+voice_notes:
+- Conversational pace, a host thinking aloud. Plain sentences, no rush.
+- JSON is read "jay son". Pydantic is read "pie dantic". Tam is read "Tam".
+- 'Numbers are spelled as spoken: one to four, seven, three weeks. No digits in the narration.'
+pronounce:
+  JSON: jay son
+  Pydantic: pie dantic
+slides:
+- layout: cover
+  title: Answers as Data
+  tagline: A friendly note in front of the data broke the import
+  idea: A reply document labelled "Sure! Here is the JSON you asked for:" slides toward an importer server; its data block is followed by a trailing note, the server turns red, and the question settles beneath
+  labels:
+  - Reply
+  - Importer
+  - Trailing note
+  - Usable?
+  narration: Consider a support team that triages tickets overnight with a model. A script asks a model for the category, the priority and whether a person must look, and an importer routes each ticket on the answer. That runs for three weeks. Then one morning the queue is empty and the importer log is full of errors. The model had replied, “Sure! Here is the JSON you asked for,” and then the data. After the data came a friendly note offering to adjust anything. A person reads that reply and shrugs. The importer reads it and stops at the wording, which is not part of the format. JSON, for anyone who has not met it, is a plain-text format for data, with named fields and values in a fixed shape. Every field we asked for was present, and the wrapping around them was wrong. Nothing downstream could tell until it failed, and by then a night of tickets had gone unrouted. So how does the next step know that an answer is usable before it acts on it?
+  cues:
+  - text: Consider a support team that triages tickets overnight with a model.
+    beat: An Importer server fades in at the right with its label
+  - text: A script asks a model for the category, the priority
+    beat: A Reply document fades in at the left
+  - text: and whether a person must look,
+    beat: The data block of the reply fills with three field rows
+  - text: and an importer routes each ticket on the answer.
+    beat: A dotted path draws from the reply to the importer; the importer lights with a green tick
+  - text: That runs for three weeks.
+    beat: A marker travels the path once, and the tick holds
+  - text: Then one morning the queue is empty
+    beat: The marker stops and the path dims
+  - text: and the importer log is full of errors.
+    beat: A yellow warning badge lands on the importer
+  - text: The model had replied, “Sure! Here is the JSON you asked for,”
+    beat: The sentence strip appears above the data block of the reply
+  - text: and then the data.
+    beat: The data block takes a blue outline
+  - text: After the data came a friendly note offering to adjust anything.
+    beat: The Trailing note strip appears under the data block, labelled
+  - text: A person reads that reply and shrugs.
+    beat: A small person appears below the reply with a green tick
+  - text: The importer reads it and stops at the wording,
+    beat: The reply slides toward the importer; the importer turns red
+  - text: which is not part of the format.
+    beat: The two text strips take a red outline; the data block stays blue
+  - text: JSON, for anyone who has not met it, is a plain-text format for data,
+    beat: A JSON pill lands on the data block
+  - text: with named fields and values in a fixed shape.
+    beat: The three field names and values light one by one
+  - text: Every field we asked for was present,
+    beat: Three green ticks mark the field rows
+  - text: and the wrapping around them was wrong.
+    beat: The strips above and below the data pulse red
+  - text: Nothing downstream could tell until it failed,
+    beat: The importer keeps its stop badge
+  - text: and by then a night of tickets had gone unrouted.
+    beat: A small stack of unrouted tickets appears beside the importer
+  - text: So how does the next step know that an answer is usable
+    beat: 'The question tile appears beneath: How does the next step know the answer is usable?'
+  - text: before it acts on it?
+    beat: A large Usable? label settles beside the importer
+  sources:
+  - claim: Free-form prose breaks the deterministic code that receives it; the answer needs a shape a script can check
+    refs:
+    - research-brief-gemini
+    - research-brief-openai
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+  - claim: A reply can look right and still fail to parse, or carry extra fields (the failure the importer hits)
+    refs:
+    - research-brief-openai
+  - claim: The overnight triage importer, the three weeks and the friendly note are an illustrative case to picture, not a reported event; category, priority and needs_human come from the triage example
+    refs:
+    - research-brief-claude
+- layout: agenda
+  title: What this segment covers
+  tagline: From a reply that broke an import to a check that holds
+  idea: Five numbered chips appear one per spoken item; the first chip carries three small pills for the terms it defines
+  labels:
+  - Define terms
+  - Compare
+  - Read a schema
+  - Handle failures
+  - Limits
+  bullets:
+  - Define structured output, schema, malformed output
+  - Compare JSON in words with structured output
+  - Read a schema the next step can check
+  - Handle refused, cut-off or invalid output
+  - What a schema checks, what it cannot
+  narration: 'So that question has a plain answer, and we take it in the order a careful engineer would ask it. First we name three terms: structured output, schema and malformed output. Then we compare asking for JSON in words with asking for it in a mode that holds the model to a format. Next we read a schema in code, and see what the format removes and what our own code still checks. After that we handle answers that arrive refused, cut off or invalid. Last comes what a schema can never promise, and where in the work the format belongs.'
+  cues:
+  - text: So that question has a plain answer,
+    beat: A thin dotted spine fades in down the left of the area
+  - text: and we take it in the order a careful engineer would ask it.
+    beat: The spine lights from top to bottom once
+  - text: 'First we name three terms:'
+    beat: Chip 1 appears with its text
+  - text: structured output, schema and malformed output.
+    beat: Three term pills appear one by one beneath chip 1
+  - text: Then we compare asking for JSON in words
+    beat: Chip 2 appears with its text
+  - text: with asking for it in a mode that holds the model to a format.
+    beat: Chip 2 pulses once
+  - text: Next we read a schema in code,
+    beat: Chip 3 appears with its text
+  - text: and see what the format removes and what our own code still checks.
+    beat: Chip 3 pulses once
+  - text: After that we handle answers that arrive refused, cut off or invalid.
+    beat: Chip 4 appears with its text
+  - text: Last comes what a schema can never promise,
+    beat: Chip 5 appears with its text
+  - text: and where in the work the format belongs.
+    beat: All five chips light together
+  sources: []
+- layout: definition
+  title: Three terms we will use
+  tagline: A fixed shape, a form that describes it, a reply that fails it
+  idea: 'Three pills, each with its own example object: structured output as a doc whose data sits in a fixed shape, schema as a form listing fields, types and required marks, malformed output as a doc with a broken bracket, a missing field and a wrong type; each term appears after its example'
+  labels:
+  - Structured output
+  - Schema
+  - Malformed output
+  narration: 'Now our triage step can show us three things, and each one needs a name before we go further. One reply arrives as data in a fixed shape, with nothing before it and nothing after it. The importer would accept that without complaint. We call that structured output. So structured output is the model’s answer arriving as data in a known shape, which lets a script check it. How does the script know the shape? Somebody wrote it down, as a form that lists every field, the type of each value and which fields are required. That form is a schema. Then there is the reply that broke the import: a bracket missing, a field absent and the priority written as the word urgent where a number belongs. That is what we call malformed output. A reply is malformed when it fails the shape the next step expects, through broken syntax, a missing field or a wrong type. So how do we get the first kind of reply from a model that likes to chat?'
+  cues:
+  - text: Now our triage step can show us three things,
+    beat: Three empty dotted slots fade in side by side
+  - text: and each one needs a name before we go further.
+    beat: The slots stay empty and one pulses
+  - text: One reply arrives as data in a fixed shape,
+    beat: In the first slot a reply appears with three field rows
+  - text: with nothing before it and nothing after it.
+    beat: The reply takes a blue outline and a green tick
+  - text: The importer would accept that without complaint.
+    beat: A small Importer icon appears beside the reply with a green tick
+  - text: We call that structured output.
+    beat: The term pill Structured output lands under the reply
+  - text: So structured output is the model’s answer arriving as data
+    beat: A short definition label starts under the pill
+  - text: in a known shape, which lets a script check it.
+    beat: 'The definition label completes: Data in a known shape'
+  - text: How does the script know the shape?
+    beat: In the second slot an empty form card appears with a header bar
+  - text: Somebody wrote it down, as a form that lists every field,
+    beat: Three field names appear down the form
+  - text: the type of each value and which fields are required.
+    beat: A type tag and a required mark appear on each form row
+  - text: That form is a schema.
+    beat: The term pill Schema lands under the form with its definition label
+  - text: 'Then there is the reply that broke the import: a bracket missing,'
+    beat: In the third slot a reply appears; its closing bracket is red and missing
+  - text: a field absent and the priority written as the word urgent
+    beat: A dashed empty row marks the absent field; the priority shows the word urgent
+  - text: where a number belongs.
+    beat: A red ring closes on the priority value
+  - text: That is what we call malformed output.
+    beat: The term pill Malformed output lands under the reply
+  - text: A reply is malformed when it fails the shape the next step expects,
+    beat: 'The definition label appears: Fails the expected shape; a thin line joins it to the schema'
+  - text: through broken syntax, a missing field or a wrong type.
+    beat: The bracket, the absent row and the word urgent flash red in turn
+  - text: So how do we get the first kind of reply
+    beat: The structured output column lights; the other two dim
+  - text: from a model that likes to chat?
+    beat: A small chat bubble appears beside the structured reply
+  sources:
+  - claim: Structured output means the model’s answer arrives as data in a known shape, so a script can check it
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+  - claim: Structured outputs remove invalid JSON syntax, missing required fields and inconsistent data types (the three faults of a malformed reply)
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    - research-brief-openai
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+  - claim: A schema is usually a typed model (Pydantic) or JSON Schema listing field names, types and required fields
+    refs:
+    - research-brief-gemini
+    - research-brief-openai
+    url: https://aistudio.google.com/docs/structured-output
+    date: '2026-12-15'
+- layout: comparison
+  title: Asking in words, or a locked form
+  tagline: The model follows the schema while it writes
+  idea: 'Two cards face each other: left an email request for invoice details whose reply adds a note or skips a field, right a locked web form that refuses a total typed as words; on the comparing line both light with the tag Structured Outputs, not JSON mode on the form'
+  labels:
+  - Asking in words
+  - Structured output
+  - Email request
+  - Locked form
+  narration: So asking politely for JSON is the quickest fix, and it works about as well as emailing a vendor for invoice details. Picture a finance team that sends that email. Most replies look fine. Some add a note, some skip a field, and one types the total as words. Each of those would stop an importer. That is asking in words, and nothing stops a reply from drifting. The alternative is a locked web form, which refuses to save when the total arrives as words where a number belongs. Structured output works like that form. The model has to follow the schema while it writes, so a reply that breaks the shape never appears. Does that settle it? Almost, because there is a second trap in the name. Many providers offer a JSON mode, which promises valid JSON and nothing about the fields. OpenAI’s documentation says both modes produce valid JSON, but only Structured Outputs keeps to the schema, and it recommends Structured Outputs whenever possible. So when we pick the setting, the name matters.
+  cues:
+  - text: So asking politely for JSON is the quickest fix,
+    beat: The left card appears with its head Asking in words
+  - text: and it works about as well as emailing a vendor for invoice details.
+    beat: The Email request document appears inside the left card
+  - text: Picture a finance team that sends that email.
+    beat: A request line and an envelope arrow go out from the email request
+  - text: Most replies look fine.
+    beat: A reply document returns with a green tick
+  - text: Some add a note, some skip a field, and one types the total as words.
+    beat: 'Three more replies stack: one with a note strip, one with a missing row, one with a total in words'
+  - text: Each of those would stop an importer.
+    beat: A small importer icon appears beside the stack with a red stop badge
+  - text: That is asking in words, and nothing stops a reply from drifting.
+    beat: A yellow warning badge lands on the stack
+  - text: The alternative is a locked web form,
+    beat: The right card appears with its head Structured output; the Locked form appears inside
+  - text: which refuses to save when the total arrives as words
+    beat: The word twenty is typed into the Total field of the form; a red stop badge appears
+  - text: where a number belongs.
+    beat: The word is struck out and a number slot highlights
+  - text: Structured output works like that form.
+    beat: The card head lights and a padlock appears on the form
+  - text: The model has to follow the schema while it writes,
+    beat: A thin dotted line runs from a schema chip into the form
+  - text: so a reply that breaks the shape never appears.
+    beat: A faded bad reply beside the form is crossed out
+  - text: Does that settle it?
+    beat: A question mark appears between the two cards
+  - text: Almost, because there is a second trap in the name.
+    beat: Both cards light and a thin line joins them
+  - text: Many providers offer a JSON mode, which promises valid JSON
+    beat: A dim tag JSON mode appears on the form
+  - text: and nothing about the fields.
+    beat: The tag JSON mode takes a yellow warning badge
+  - text: OpenAI’s documentation says both modes produce valid JSON,
+    beat: 'Both tags light: JSON mode and Structured Outputs'
+  - text: but only Structured Outputs keeps to the schema,
+    beat: The tag Structured Outputs gets a green tick; JSON mode stays plain
+  - text: and it recommends Structured Outputs whenever possible.
+    beat: The tag Structured Outputs, not JSON mode settles on the form
+  - text: So when we pick the setting, the name matters.
+    beat: The tag holds; the cards stay lit
+  sources:
+  - claim: Asking for JSON in plain English against enabling structured output is the gap between asking a vendor to email invoice details and requiring a locked web form that refuses to save if the total is typed as words
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+  - claim: Structured-output APIs compile the schema into a grammar and mask tokens that would violate syntax, required keys or types, so the model is held to the schema while it writes
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+  - claim: 'OpenAI docs: structured outputs vs JSON mode, both ensure valid JSON, only Structured Outputs ensure schema adherence; always use Structured Outputs when possible'
+    refs:
+    - research-brief-openai
+    url: https://developers.openai.com/api/docs/guides/structured-outputs
+    date: '2026-12-15'
+- layout: excerpt
+  title: A schema in code
+  tagline: The contract, the model fills it, our code checks it
+  idea: A code panel of about thirteen lines shows the Triage schema (category, priority, needs_human), the parse call, a range check on priority in our code and a return of nothing on failure; callouts appear per line group as the voice reaches it
+  labels:
+  - The contract
+  - The model fills it
+  - Our own check
+  - Hand to a person
+  narration: 'Now writing the form for the triage step takes a few lines of Python. A class called Triage lists the three fields we want: a category as text, a priority as a whole number, and a flag for whether a person must look. That class is the contract, and Pydantic, a Python library for describing data, builds the schema from it. Next, one call sends the contract and the ticket to a small Claude model, and it returns an object already filled in. Is the priority safe to use at that point? Not yet, because a limit such as one to four may vanish before the schema reaches the model, so our own code checks the range after the call. And when anything goes wrong, whether a refusal, a truncated reply or a bad value, the function hands back nothing. The caller can then retry once and, if that fails, pass the ticket to a person. That is the whole step, and most of it is checking around the call.'
+  cues:
+  - text: Now writing the form for the triage step takes a few lines of Python.
+    beat: The code panel appears with all lines dim
+  - text: 'A class called Triage lists the three fields we want:'
+    beat: The class lines light; the callout The contract appears
+  - text: a category as text, a priority as a whole number,
+    beat: The category and priority lines pulse in turn
+  - text: and a flag for whether a person must look.
+    beat: The needs_human line pulses
+  - text: That class is the contract, and Pydantic, a Python library
+    beat: The class header line holds lit; a small Pydantic tag appears
+  - text: for describing data, builds the schema from it.
+    beat: A small schema chip slides from the class toward the call lines
+  - text: Next, one call sends the contract and the ticket
+    beat: The call lines light; the callout The model fills it replaces the first
+  - text: to a small Claude model, and it returns an object already filled in.
+    beat: The model id in the call line is outlined; the parsed output line lights
+  - text: Is the priority safe to use at that point?
+    beat: A question mark badge appears beside the range check
+  - text: Not yet, because a limit such as one to four
+    beat: The range check line lights; the callout Our own check appears
+  - text: may vanish before the schema reaches the model,
+    beat: A faded one-to-four limit on the priority line is struck out
+  - text: so our own code checks the range after the call.
+    beat: The range check line holds lit with a green tick
+  - text: And when anything goes wrong,
+    beat: The except line lights
+  - text: whether a refusal, a truncated reply or a bad value,
+    beat: Three small tags pass by the except and range lines
+  - text: the function hands back nothing.
+    beat: The return nothing lines light; the callout Hand to a person appears
+  - text: The caller can then retry once
+    beat: A small loop arrow circles once beside the return line
+  - text: and, if that fails, pass the ticket to a person.
+    beat: A person icon appears at the end of the arrow
+  - text: That is the whole step, and most of it is checking around the call.
+    beat: The whole panel lights evenly; the callouts stay
+  sources:
+  - claim: Triage(BaseModel) with category, priority and needs_human; client.messages.parse takes the Pydantic model, sends the schema and validates the response; range check 1 to 4 in code; return nothing on failure, retry once, then hand back
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+  - claim: Model ID claude-haiku-5-5 in the on-screen code
+    refs:
+    - research-brief-claude
+    monitor: true
+    contradiction: research-brief-gemini shows the same pattern with a TriageResult class (category, confidence, needs_human) on claude-opus-5-5
+    side_taken: Used the Claude brief’s Triage excerpt with claude-haiku-5-5, as the plan says; narration says only "a small Claude model"
+  - claim: Pydantic is a Python library for describing data; the schema is built from the class
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+- layout: comparison
+  title: What it removes, what stays ours
+  tagline: Three failures go away; the value checks stay in our code
+  idea: 'Two cards: the left lists what structured output removes (invalid syntax, missing required fields, wrong types) as three struck-through failures, the right shows a minimum value stripped from the schema sent to the model with our code taking over that check'
+  labels:
+  - Removed
+  - Still ours
+  - Invalid syntax
+  - Missing fields
+  - Wrong types
+  - Minimum value
+  narration: 'Next, what exactly does the form remove, and what stays with us? Anthropic lists three failures that structured outputs remove: parsing errors from invalid JSON syntax, missing required fields and inconsistent data types. Those are the three faults in the reply that broke the import, and our script no longer has to look for them. A fourth kind of check stays ours. Providers support only part of what a schema language can say, so the Python library strips a limit such as a minimum value before it sends the schema, notes the limit in the field description and still validates the response against our original. Is a note in a description enough? It asks the model politely, and only our own code can enforce it, so the range check stays in our function. Sales sees the same split. A lead-qualification step outputs the company, a budget band and a next step, and a script rejects any lead that arrives without a next step. The format arrives clean, and the business rule stays with us.'
+  cues:
+  - text: Next, what exactly does the form remove, and what stays with us?
+    beat: Two empty cards appear with heads Removed and Still ours
+  - text: 'Anthropic lists three failures that structured outputs remove:'
+    beat: The left card lights
+  - text: parsing errors from invalid JSON syntax,
+    beat: Invalid syntax appears as a row and is struck through
+  - text: missing required fields and inconsistent data types.
+    beat: Missing fields and Wrong types appear and are struck through
+  - text: Those are the three faults in the reply that broke the import,
+    beat: A small broken-reply document appears with three red marks
+  - text: and our script no longer has to look for them.
+    beat: The three marks turn into green ticks
+  - text: A fourth kind of check stays ours.
+    beat: The right card lights; a Minimum value row appears in it
+  - text: Providers support only part of what a schema language can say,
+    beat: A schema chip with a minimum rule appears above the model icon
+  - text: so the Python library strips a limit such as a minimum value
+    beat: The minimum rule is stripped from the chip that travels to the model
+  - text: before it sends the schema, notes the limit in the field description
+    beat: 'A small note appears: limit moved into the description'
+  - text: and still validates the response against our original.
+    beat: A checkmark returns to the original schema
+  - text: Is a note in a description enough?
+    beat: A question mark appears on the note
+  - text: It asks the model politely, and only our own code can enforce it,
+    beat: Our code box takes over the minimum check with a green tick
+  - text: so the range check stays in our function.
+    beat: The range check chip holds beside the Minimum value row
+  - text: Sales sees the same split.
+    beat: Both cards dim for a moment, then a thin line joins them
+  - text: A lead-qualification step outputs the company,
+    beat: A lead document appears
+  - text: a budget band and a next step,
+    beat: Three fields appear on the lead document
+  - text: and a script rejects any lead that arrives without a next step.
+    beat: The next step field is empty and a red stop badge rejects the lead
+  - text: The format arrives clean, and the business rule stays with us.
+    beat: The lead document sits in the right card as a Still ours example
+  sources:
+  - claim: 'Anthropic lists the failures structured outputs remove: parsing errors from invalid JSON syntax, missing required fields, inconsistent data types'
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+  - claim: The SDK removes unsupported constraints such as minimum, notes them in field descriptions and still validates against the original schema
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+  - claim: 'Sales: a lead-qualification step outputs company, budget band and next step, and a script rejects any lead without a next step'
+    refs:
+    - research-brief-claude
+- layout: process
+  title: A reply the router cannot use
+  tagline: 'Refused, cut off or invalid: one retry, then a person'
+  idea: A reply doc travels a dotted path to a router; three outputs arrive in turn, a refusal that is its own item, a cut-off with no closing brace, and an invalid priority 7 on a scale of 1 to 4; each one retries once, then goes to a person
+  labels:
+  - Refused
+  - Cut off
+  - Invalid
+  - Retry once
+  - Hand to a person
+  narration: But even with the form in place, three kinds of reply reach the router that it cannot use. Native strict modes buy reliable parsing, and we still pay for code that handles each of these. A refusal comes first. When the model declines for safety reasons, OpenAI’s Responses API returns that as a separate item, so there is no data to read. The router sees a reply with no fields at all. A cut-off comes next. The reply hits the token limit, the closing brace never arrives, and the data stops mid-field. Last is an invalid value. The reply parses cleanly and every field is present, yet the priority says seven, on a scale of one to four. What does the router do with each? It treats all three alike. It retries once, because a second attempt costs little, and if that fails too, the ticket goes to a person. A loop that retries without limit spends money and never finishes, and a person can at least read the ticket.
+  cues:
+  - text: But even with the form in place,
+    beat: A Router server appears at the centre
+  - text: three kinds of reply reach the router that it cannot use.
+    beat: A dotted path comes in from the left
+  - text: Native strict modes buy reliable parsing, and we still pay
+    beat: The path glows; a reply document waits at its start
+  - text: for code that handles each of these.
+    beat: A small Our code box appears around the router
+  - text: A refusal comes first.
+    beat: A reply document travels the path carrying a red stop strip, labelled Refused
+  - text: When the model declines for safety reasons,
+    beat: The document splits into a refusal item with no data block
+  - text: OpenAI’s Responses API returns that as a separate item,
+    beat: A separate item tag attaches to it
+  - text: so there is no data to read.
+    beat: The data block slot stays empty and dashed
+  - text: The router sees a reply with no fields at all.
+    beat: The router shows an empty field list with a dashed outline
+  - text: A cut-off comes next.
+    beat: The Refused document leaves; a Cut off document arrives with its closing brace missing
+  - text: The reply hits the token limit, the closing brace never arrives,
+    beat: A red gap marks the missing brace
+  - text: and the data stops mid-field.
+    beat: The last field fades to a dotted stub
+  - text: Last is an invalid value.
+    beat: The Cut off document leaves; an Invalid document arrives with a priority field
+  - text: The reply parses cleanly and every field is present,
+    beat: The parse tick lights green
+  - text: yet the priority says seven,
+    beat: The priority field shows 7
+  - text: on a scale of one to four.
+    beat: A 1 to 4 scale appears beneath and the 7 sits outside it with a red ring
+  - text: What does the router do with each?
+    beat: All three document types line up small beside the router
+  - text: It treats all three alike.
+    beat: A Retry once loop circles once, then a path leads to a Hand to a person pill
+  - text: It retries once, because a second attempt costs little,
+    beat: The retry loop pulses on all three
+  - text: and if that fails too, the ticket goes to a person.
+    beat: The three documents travel to the person pill
+  - text: A loop that retries without limit spends money and never finishes,
+    beat: A crossed-out infinity loop appears with a red stop
+  - text: and a person can at least read the ticket.
+    beat: The person pill lights with a green tick
+  sources:
+  - claim: Native strict modes buy reliable parsing, but we still pay for code that handles refusals and truncated responses, which are not schema-valid
+    refs:
+    - research-brief-claude
+    url: https://developers.openai.com/api/docs/guides/structured-outputs
+    date: '2026-12-15'
+  - claim: OpenAI’s Responses API returns a safety refusal as a separate refusal item, not as schema-matching JSON
+    refs:
+    - research-brief-claude
+    url: https://developers.openai.com/api/docs/guides/structured-outputs
+    date: '2026-12-15'
+  - claim: Edge-case failures (refusals, max_tokens truncation, exhausted retries) are handled explicitly in code
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+  - claim: Caller retries once, then hands back to a person (the triage function returns nothing on malformed, refused or truncated output)
+    refs:
+    - research-brief-claude
+  - claim: A priority of seven on a scale of one to four is an illustrative invalid value; the one-to-four range comes from the Triage example
+    refs:
+    - research-brief-claude
+- layout: process
+  title: The same pattern at volume
+  tagline: A validator checks every row before it goes any further
+  idea: A stack of PDFs moves along a dotted path into a validator server in our code, which passes rows that match the schema and sends out-of-range values to a review queue
+  labels:
+  - PDFs
+  - Schema rows
+  - Validator
+  - Review queue
+  narration: 'Then this pattern holds when the volume grows from one ticket to a thousand documents. Consider a data team whose extraction step turns a folder of supplier PDFs into rows, each row matching a schema with a supplier, a date and a total. The model fills the rows. A validator in our code then reads every row and passes the ones that fit. A row with a negative total, or a date in the wrong century, goes to a review queue for a person to read. The schema sent to the model could not enforce those ranges, so the validator does. Engineers meet the same shape in log extraction. One pipeline asks the model for an incident record, validates the returned text against that record’s schema, and only then inserts rows into the warehouse, which prevents parsing errors from stopping the run. For a lead, that leaves a choice between three routes: native structured output, output returned through a tool call, or JSON requested in the prompt alone. Native modes buy reliable parsing, and the validator and the review queue stay on the bill whichever route we pick.'
+  cues:
+  - text: Then this pattern holds when the volume grows
+    beat: A stack of PDFs appears at the left
+  - text: from one ticket to a thousand documents.
+    beat: The stack grows taller
+  - text: Consider a data team whose extraction step
+    beat: A model bot appears at the centre
+  - text: turns a folder of supplier PDFs into rows,
+    beat: A dotted path runs from the PDFs through the model
+  - text: each row matching a schema with a supplier, a date and a total.
+    beat: Schema rows appear as a small table of three columns and three rows
+  - text: The model fills the rows.
+    beat: The rows fill from the model along the path
+  - text: A validator in our code then reads every row
+    beat: The Validator server appears
+  - text: and passes the ones that fit.
+    beat: Passing rows slide through to a green output
+  - text: A row with a negative total, or a date in the wrong century,
+    beat: Two rows turn red inside the validator
+  - text: goes to a review queue for a person to read.
+    beat: The red rows move to the Review queue with a person icon
+  - text: The schema sent to the model could not enforce those ranges,
+    beat: A faded schema chip with a range limit is crossed out
+  - text: so the validator does.
+    beat: The validator lights with a green tick
+  - text: Engineers meet the same shape in log extraction.
+    beat: Log lines replace the PDFs at the start of the path
+  - text: One pipeline asks the model for an incident record,
+    beat: The model returns an incident record row
+  - text: validates the returned text against that record’s schema,
+    beat: The validator checks it with a tick
+  - text: and only then inserts rows into the warehouse,
+    beat: A warehouse cylinder appears and the row enters it
+  - text: which prevents parsing errors from stopping the run.
+    beat: The old stop badge on the path is removed
+  - text: 'For a lead, that leaves a choice between three routes:'
+    beat: 'Three route chips appear at the bottom: native, tool call, prompt only'
+  - text: native structured output, output returned through a tool call,
+    beat: The first two chips light in turn
+  - text: or JSON requested in the prompt alone.
+    beat: The third chip lights
+  - text: Native modes buy reliable parsing,
+    beat: The three chips hold
+  - text: and the validator and the review queue
+    beat: The validator and review queue light
+  - text: stay on the bill whichever route we pick.
+    beat: All three chips connect to the validator with thin lines
+  sources:
+  - claim: 'Data: an extraction step turns PDFs into rows matching a schema, and a validator catches out-of-range values the SDK-sent schema could not enforce (supplier PDF case, negative total and wrong-century date are illustrative)'
+    refs:
+    - research-brief-claude
+  - claim: Choose native structured output, tool-based output, or prompt-only JSON; native strict modes buy reliable parsing but not the code for refusals and truncation
+    refs:
+    - research-brief-claude
+    url: https://developers.openai.com/api/docs/guides/structured-outputs
+    date: '2026-12-15'
+  - claim: 'Data engineering: a log-extraction pipeline requests an incident record schema, validates the returned text against it before inserting rows into a warehouse table, preventing JSON parsing failures'
+    refs:
+    - research-brief-gemini
+    url: https://aistudio.google.com/docs/structured-output
+    date: '2026-12-15'
+- layout: comparison
+  title: Shape is not truth
+  tagline: A schema checks the form of an answer, never whether it is right
+  idea: Left card shows what the schema checks (the total is a number, every required field is present) with two green ticks; right card shows what it cannot (the number matches the invoice, a missing start date gets invented), with the field switched to optional so the model returns null
+  labels:
+  - Checks
+  - Cannot check
+  - Valid shape
+  - Optional field
+  - 'Null'
+  narration: Next, suppose every row passes and the pipeline runs clean. Is the data then right? A schema only guarantees the shape. It guarantees that the total is a number, and that every required field is present. It cannot guarantee that the number matches the invoice. Both checks come back green, and the wrong total goes through. The second trap is quieter. Take an HR team whose screening step reads candidate emails and fills in a start date. If the schema marks the field as required and an email never mentions a date, the model has to produce something to satisfy the format, and what it produces is an invented date. The remedy is to mark the field optional, so the model returns null when the email says nothing. A missing date is then an honest gap that a person can chase. So a grader still has to check truth. A valid reply can still hold the wrong content. Anthropic’s own documentation promises valid, parseable output for downstream processing, and that is all it promises.
+  cues:
+  - text: Next, suppose every row passes and the pipeline runs clean.
+    beat: The left card appears with its head Checks
+  - text: Is the data then right?
+    beat: A question mark appears between the two empty cards
+  - text: A schema only guarantees the shape.
+    beat: A Valid shape tag appears in the left card
+  - text: It guarantees that the total is a number,
+    beat: 'Row one: Total is a number, with a green tick'
+  - text: and that every required field is present.
+    beat: 'Row two: Required fields present, with a green tick'
+  - text: It cannot guarantee that the number matches the invoice.
+    beat: The right card appears with head Cannot check; an invoice and a total chip appear, mismatched
+  - text: Both checks come back green, and the wrong total goes through.
+    beat: The wrong total gets a yellow warning badge beside the green ticks
+  - text: The second trap is quieter.
+    beat: The right card clears; a new empty form appears
+  - text: Take an HR team whose screening step reads candidate emails
+    beat: An email document appears with no start date in it
+  - text: and fills in a start date.
+    beat: A Start date field appears on a form, marked required
+  - text: If the schema marks the field as required
+    beat: The field shows an empty slot with a red required mark
+  - text: and an email never mentions a date,
+    beat: The email stays without a date
+  - text: the model has to produce something to satisfy the format,
+    beat: A made-up date drops into the slot with a yellow warning
+  - text: and what it produces is an invented date.
+    beat: A label Invented date marks the made-up value
+  - text: The remedy is to mark the field optional,
+    beat: The required mark switches to an Optional field tag
+  - text: so the model returns null when the email says nothing.
+    beat: The invented date is replaced by Null with a green tick
+  - text: A missing date is then an honest gap that a person can chase.
+    beat: A person icon reaches toward the empty slot
+  - text: So a grader still has to check truth.
+    beat: Both cards light with the join line
+  - text: A valid reply can still hold the wrong content.
+    beat: The join line holds
+  - text: Anthropic’s own documentation promises
+    beat: A short quote tile begins to appear
+  - text: valid, parseable output for downstream processing,
+    beat: 'The quote tile shows: valid, parseable output for downstream processing'
+  - text: and that is all it promises.
+    beat: The tile holds; a thin line joins the two cards
+  sources:
+  - claim: 'Structured outputs break down when teams equate syntactic validity with factual accuracy: constrained decoding guarantees a total is a number, not that it matches the invoice; a required field the model cannot fill forces it to invent a value'
+    refs:
+    - research-brief-gemini
+    url: https://code.claude.com/docs/en/agent-sdk/structured-outputs
+    date: '2026-12-15'
+  - claim: 'HR operations: a screening step extracts candidate start dates from emails; making requested_start_date optional lets the model return null when an email omits a date instead of fabricating one'
+    refs:
+    - research-brief-gemini
+    url: https://code.claude.com/docs/en/agent-sdk/structured-outputs
+    date: '2026-12-15'
+  - claim: '"Valid JSON" is not "correct content": the schema checks shape, and a grader must check truth'
+    refs:
+    - research-brief-claude
+    - research-brief-openai
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+  - claim: 'Anthropic docs: structured outputs make Claude’s responses follow a specific schema, ensuring valid, parseable output for downstream processing (exact quote)'
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+- layout: process
+  title: Format after the thinking
+  tagline: Reason in free text first, then apply the format
+  idea: A single box labelled Reason and format shows a dimmed reasoning bar; it splits into three boxes along a dotted path, reason in free text, then format, then check, and the bar recovers; the one sentence lands last, with a source tag Tam et al. 2024
+  labels:
+  - Reason and format
+  - Reason freely
+  - Format
+  - Check
+  - Reasoning bar
+  - Tam et al. 2024
+  narration: Then there is one more cost, and it appears when the format is strict and the task needs thinking. Picture a finance analyst who asks the model to weigh three contract clauses, and to answer in a rigid schema, all in one call. The model has to follow the format while it is still reasoning. One study of format restrictions, called Let Me Speak Freely, found a significant decline in reasoning ability, and the stricter the format, the larger the drop. That is one study, so a strong hint rather than a rule. So the schema we trusted a few minutes ago can make an answer worse when we apply it while the model is still thinking. The remedy has three steps. The model reasons in free text first, then we apply the format, and then our code checks the result. Strict formats belong at the handover, after the thinking ends. A plain classification like triage can still use one call, which saves time and tokens. Flat schemas with few optional fields also avoid slow compilation and complexity errors.
+  cues:
+  - text: Then there is one more cost,
+    beat: A single box Reason and format appears
+  - text: and it appears when the format is strict and the task needs thinking.
+    beat: A full reasoning bar appears beneath the box
+  - text: Picture a finance analyst who asks the model
+    beat: A small analyst icon appears
+  - text: to weigh three contract clauses,
+    beat: Three small clause documents enter the box
+  - text: and to answer in a rigid schema, all in one call.
+    beat: A rigid schema frame closes around the box
+  - text: The model has to follow the format while it is still reasoning.
+    beat: The reasoning bar dims as the frame tightens
+  - text: One study of format restrictions, called Let Me Speak Freely,
+    beat: The source tag Tam et al. 2024 appears
+  - text: found a significant decline in reasoning ability,
+    beat: The reasoning bar shrinks to a short dim stub
+  - text: and the stricter the format, the larger the drop.
+    beat: A second, stricter frame shrinks it further
+  - text: That is one study, so a strong hint rather than a rule.
+    beat: The tag holds; the stub holds
+  - text: So the schema we trusted a few minutes ago can make an answer worse
+    beat: The box and frame fade out
+  - text: when we apply it while the model is still thinking.
+    beat: A dotted path appears with three empty boxes
+  - text: The remedy has three steps.
+    beat: 'The first box lights: Reason freely'
+  - text: The model reasons in free text first,
+    beat: The reasoning bar recovers to full beside the first box
+  - text: then we apply the format,
+    beat: 'The second box lights: Format'
+  - text: and then our code checks the result.
+    beat: 'The third box lights: Check'
+  - text: Strict formats belong at the handover, after the thinking ends.
+    beat: The takeaway tile lands under the path
+  - text: A plain classification like triage can still use one call,
+    beat: A small single-call chip appears at the start of the path
+  - text: which saves time and tokens.
+    beat: The chip takes a green tick
+  - text: Flat schemas with few optional fields
+    beat: A flat schema chip appears
+  - text: also avoid slow compilation and complexity errors.
+    beat: The chip takes a green tick
+  sources:
+  - claim: 'Tam et al., Let Me Speak Freely?, 2024 (arXiv 2408.02442): a significant decline in reasoning ability under format restrictions, with stricter constraints generally causing larger drops'
+    refs:
+    - research-brief-gemini
+    url: https://arxiv.org/abs/2408.02442
+    date: '2026-12-15'
+  - claim: 'When heavy analysis must land in a strict format, reason in free text first and apply the format second: rigid structure imposed while the model is still reasoning degrades the reasoning (seed material)'
+    refs:
+    - prompt-template-seed
+  - claim: Single-call constrained decoding minimises latency and token spend, so it suits classification and extraction; reason-then-format helps complex analysis
+    refs:
+    - research-brief-gemini
+    url: https://aistudio.google.com/docs/structured-output
+    date: '2026-12-15'
+  - claim: Keeping schemas flat with few optional fields avoids grammar-compilation delays and complexity errors
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+- layout: summary
+  title: What we established
+  tagline: Five points, in the order we met them
+  idea: Five takeaway lines build in the order taught, then all light; the reply doc from the cover sits small beside them as the anchor
+  labels:
+  - Checkable data
+  - A form
+  - Our code checks
+  - Retry once
+  - Shape, never truth
+  bullets:
+  - Structured output gives the next step checkable data
+  - Words ask, structured output is a form
+  - Our code checks what the schema cannot
+  - 'Refused or invalid: retry once, then a person'
+  - A schema checks shape, never truth
+  narration: That friendly sentence next to the data is what broke the import, and the fix is an answer the next step can check. Asking in words gets a reply, while structured output holds the model to a form. The schema removes broken syntax, missing fields and wrong types, and our own code still checks values such as a priority from one to four. When a reply comes back refused, cut off or invalid, we retry once and then hand the ticket to a person. And a schema checks shape and never truth, so before we trust a batch we open one output and ask which fields the model could have invented. That check belongs to the code around the model, which decides what the model may do and what it may spend, and that is where the next part begins.
+  cues:
+  - text: That friendly sentence next to the data is what broke the import,
+    beat: The small reply document appears beside the list
+  - text: and the fix is an answer the next step can check.
+    beat: 'Line one builds: Structured output gives the next step checkable data'
+  - text: Asking in words gets a reply,
+    beat: Line two starts building
+  - text: while structured output holds the model to a form.
+    beat: Line two completes
+  - text: The schema removes broken syntax, missing fields and wrong types,
+    beat: Line three starts building
+  - text: and our own code still checks values
+    beat: Line three starts completing
+  - text: such as a priority from one to four.
+    beat: 'Line three completes: Our code checks what the schema cannot'
+  - text: When a reply comes back refused, cut off or invalid,
+    beat: Line four starts building
+  - text: we retry once and then hand the ticket to a person.
+    beat: Line four completes
+  - text: And a schema checks shape and never truth,
+    beat: Line five builds
+  - text: so before we trust a batch we open one output
+    beat: The reply document takes a magnifier ring
+  - text: and ask which fields the model could have invented.
+    beat: All five lines light together
+  - text: That check belongs to the code around the model,
+    beat: A small outline of a harness box forms around the reply document
+  - text: which decides what the model may do and what it may spend,
+    beat: 'Two small tags appear on the box: may do, may spend'
+  - text: and that is where the next part begins.
+    beat: All stays lit and holds
+  sources: []

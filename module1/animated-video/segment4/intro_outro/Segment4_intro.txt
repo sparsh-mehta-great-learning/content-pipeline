@@ -1,0 +1,11 @@
+INTRO: Answers as Data
+Format: speaker full screen, talking to camera. About 30 seconds (84 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A team triages support tickets overnight with a model, and a script routes each one. One morning the queue is empty, because the model wrapped its data in a friendly sentence and the importer stopped.
+3. The easy way through: Structured output holds the model to a fixed form our code can check. We fix that ticket importer with one schema and a short retry rule.
+
+SCRIPT (as spoken)
+Hi everyone. A team triages support tickets overnight with a model, and a script routes each one on the answer. It works for three weeks. Then one morning the queue is empty, because the model wrapped its data in a friendly sentence and the importer stopped reading. A person shrugs at a reply like that. Code can't. Structured output holds the model to a fixed form our code can check, and we'll fix that ticket importer with one schema and a short retry rule.

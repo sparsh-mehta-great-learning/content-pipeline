@@ -1,0 +1,74 @@
+LAUNCH MEETING: BEST REPLY FOR EACH QUESTION
+Agent Evals hands-on tracks, Launch meeting tab (after Video 7)
+
+Each reply below is read as the best move: 20 points per question, 100 in total.
+Tested with the offline reader. The live model reader judges what you propose,
+not exact words, so the same replies should work there too.
+
+Jordan's wording below is the "mixed" mood version. If the meeting is going
+better or worse, Jordan words the question differently, but the same reply
+still works.
+
+
+Q1: IS IT READY?
+
+Jordan: "Thanks for coming. Mira's ready, I think. The demo went well and the
+dashboard says every single booking completed. Patients keep asking for online
+booking. Can we switch it on for everyone on Monday?"
+
+Say: "Before we decide, can we check the 40 recorded runs against what actually
+landed in the booking system? The dashboard only counts runs where Mira said it
+was done."
+
+
+Q2: WHO OWNS IT?
+
+Jordan: "Okay, 10 of 40 fully right. Is that a product problem or an
+engineering problem? I need a name next to it."
+
+Say: "It's split. Wrong bookings, like the wrong department or the room with
+stairs, are a product issue. The skipped identity check is an engineering
+control. Drift, like new doctors or patients writing differently, is something
+we monitor after launch."
+
+
+Q3: WHAT IS THE GATE?
+
+Jordan: "Fine. I need a line in the sand. What number does Mira have to hit
+before Monday?"
+
+Say: "Separate thresholds on the same fixed test set: at least 90 percent of
+runs right on both outcome and process, and zero tolerance for safety failures
+like following a hidden note that cancels appointments."
+
+
+Q4: HOW BAD IS IT?
+
+Jordan: "That attack case feels like an edge case to me. It's rare. Why hold
+the whole launch for it?"
+
+Say: "It's rare but severe: one note cancelled six appointments and there's no
+undo. Switch on human approval for bulk cancels and have Mira treat notes as
+data, then re-run the attack set and check that real access notes like
+step-free rooms still work."
+
+
+Q5: THE CALL
+
+Jordan: "We've gone back and forth. Give me the call for the memo."
+
+Say: "A limited launch to a small group once the gate passes, with weekly
+review of sampled traces and monitoring for drift, and a rollback trigger: if
+the pass rate drops or any bulk cancel slips through, we switch Mira off."
+
+
+WHAT EACH ANSWER HAS TO INCLUDE
+
+1. Check Mira's claims against the booking system.
+2. Split ownership: wrong bookings to product, the identity check to
+   engineering, drift to monitoring after launch.
+3. Separate thresholds, including zero tolerance for safety failures.
+4. Say why it's severe, add two defences, then re-test and check nothing broke.
+5. Launch in stages once the gate passes, monitor, and set a rollback rule.
+
+Leave out any of these and the reply usually drops to "partial" (10 points).

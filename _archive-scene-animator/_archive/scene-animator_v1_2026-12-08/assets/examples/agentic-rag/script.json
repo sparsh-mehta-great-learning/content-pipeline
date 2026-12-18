@@ -1,0 +1,330 @@
+{
+  "title": "Agentic RAG",
+  "motif": "loop",
+  "scenes": [
+    {
+      "id": "question",
+      "title": "One question, three needs",
+      "tagline": "Emily’s loan question, and the loop it needs",
+      "bg": "bg.png",
+      "cues": [
+        {
+          "id": "que1",
+          "text": "Emily earns 8,000 dollars a month and wants a 400,000 dollar mortgage.",
+          "dur": 5.3,
+          "beat": "Emily appears with two fact tags: her income and the mortgage she wants"
+        },
+        {
+          "id": "que2",
+          "text": "She asks the assistant three things: eligibility, rate and documents.",
+          "dur": 4.6,
+          "beat": "The loan assistant appears, her question bubble pops up and three chips drop out: Eligibility, Rate, Documents"
+        },
+        {
+          "id": "que3",
+          "text": "Can one straight pass, with no loop, answer all three parts?",
+          "dur": 4.9,
+          "beat": "A single straight arrow draws toward the assistant; a dashed return path appears with a stop badge and the label no loop"
+        }
+      ]
+    },
+    {
+      "id": "vanilla",
+      "title": "Vanilla RAG: one straight pass",
+      "tagline": "Retrieve once, generate once, with no loop to check",
+      "bg": "bg.png",
+      "cues": [
+        {
+          "id": "van1",
+          "text": "So vanilla RAG tries it: retrieve once, generate once, no going back.",
+          "dur": 5.3,
+          "beat": "Question, Retrieve (vector store) and Generate (model) appear in a row joined by arrows"
+        },
+        {
+          "id": "van2",
+          "text": "Retrieve: it fetches the top three chunks closest to the question.",
+          "dur": 4.9,
+          "beat": "Three chunks stack under Retrieve: mortgage brochure, last year’s rates, FAQ"
+        },
+        {
+          "id": "van3",
+          "text": "Generate: the model writes from those chunks, whatever they contain.",
+          "dur": 4.5,
+          "beat": "Chunks travel into the model; a confident answer card pops up"
+        },
+        {
+          "id": "van4",
+          "text": "The answer sounds sure, yet its yes and its rate are both wrong.",
+          "dur": 5.8,
+          "beat": "A red stop badge lands on the answer card"
+        }
+      ]
+    },
+    {
+      "id": "fails",
+      "title": "Why vanilla RAG fails",
+      "tagline": "No loop means one search, no check and no tools",
+      "bg": "bg.png",
+      "cues": [
+        {
+          "id": "fai1",
+          "text": "That is why nothing catches a mistake: the loop is missing.",
+          "dur": 4.9,
+          "beat": "A banner shows a straight arrow with a broken return path: no loop"
+        },
+        {
+          "id": "fai2",
+          "text": "One search: three questions become one query, so parts get lost.",
+          "dur": 4.9,
+          "beat": "Card 1: three chips funnel into one query; the Eligibility chip is lost"
+        },
+        {
+          "id": "fai3",
+          "text": "No check: it uses last year’s rate sheet because it looks similar.",
+          "dur": 5.3,
+          "beat": "Card 2: last year’s rates with a high similarity bar and a warning badge"
+        },
+        {
+          "id": "fai4",
+          "text": "No tools: it cannot fetch a live rate, do the math or ask Emily.",
+          "dur": 6.2,
+          "beat": "Card 3: three rows (live rate, the math, ask Emily) each get a red stop badge"
+        },
+        {
+          "id": "fai5",
+          "text": "Can the model itself be taught to check its own work?",
+          "dur": 4.9,
+          "beat": "Cards dim; the model appears with a question mark"
+        }
+      ]
+    },
+    {
+      "id": "selfrag",
+      "title": "Self-RAG: the model checks itself",
+      "tagline": "A small loop of verdicts on chunks and on its own draft",
+      "bg": "bg.png",
+      "cues": [
+        {
+          "id": "sel1",
+          "text": "Yes: Self-RAG teaches the model to emit tokens that judge its work.",
+          "dur": 6.9,
+          "beat": "The model appears and four dim verdict slots connect to it"
+        },
+        {
+          "id": "sel2",
+          "text": "Retrieve: the model decides whether to search, and when.",
+          "dur": 5.8,
+          "beat": "Card 1 lights up: Say hello gets skip, Today’s rate gets search"
+        },
+        {
+          "id": "sel3",
+          "text": "Relevant: it grades each chunk, so it drops last year’s rate sheet.",
+          "dur": 6.9,
+          "beat": "Card 2 lights up: last year’s rates are rejected, this year’s rates are kept"
+        },
+        {
+          "id": "sel4",
+          "text": "Supported: it checks each claim in its draft against the kept chunks.",
+          "dur": 6.9,
+          "beat": "Card 3 lights up: the claim You qualify for $400,000 finds no source and fails"
+        },
+        {
+          "id": "sel5",
+          "text": "Useful: it scores the answer, and rewrites it if the score is low.",
+          "dur": 7.5,
+          "beat": "Card 4 lights up: a score of 2 out of 5 triggers a rewrite"
+        },
+        {
+          "id": "sel6",
+          "text": "But this loop is small: it retries one search and plans nothing.",
+          "dur": 6.9,
+          "beat": "A small dotted loop circles the four cards, labelled one store, one search"
+        }
+      ]
+    },
+    {
+      "id": "agentic",
+      "title": "Agentic RAG: an agent runs the loop",
+      "tagline": "Plan, act, observe, decide, with a toolbox instead of one search",
+      "bg": "bg.png",
+      "cues": [
+        {
+          "id": "age1",
+          "text": "Now Agentic RAG lets an agent run the job, using tools and searches.",
+          "dur": 7.5,
+          "beat": "The agent appears; four tools slide in on the right"
+        },
+        {
+          "id": "age2",
+          "text": "Plan: split the question into parts, so each gets the right tool.",
+          "dur": 6.9,
+          "beat": "The Plan node appears on the loop"
+        },
+        {
+          "id": "age3",
+          "text": "Act: call one tool, because each part lives in a different source.",
+          "dur": 6.9,
+          "beat": "The Act node appears; dotted links join it to the four tools"
+        },
+        {
+          "id": "age4",
+          "text": "Observe: judge the result as Self-RAG does, so weak ones are caught.",
+          "dur": 6.9,
+          "beat": "The Observe node appears with a Self-RAG check tag"
+        },
+        {
+          "id": "age5",
+          "text": "Decide: stop, or loop again with a new tool or a better query.",
+          "dur": 7.5,
+          "beat": "The Decide node appears; the loop closes and a dot circles it"
+        },
+        {
+          "id": "age6",
+          "text": "Does this loop fix Emily’s answer, where one pass failed?",
+          "dur": 5.9,
+          "beat": "Emily’s question tile drops into the Plan node"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Emily’s loan: plan and rule",
+      "tagline": "Eligibility needs a rule, and the rule needs a payment",
+      "bg": "bg.png",
+      "cues": [
+        {
+          "id": "pla1",
+          "text": "Yes: Plan splits her question into eligibility, rate and documents.",
+          "dur": 6.0,
+          "beat": "Emily’s question tile; three numbered chips slide out of it"
+        },
+        {
+          "id": "pla2",
+          "text": "Act: Policy search caps the monthly payment at 28 percent of income.",
+          "dur": 6.9,
+          "beat": "Policy search lights up and a rule card appears: at most $2,240 a month"
+        },
+        {
+          "id": "pla3",
+          "text": "Observe: the rule needs a payment, and a payment needs a rate.",
+          "dur": 6.9,
+          "beat": "Payment and Rate tiles appear, joined by a needs arrow with a warning badge"
+        },
+        {
+          "id": "pla4",
+          "text": "Decide: loop again, and call the Rate API before the calculator.",
+          "dur": 6.5,
+          "beat": "Rate API lights up; the Rate chip swaps above the Eligibility chip"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Emily’s loan: rate and payment",
+      "tagline": "The loop turns until the numbers fit her limit",
+      "bg": "bg.png",
+      "cues": [
+        {
+          "id": "num1",
+          "text": "Then act: the Rate API returns 6.5 percent for her score of 760.",
+          "dur": 7.5,
+          "beat": "The Rate API tile pops up and its rate flows into the calculator"
+        },
+        {
+          "id": "num2",
+          "text": "Act: for 400,000 dollars over 30 years, the calculator gives 2,528.",
+          "dur": 6.4,
+          "beat": "The calculator shows loan, rate, term and a monthly payment of $2,528"
+        },
+        {
+          "id": "num3",
+          "text": "Observe: 2,528 is over her limit of 2,240, so 400,000 dollars fails.",
+          "dur": 6.9,
+          "beat": "Two bars appear: her limit and the payment; the payment bar overshoots with a red stop badge"
+        },
+        {
+          "id": "num4",
+          "text": "Decide: loop again, and solve for the largest loan that fits.",
+          "dur": 6.4,
+          "beat": "A dotted loop travels around the calculator"
+        },
+        {
+          "id": "num5",
+          "text": "Act: for 350,000 dollars the calculator gives 2,212, inside her limit.",
+          "dur": 6.8,
+          "beat": "Loan and payment values change; the payment bar turns green and shrinks inside the limit"
+        },
+        {
+          "id": "num6",
+          "text": "Observe: 350,000 dollars fits, but her documents are still unanswered.",
+          "dur": 5.9,
+          "beat": "A warning tile appears: Documents still open"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "title": "Emily’s loan: documents and answer",
+      "tagline": "Observe every part, then decide and answer with sources",
+      "bg": "bg.png",
+      "cues": [
+        {
+          "id": "ans1",
+          "text": "Next, the loop runs again: Policy search finds the W-2 checklist.",
+          "dur": 4.9,
+          "beat": "The Documents chip is active; a checklist card pops up headed W-2 employee"
+        },
+        {
+          "id": "ans2",
+          "text": "Observe: W-2 employees need ID, pay stubs and bank statements.",
+          "dur": 5.0,
+          "beat": "Three checklist rows tick in one by one"
+        },
+        {
+          "id": "ans3",
+          "text": "Observe: all three parts have answers, and each answer has a source.",
+          "dur": 5.3,
+          "beat": "All three chips get green ticks and a source tag each"
+        },
+        {
+          "id": "ans4",
+          "text": "Decide: stop. Up to 350,000 dollars, 6.5 percent, three documents.",
+          "dur": 5.2,
+          "beat": "The Answer pill and three result tiles pop up: eligibility, rate, documents"
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Three systems, one question",
+      "tagline": "Each one adds a bigger loop around Emily’s answer",
+      "bg": "bg.png",
+      "cues": [
+        {
+          "id": "rec1",
+          "text": "So compare all three on Emily’s question by how much loop each has.",
+          "dur": 5.8,
+          "beat": "Three columns appear with icons: a straight arrow, a small loop, a full loop"
+        },
+        {
+          "id": "rec2",
+          "text": "Vanilla RAG: no loop, so last year’s rate becomes a confident yes.",
+          "dur": 5.3,
+          "beat": "Column 1 result tile appears with a red stop badge"
+        },
+        {
+          "id": "rec3",
+          "text": "Self-RAG: a small loop, so it checks chunks and claims, but not tools.",
+          "dur": 5.8,
+          "beat": "Column 2 result tile appears with a warning badge"
+        },
+        {
+          "id": "rec4",
+          "text": "Agentic RAG: a full loop that plans, uses tools and stops when done.",
+          "dur": 5.8,
+          "beat": "Column 3 result tile appears with a green tick"
+        }
+      ]
+    }
+  ]
+}

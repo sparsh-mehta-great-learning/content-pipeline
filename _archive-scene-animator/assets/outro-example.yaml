@@ -1,0 +1,49 @@
+# outro.yaml: the input for one outro slide. Put it in <video>/intro_outro/outro_slide/ and run
+#   python <skill>/scripts/intro_outro.py outro <that folder> --build
+# Rules and reasons: references/intro-outro.md. This example is the shipped "Version Control with Git" outro.
+
+module: MAIA PreWork
+segment: 7                              # the video's segment number; output files are Segment7_outro_video.*
+video_title: Version Control with Git   # shown as the grey tagline under "Key principles"
+# slide_title: Key principles           # optional; this is the default
+# edge_voice / edge_rate: optional; keep them the same as the main video (default Andrew, -10%)
+
+# Part 1, PRINCIPLES WRITTEN DOWN: 3 or 4 cards. head = label of 2-5 words, no full stop.
+# body = one complete sentence, capital first, full stop last, 75 characters at most. No digits, no dashes.
+points:
+  - head: Commits are snapshots
+    body: Each commit saves the project as it was, with a note on what changed.
+  - head: Add, then commit
+    body: Running git add picks the changes, and git commit saves them.
+  - head: Read the diff first
+    body: Check every changed line before saving it.
+  - head: Commit before the agent
+    body: A clean commit gives us a point to come back to.
+
+# Part 2, KNOWN TO UNKNOWN: two short labels (22 characters at most) for the top-right picture.
+known: Emma's repo              # the worked example from the video
+unknown: Any project folder     # where the same principles now apply
+
+pronounce: {}                   # written form -> spoken form, for the voice only (e.g. "VS Code": "V S Code")
+
+# The voice-over, one subtitle line per cue (70 characters at most). Joined, they are the narration.
+# show: what appears on that line. p1..p4 = principle cards; known, unknown, output = the three parts.
+# Two things on one line: "p1+p2@0.8" (p2 starts 0.8 s into the line). Every target exactly once, in order.
+cues:
+  - text: Our project lives in a repo,
+  - text: and every commit is a snapshot we chose to save.
+    show: p1
+  - text: We pick changes with git add, save them with git commit,
+    show: p2
+  - text: and read the diff before we do.
+    show: p3
+  - text: And before an agent touches anything, we commit first,
+    show: p4
+  - text: so there's a clean point to come back to.
+  - text: We did all of this on Emma's expense report,
+    show: known
+  - text: and it works the same on any project folder.
+    show: unknown
+  # Part 3, OUTPUT: what we can now do, said plainly. The green check lands here.
+  - text: Whatever changes now, Git shows it, and we can undo it.
+    show: output

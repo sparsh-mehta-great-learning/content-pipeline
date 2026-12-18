@@ -1,0 +1,77 @@
+{
+  "title": "Foundations and Prompting for Agents: Effort and Tokens: outro",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 10,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Effort and Tokens",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "Thinking is billed as output, and every turn resends the thread.",
+          "dur": 4.9,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "High effort pays off on hard jobs and wastes money on easy ones.",
+          "dur": 5.8,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "A fresh conversation for each piece of work keeps the thread short.",
+          "dur": 5.3,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "We run cheap first, rerun the failures at high effort,",
+          "dur": 4.5,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and tune effort before we switch models.",
+          "dur": 3.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "We tuned all of this on the daily delay summary,",
+          "dur": 4.5,
+          "beat": "The known card (The daily summary) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and it applies to every agent that sends us a bill.",
+          "dur": 4.9,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any agent's bill"
+        },
+        {
+          "id": "outroc8",
+          "text": "A short answer now comes with a short bill.",
+          "dur": 4.1,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "Willison": "Will ih son",
+    "Epoch": "eh pock",
+    "ACL": "A C L",
+    "AI": "A I"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

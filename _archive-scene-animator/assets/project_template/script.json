@@ -1,0 +1,16 @@
+{
+  "title": "New video",
+  "motif": "idea",
+  "scenes": [
+    {
+      "id": "scene1",
+      "title": "Scene title",
+      "tagline": "One short grey line that reuses the narration's key words",
+      "bg": "bg.png",
+      "cues": [
+        { "id": "c1", "text": "One idea per line: this is the first idea.", "dur": 4.1, "beat": "The robot appears" },
+        { "id": "c2", "text": "Second line: it explains why, in plain words.", "dur": 3.7, "beat": "The label slides in under the robot" }
+      ]
+    }
+  ]
+}

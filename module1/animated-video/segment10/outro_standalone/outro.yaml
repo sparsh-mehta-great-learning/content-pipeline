@@ -1,0 +1,35 @@
+points:
+- head: Thinking is billed
+  body: Vendors bill thinking as output, and every turn resends the thread.
+- head: Effort fits the job
+  body: High effort earns its cost on hard jobs and wastes it on easy ones.
+- head: Start fresh threads
+  body: A new conversation for each piece of work stops the rereading.
+- head: Run cheap first
+  body: We rerun the failures at high effort, then tune before switching.
+known: The daily summary
+unknown: Any agent's bill
+cues:
+- text: Thinking is billed as output, and every turn resends the thread.
+  show: p1
+- text: High effort pays off on hard jobs and wastes money on easy ones.
+  show: p2
+- text: A fresh conversation for each piece of work keeps the thread short.
+  show: p3
+- text: We run cheap first, rerun the failures at high effort,
+  show: p4
+- text: and tune effort before we switch models.
+- text: We tuned all of this on the daily delay summary,
+  show: known
+- text: and it applies to every agent that sends us a bill.
+  show: unknown
+- text: A short answer now comes with a short bill.
+  show: output
+module: Foundations and Prompting for Agents
+segment: 10
+video_title: Effort and Tokens
+pronounce:
+  Willison: Will ih son
+  Epoch: eh pock
+  ACL: A C L
+  AI: A I

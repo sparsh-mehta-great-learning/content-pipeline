@@ -1,0 +1,29 @@
+# Outro for Segment 4, Answers as Data. Rules: module-animator/references/intro-outro.md
+# module, segment and video_title come from the segment spec. Voice and pronunciation: the segment's own.
+points:
+- head: Lock the form
+  body: Structured output holds the model to a schema our code reads.
+- head: Code checks the values
+  body: Our own code still checks values such as the priority.
+- head: Retry once, then a person
+  body: A refused or broken reply gets one retry, then goes to a person.
+- head: Shape is never truth
+  body: A schema checks the shape, so we still open one output and read it.
+known: The ticket importer
+unknown: Any reply code reads
+cues:
+- text: Structured output holds the model to a form our code can read.
+  show: p1
+- text: The schema fixes syntax and types, and our code still checks values.
+  show: p2
+- text: A refused or broken reply gets one retry, then goes to a person.
+  show: p3
+- text: And a schema checks the shape only,
+  show: p4
+- text: so we open one output and ask which fields could be invented.
+- text: The overnight ticket importer was where we tried it,
+  show: known
+- text: and any code that reads a reply can lean on it.
+  show: unknown
+- text: Every step after the model now gets data it can check.
+  show: output

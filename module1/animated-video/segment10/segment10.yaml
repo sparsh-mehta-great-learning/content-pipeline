@@ -1,0 +1,799 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 10
+title: Effort and Tokens
+description: What the effort level changes, what thinking and a long thread cost, when to raise or lower effort, and why more thinking can lower accuracy.
+topic: "Effort level and token surface (from LO7)"
+learning_outcomes:
+  - "Pick a model tier, effort level and token surface for a prompt or agent, and justify the choice on accuracy, cost and speed (partly supported: the effort and token evidence is strong, and token surface has no vendor definition, so it is stated as practice)"
+motif: tokens
+voice_notes:
+  - Conversational pace, a host thinking aloud. Plain sentences, no rush.
+  - '"Simon Willison" is read "Simon Will ih son". "Epoch AI" is read "eh pock A I". "ACL" is read "A C L". "Anthropic", "OpenAI", "Claude" and "Gemini" are read as spelled. "xhigh" is spoken as "extra high".'
+  - Numbers, percentages and multiples in words ("twenty-two thousand, two hundred and seventy-six", "five and a half times"). The year is read "twenty twenty-six".
+pronounce:
+  Willison: "Will ih son"
+  Epoch: "eh pock"
+  ACL: "A C L"
+  AI: "A I"
+slides:
+  - layout: cover
+    title: Effort and Tokens
+    tagline: Two lines of answer, and a long hidden bill
+    idea: A two-line daily summary sits on screen; under it a long hidden thinking block unfolds and a token meter climbs past the answer; the question "What are we paying for?" appears
+    labels: [Visible answer, Hidden thinking, Token meter]
+    narration: >
+      An operations team has a shipment agent that writes a daily summary of late deliveries. The answer comes back
+      in two lines, and the team reads it at a glance. Then someone opens the usage page, and the bill for that
+      summary covers more than a page of text. Where did the rest go? Most of what a reasoning model spends never
+      shows in the chat window. The model thinks before it answers, and the meter counts every token of that
+      thinking. OpenAI's help center says reasoning tokens are billed as output tokens, so a short visible answer
+      can use more tokens than its displayed text suggests. Anthropic's list prices charge five times as much for
+      output as for input, so output is the costly direction. So the two lines we read are the small part of a
+      purchase we never saw. That matters to all of us. The operations lead gets a surprise on the invoice, the
+      developer gets a slow call, and the delivery manager gets a budget that missed. All three come back to one
+      question, and the settings that answer it are the subject of this segment.
+    cues:
+      - text: "An operations team has a shipment agent"
+        beat: "The shipment bot appears at the left with its label"
+      - text: "that writes a daily summary of late deliveries."
+        beat: "A dotted path runs from the bot toward the answer slot"
+      - text: "The answer comes back in two lines,"
+        beat: "The answer card appears with two text lines, labelled Visible answer"
+      - text: "and the team reads it at a glance."
+        beat: "The answer card outline lights blue"
+      - text: "Then someone opens the usage page,"
+        beat: "An empty token meter appears at the right"
+      - text: "and the bill for that summary covers more than a page of text."
+        beat: "The meter fills well past the height of the answer card"
+      - text: "Where did the rest go?"
+        beat: "A dashed hidden block outline appears under the answer with a question mark"
+      - text: "Most of what a reasoning model spends never shows in the chat window."
+        beat: "The hidden block fills with grey text bars and its label Hidden thinking"
+      - text: "The model thinks before it answers,"
+        beat: "The grey bars keep writing in, line after line"
+      - text: "and the meter counts every token of that thinking."
+        beat: "Tick marks climb the meter beside the hidden block"
+      - text: "OpenAI's help center says reasoning tokens"
+        beat: "A tag appears on the hidden block"
+      - text: "are billed as output tokens,"
+        beat: "The tag reads Billed as output"
+      - text: "so a short visible answer can use more tokens"
+        beat: "The meter fill and the hidden block light together"
+      - text: "than its displayed text suggests."
+        beat: "The answer card dims slightly while the hidden block stays lit"
+      - text: "Anthropic's list prices charge five times"
+        beat: "A tag 5 times the price appears on the meter"
+      - text: "as much for output as for input,"
+        beat: "The tag grows a little"
+      - text: "so output is the costly direction."
+        beat: "The tag holds; the meter pulses once"
+      - text: "So the two lines we read are the small part"
+        beat: "The answer card shrinks to a small bracket against the whole meter"
+      - text: "of a purchase we never saw."
+        beat: "The hidden block glows"
+      - text: "That matters to all of us."
+        beat: "The meter and the hidden block fade slightly"
+      - text: "The operations lead gets a surprise on the invoice,"
+        beat: "A pill Invoice surprise appears along the bottom"
+      - text: "the developer gets a slow call,"
+        beat: "A pill Slow call appears"
+      - text: "and the delivery manager gets a budget that missed."
+        beat: "A pill Missed budget appears"
+      - text: "All three come back to one question,"
+        beat: "The three pills fade out"
+      - text: "and the settings that answer it are the subject of this segment."
+        beat: "The question What are we paying for? appears large at the bottom"
+    sources:
+      - claim: OpenAI's help center says reasoning tokens are billed as output tokens, so a short visible answer can use more tokens than its displayed text suggests
+        refs: [prompt-template-seed]
+        url: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
+      - claim: Anthropic's list prices charge five times as much for output as for input
+        refs: [prompt-template-seed]
+        url: https://platform.claude.com/docs/en/about-claude/pricing
+        monitor: true
+      - claim: Most of what a reasoning model spends is invisible in the chat window
+        refs: [prompt-template-seed]
+  - layout: agenda
+    title: What this segment covers
+    tagline: Five questions about what one call costs
+    idea: Five numbered chips appear as each is spoken; the definitions chip shows three small pills for the terms
+    labels: [Terms, Effort, Thread, Dial, Evidence]
+    bullets:
+      - Define effort level, thinking tokens, token surface
+      - See what effort changes and what thinking costs
+      - Why a long thread costs more
+      - When to raise or lower effort
+      - Does more thinking help?
+    narration: >
+      Those hidden tokens raise five questions, and we take them in the order a careful person would ask them. First
+      we name the terms, effort level, thinking tokens and token surface, and the bill makes no sense without them.
+      Then we see what effort changes and what thinking costs. A long conversation has a cost of its own, so that
+      comes next. After it we face the decision we make every day, which is when to raise effort and when to lower
+      it. And we end on whether more thinking always helps, and the answer changes how we set the dial.
+    cues:
+      - text: "Those hidden tokens raise five questions,"
+        beat: "Five numbered chip outlines appear one after another"
+      - text: "and we take them in the order a careful person would ask them."
+        beat: "A dotted line joins the five numbers in order"
+      - text: "First we name the terms,"
+        beat: "Chip 1 text appears: Define effort level, thinking tokens, token surface"
+      - text: "effort level, thinking tokens and token surface,"
+        beat: "Three small pills appear under chip 1, one by one"
+      - text: "and the bill makes no sense without them."
+        beat: "Chip 1 lights"
+      - text: "Then we see what effort changes and what thinking costs."
+        beat: "Chip 2 text appears and lights"
+      - text: "A long conversation has a cost of its own,"
+        beat: "Chip 3 text appears"
+      - text: "so that comes next."
+        beat: "Chip 3 lights"
+      - text: "After it we face the decision we make every day,"
+        beat: "Chip 4 text appears"
+      - text: "which is when to raise effort and when to lower it."
+        beat: "Chip 4 lights"
+      - text: "And we end on whether more thinking always helps,"
+        beat: "Chip 5 text appears"
+      - text: "and the answer changes how we set the dial."
+        beat: "All five chips light together"
+  - layout: definition
+    title: Three terms for the bill
+    tagline: A dial, a hidden block and a boxed call
+    idea: Three pills, each with an example object; a dial from low to max, a hidden block billed as output, and a bot call with everything going in and out boxed
+    labels: [Effort level, Thinking tokens, Token surface, Low to max, Billed as output]
+    narration: >
+      The shipment agent needs a setting before it writes tomorrow's summary, and three terms decide what that
+      setting costs. The first is a dial on the model, which runs from low through medium, high and extra high to
+      max. Claude takes exactly those values, and OpenAI and Google offer the same kind of dial under their own
+      names. This is what we call the effort level, the setting that tells the model how hard to work before it
+      answers. Remember the hidden spend from the start? It has a name too. Thinking tokens are the tokens the model
+      writes while it works the problem out, before the answer we read. Vendors bill them as output, whether or not
+      we ever see them. Now the third term. Every call to the agent sends things in and gets things out: the
+      instructions, the files, the tool results, the thinking and the answer. The meter counts each of them. So the
+      token surface is everything that goes into a call and everything that comes out of it, and it is the whole of
+      what we can tune.
+    cues:
+      - text: "The shipment agent needs a setting"
+        beat: "A small bot appears at the top centre"
+      - text: "before it writes tomorrow's summary,"
+        beat: "A daily summary document appears beside the bot"
+      - text: "and three terms decide what that setting costs."
+        beat: "Three empty cards appear in a row and the bot fades out"
+      - text: "The first is a dial on the model,"
+        beat: "A dial appears in the first card"
+      - text: "which runs from low through medium, high and extra high to max."
+        beat: "The needle sweeps from Low to Max along five ticks"
+      - text: "Claude takes exactly those values,"
+        beat: "The five ticks light one by one"
+      - text: "and OpenAI and Google offer the same kind of dial"
+        beat: "Two small vendor chips appear under the dial"
+      - text: "under their own names."
+        beat: "The vendor chips glow"
+      - text: "This is what we call the effort level,"
+        beat: "The term pill Effort level appears above the dial"
+      - text: "the setting that tells the model how hard to work before it answers."
+        beat: "A short label How hard to work appears under the pill"
+      - text: "Remember the hidden spend from the start?"
+        beat: "A hidden block of grey bars appears in the second card"
+      - text: "It has a name too."
+        beat: "The block outline pulses"
+      - text: "Thinking tokens are the tokens the model writes"
+        beat: "The term pill Thinking tokens appears above the block"
+      - text: "while it works the problem out, before the answer we read."
+        beat: "A small visible answer appears under the block"
+      - text: "Vendors bill them as output,"
+        beat: "A tag Billed as output appears on the block"
+      - text: "whether or not we ever see them."
+        beat: "The block stays lit while the answer dims"
+      - text: "Now the third term."
+        beat: "A call box with a bot in the centre appears in the third card"
+      - text: "Every call to the agent sends things in and gets things out:"
+        beat: "An arrow enters the box from the left and another leaves at the right"
+      - text: "the instructions, the files, the tool results,"
+        beat: "Three small chips fly in along the entering arrow"
+      - text: "the thinking and the answer."
+        beat: "Two small chips leave along the other arrow"
+      - text: "The meter counts each of them."
+        beat: "A dashed outline encloses the whole call"
+      - text: "So the token surface is everything that goes into a call"
+        beat: "The term pill Token surface appears above the call"
+      - text: "and everything that comes out of it,"
+        beat: "The dashed outline lights"
+      - text: "and it is the whole of what we can tune."
+        beat: "All three cards light together"
+    sources:
+      - claim: Claude's effort setting takes low, medium, high, xhigh or max; OpenAI and Google have the same kind of setting under their own names
+        refs: [research-brief-claude, prompt-template-seed]
+        url: https://platform.claude.com/docs/en/build-with-claude/effort
+        date: 2026-12-15
+        monitor: true
+      - claim: Thinking is billed as output
+        refs: [prompt-template-seed]
+      - claim: Token surface has no vendor definition and is stated as practice, as everything that goes into and comes out of a call
+        refs: [research-brief-gemini, research-brief-claude]
+        side_taken: stated as practice, with no vendor named
+  - layout: comparison
+    title: What effort changes
+    tagline: Same prompt, more reading, more tools, more checks
+    idea: Two cards face each other on the same prompt; low effort reads one file, calls one tool and checks once; high effort reads many files, calls more tools, checks again, and a counter shows roughly seven times the tokens
+    labels: [Low effort, High effort, Files read, Tools called, Seven times the tokens]
+    narration: >
+      Suppose we run the same daily summary twice, once at low effort and once at high. At low effort the agent
+      reads one file, calls one tool and checks its answer once. That is quick and cheap, and for a short list of
+      late shipments it is probably enough. At high effort the same agent reads many files, calls more tools and
+      checks again before it commits. So effort controls more than the length of the thinking. It sets how much the
+      agent reads, how many tools it calls, and how far it pushes before it stops. Anthropic calls it a behavioral
+      signal, and says it is no strict token budget. On the same prompt, Anthropic's own illustrative figure is that
+      high effort generates roughly seven times more tokens than low. That is one vendor's example, so we treat it
+      as a scale to remember and test on our own work. And because defaults differ between products, we leave the
+      default on for anything outside the low effort jobs we list a little later.
+    cues:
+      - text: "Suppose we run the same daily summary twice,"
+        beat: "Two card outlines appear, facing each other"
+      - text: "once at low effort and once at high."
+        beat: "The card heads Low effort and High effort appear"
+      - text: "At low effort the agent reads one file,"
+        beat: "Left card, row Files read: one document icon"
+      - text: "calls one tool"
+        beat: "Left card, row Tools called: one tool icon"
+      - text: "and checks its answer once."
+        beat: "Left card, row Checks: one check badge"
+      - text: "That is quick and cheap,"
+        beat: "A short bar appears under the left card"
+      - text: "and for a short list of late shipments it is probably enough."
+        beat: "The left card outline lights"
+      - text: "At high effort the same agent reads many files,"
+        beat: "Right card, row Files read: six document icons"
+      - text: "calls more tools and checks again before it commits."
+        beat: "Right card rows Tools called and Checks fill with several icons"
+      - text: "So effort controls more than the length of the thinking."
+        beat: "A thin line joins the two cards and both light"
+      - text: "It sets how much the agent reads,"
+        beat: "Both Files read rows glow"
+      - text: "how many tools it calls,"
+        beat: "Both Tools called rows glow"
+      - text: "and how far it pushes before it stops."
+        beat: "Both Checks rows glow"
+      - text: "Anthropic calls it a behavioral signal,"
+        beat: "A label Behavioral signal appears between the bars"
+      - text: "and says it is no strict token budget."
+        beat: "A label No strict budget joins it"
+      - text: "On the same prompt, Anthropic's own illustrative figure"
+        beat: "A long bar starts to grow under the right card"
+      - text: "is that high effort generates roughly seven times"
+        beat: "The long bar reaches seven times the short bar"
+      - text: "more tokens than low."
+        beat: "The label Seven times the tokens appears on the long bar"
+      - text: "That is one vendor's example,"
+        beat: "A tag Vendor example appears"
+      - text: "so we treat it as a scale to remember and test on our own work."
+        beat: "The tag stays; both bars hold"
+      - text: "And because defaults differ between products,"
+        beat: "A Default pill appears between the cards"
+      - text: "we leave the default on for anything outside"
+        beat: "The Default pill lights"
+      - text: "the low effort jobs we list a little later."
+        beat: "The pill holds as the cards fade slightly"
+    sources:
+      - claim: In Claude, effort sets how many files the model reads, how many tools it calls and how much it verifies
+        refs: [prompt-template-seed, research-brief-claude]
+        url: https://platform.claude.com/docs/en/build-with-claude/effort
+        date: 2026-12-15
+        monitor: true
+      - claim: Effort is "a behavioral signal, not a strict token budget"
+        refs: [research-brief-claude]
+        url: https://platform.claude.com/docs/en/build-with-claude/effort
+        date: 2026-12-15
+        monitor: true
+      - claim: Anthropic's illustrative figure is that high effort generates roughly seven times more tokens than low on the same prompt
+        refs: [prompt-template-seed]
+        url: https://claude.com/blog/claude-model-and-effort-level-in-claude-code
+        monitor: true
+      - claim: Defaults differ between products, and the consumer page says defaults suffice for simple questions and general writing
+        refs: [prompt-template-seed]
+  - layout: comparison
+    title: What thinking costs
+    tagline: The answer we read is the small part
+    idea: Two bars for one simple drawing request, a short bar of visible output beside a very long bar of hidden reasoning, then two Epoch AI tiles
+    labels: [Visible output, Hidden reasoning, "3,223 tokens", "22,276 tokens"]
+    narration: >
+      The cost of thinking shows up clearly on a request small enough to fit in one sentence. Simon Willison, a
+      developer who tests new models in public, asked a local model to draw a simple picture. At its default high
+      effort, the model wrote three thousand, two hundred and twenty-three tokens of visible output. It also spent
+      twenty-two thousand, two hundred and seventy-six reasoning tokens that nobody saw. That is close to seven
+      times as much hidden work as visible. Is that one odd case? Epoch AI, a research group that tracks AI trends,
+      measured the pattern across benchmark runs. It found that reasoning models emit around eight times more tokens
+      on average than models that do not reason. And moving OpenAI's reasoning models from medium to high effort
+      raised their output by one point six times. So the answer we read is the small part of the spend, and the
+      thinking is the large part. Vendors bill thinking as output, so the large part sets the price, and a summary
+      that looks cheap can be a costly one to run.
+    cues:
+      - text: "The cost of thinking shows up clearly"
+        beat: "A baseline and a faint axis appear"
+      - text: "on a request small enough to fit in one sentence."
+        beat: "A small drawing document appears at the top, labelled One drawing request"
+      - text: "Simon Willison, a developer who tests new models in public,"
+        beat: "A person appears at the top with the name Simon Willison"
+      - text: "asked a local model to draw a simple picture."
+        beat: "A bot appears labelled Local model and an arrow runs from the person"
+      - text: "At its default high effort,"
+        beat: "A tag High effort appears on the bot"
+      - text: "the model wrote three thousand, two hundred and twenty-three tokens"
+        beat: "The short bar grows and its label Visible output appears"
+      - text: "of visible output."
+        beat: "The figure 3,223 tokens appears at the end of the short bar"
+      - text: "It also spent twenty-two thousand, two hundred and seventy-six"
+        beat: "The long bar grows far past the short one, labelled Hidden reasoning"
+      - text: "reasoning tokens that nobody saw."
+        beat: "The figure 22,276 tokens appears at the end of the long bar"
+      - text: "That is close to seven times as much hidden work as visible."
+        beat: "A bracket joins the two bar ends with the label About 7 times"
+      - text: "Is that one odd case?"
+        beat: "The person and bot fade out and a question mark appears above the bars"
+      - text: "Epoch AI, a research group that tracks AI trends,"
+        beat: "An empty tile labelled Epoch AI appears at the top left"
+      - text: "measured the pattern across benchmark runs."
+        beat: "A second empty tile appears beside it"
+      - text: "It found that reasoning models emit around eight times more tokens"
+        beat: "The first tile fills: 8 times more tokens"
+      - text: "on average than models that do not reason."
+        beat: "The first tile lights"
+      - text: "And moving OpenAI's reasoning models from medium to high effort"
+        beat: "The second tile gains its head OpenAI, medium to high"
+      - text: "raised their output by one point six times."
+        beat: "The second tile fills: 1.6 times the output"
+      - text: "So the answer we read is the small part of the spend,"
+        beat: "The short bar lights"
+      - text: "and the thinking is the large part."
+        beat: "The long bar lights"
+      - text: "Vendors bill thinking as output, so the large part sets the price,"
+        beat: "A tag Billed as output appears on the long bar"
+      - text: "and a summary that looks cheap can be a costly one to run."
+        beat: "Both bars and both tiles hold lit"
+    sources:
+      - claim: A local model at default high effort used 22,276 reasoning tokens to produce 3,223 tokens of visible output for a simple drawing request (Simon Willison, 16 August 2026)
+        refs: [prompt-template-seed]
+        url: https://simonwillison.net/2026/Aug/16/qwen-38-27b/
+        date: 2026-08-16
+      - claim: Epoch AI found reasoning models emit around 8 times more tokens on average than non-reasoning models, and medium to high effort raised OpenAI's reasoning output 1.6 times
+        refs: [prompt-template-seed]
+        url: https://epoch.ai/data-insights/output-length
+        date: 2025-04-17
+  - layout: process
+    title: A thread is resent every turn
+    tagline: Turn 40 re-reads the 39 before it
+    idea: A chat thread grows turn by turn and at each turn the whole stack is carried back to the model; turn 40 re-reads the 39 before it
+    labels: [Turn 1, Turn 40, Resent every turn, 5.5 times the cost]
+    narration: >
+      Thinking is one hidden cost, and the conversation itself is another. Suppose the operations team keeps one
+      chat thread open all week for the shipment agent and asks a new question every few minutes. Each question
+      feels small. But every turn sends the whole conversation back to the model, along with any documents attached
+      to it. Anthropic's Claude Code team puts it plainly: turn forty is also re-reading the thirty-nine turns
+      before it. One practitioner worked out the arithmetic and found that ten turns in one thread cost about five
+      and a half times as much as ten separate one-turn chats. Caching softens this, but the cache expires, and
+      changing the model or the effort mid-thread throws it away. So what do we do about it? Anthropic's help center
+      calls starting a new conversation for each piece of work the single most effective lever for both quality and
+      cost. The test is short. If the new message needs the earlier ones to make sense, we keep the thread. If it
+      does not, we start fresh.
+    cues:
+      - text: "Thinking is one hidden cost,"
+        beat: "A bot appears at the right"
+      - text: "and the conversation itself is another."
+        beat: "A thread stack with its first slab, labelled Turn 1, appears at the left"
+      - text: "Suppose the operations team keeps one chat thread open all week"
+        beat: "More slabs stack up as a counter rises"
+      - text: "for the shipment agent and asks a new question every few minutes."
+        beat: "The stack keeps growing; the counter reads Turn 12"
+      - text: "Each question feels small."
+        beat: "The newest slab lights alone"
+      - text: "But every turn sends the whole conversation back to the model,"
+        beat: "An arrow carries the whole stack to the bot"
+      - text: "along with any documents attached to it."
+        beat: "Small documents ride along with the stack"
+      - text: "Anthropic's Claude Code team puts it plainly:"
+        beat: "The counter runs on to Turn 40 and the label Turn 40 settles on the top slab"
+      - text: "turn forty is also re-reading the thirty-nine turns before it."
+        beat: "A bracket over the lower slabs reads Resent every turn"
+      - text: "One practitioner worked out the arithmetic"
+        beat: "The first picture fades out; a tall single thread and a row of ten separate chats appear"
+      - text: "and found that ten turns in one thread cost about"
+        beat: "A bar grows under the tall thread"
+      - text: "five and a half times as much as ten separate one-turn chats."
+        beat: "A short bar under the ten chats; the label 5.5 times the cost appears on the long bar"
+      - text: "Caching softens this,"
+        beat: "A small tag Cache appears with a green badge"
+      - text: "but the cache expires,"
+        beat: "The badge turns to a warning"
+      - text: "and changing the model or the effort mid-thread throws it away."
+        beat: "The tag fades with a stop badge"
+      - text: "So what do we do about it?"
+        beat: "The comparison fades out; a single new thread outline appears"
+      - text: "Anthropic's help center calls starting a new conversation"
+        beat: "A fresh thread tile labelled New conversation appears"
+      - text: "for each piece of work the single most effective lever"
+        beat: "Three fresh tiles appear, one per piece of work"
+      - text: "for both quality and cost."
+        beat: "The three tiles light"
+      - text: "The test is short."
+        beat: "A new message tile appears at the left"
+      - text: "If the new message needs the earlier ones to make sense,"
+        beat: "A dotted link runs from the message to the old thread"
+      - text: "we keep the thread."
+        beat: "A pill Keep the thread lights"
+      - text: "If it does not, we start fresh."
+        beat: "A pill Start fresh lights and the link is cut"
+    sources:
+      - claim: Each turn resends the conversation so far; "turn 40 is also re-reading the 39 turns before it" (Claude Code team)
+        refs: [prompt-template-seed]
+        url: https://claude.com/blog/maximizing-the-value-of-your-claude-code-sessions
+        date: 2026-08-14
+      - claim: Ten turns in one thread cost roughly 5.5 times ten separate one-turn conversations (one practitioner's worked arithmetic)
+        refs: [prompt-template-seed]
+        url: https://www.aicodex.to/articles/claude-session-economics
+        date: 2026-04-17
+      - claim: Changing model or effort mid-conversation invalidates the prompt cache
+        refs: [prompt-template-seed]
+      - claim: Anthropic calls clearing between tasks "the single most effective lever for both quality and cost"
+        refs: [prompt-template-seed]
+        url: https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code
+        date: 2026-04-15
+  - layout: comparison
+    title: When to raise or lower effort
+    tagline: Match the dial to the job
+    idea: Two cards face each other; raise effort for planning, multistep problems, document analysis and hard debugging; lower it for extraction, formatting, classification and short rewrites
+    labels: [Raise effort, Lower effort, Planning, Hard debugging, Extraction, Classification]
+    narration: >
+      Now we can decide where the dial belongs. The shipment agent does several jobs in a day, and they do not all
+      deserve the same effort. We raise it where studies show that thinking helps. Anthropic lists planning,
+      multistep problems, detailed document analysis and hard debugging, and OpenAI points reasoning models at
+      ambiguous tasks and dense contracts. One study explains why. Extra thinking pays off on hard prompts, while
+      easy prompts gain almost nothing from it. So we lower effort for extraction, formatting, classification and
+      short rewrites. OpenAI's cookbook names those four as the jobs for minimal reasoning, and Anthropic recommends
+      low effort for simple tasks and subagents, where speed and cost matter most. Pulling a tracking number out of
+      an email is extraction. Sorting a ticket into a queue is classification. Neither gains from a long think, so
+      both stay cheap. Planning how to reroute a week of delayed pallets does. So we match the dial to the job, and
+      we leave the default alone for anything we have not measured.
+    cues:
+      - text: "Now we can decide where the dial belongs."
+        beat: "Two card outlines appear, facing each other"
+      - text: "The shipment agent does several jobs in a day,"
+        beat: "A small bot appears between and above the cards"
+      - text: "and they do not all deserve the same effort."
+        beat: "The card heads Raise effort and Lower effort appear"
+      - text: "We raise it where studies show that thinking helps."
+        beat: "The Raise effort card lights"
+      - text: "Anthropic lists planning, multistep problems,"
+        beat: "Rows Planning and Multistep problems appear in the left card"
+      - text: "detailed document analysis and hard debugging,"
+        beat: "Rows Document analysis and Hard debugging appear"
+      - text: "and OpenAI points reasoning models at ambiguous tasks"
+        beat: "The four rows glow in turn"
+      - text: "and dense contracts."
+        beat: "A fifth row Dense contracts appears"
+      - text: "One study explains why."
+        beat: "A small label Hard prompts appears at the left card"
+      - text: "Extra thinking pays off on hard prompts,"
+        beat: "A rising mark appears beside the label"
+      - text: "while easy prompts gain almost nothing from it."
+        beat: "A flat mark appears at the right card"
+      - text: "So we lower effort for extraction, formatting,"
+        beat: "The Lower effort card lights with rows Extraction and Formatting"
+      - text: "classification and short rewrites."
+        beat: "Rows Classification and Short rewrites appear"
+      - text: "OpenAI's cookbook names those four as the jobs for minimal reasoning,"
+        beat: "The four right rows glow in turn"
+      - text: "and Anthropic recommends low effort for simple tasks and subagents,"
+        beat: "A tag Subagents appears on the right card"
+      - text: "where speed and cost matter most."
+        beat: "The tag stays; a small speed mark appears"
+      - text: "Pulling a tracking number out of an email is extraction."
+        beat: "A small email chip appears and the Extraction row lights"
+      - text: "Sorting a ticket into a queue is classification."
+        beat: "A ticket chip replaces it and the Classification row lights"
+      - text: "Neither gains from a long think, so both stay cheap."
+        beat: "Both right-hand chips settle with a small check"
+      - text: "Planning how to reroute a week of delayed pallets does."
+        beat: "A pallet chip appears at the left and the Planning row lights"
+      - text: "So we match the dial to the job,"
+        beat: "A pill Match dial to job appears between the cards"
+      - text: "and we leave the default alone for anything we have not measured."
+        beat: "A Default tag appears under the pill"
+    sources:
+      - claim: Anthropic lists math proofs, competition coding, project planning, detailed document analysis and multistep problems as cases where raising effort helps; OpenAI points high effort at hard debugging and deep planning
+        refs: [prompt-template-seed]
+        url: https://developers.openai.com/api/docs/guides/reasoning
+        monitor: true
+      - claim: Easy prompts gain almost nothing from extra compute (test-time compute study)
+        refs: [prompt-template-seed]
+      - claim: OpenAI's cookbook names extraction, formatting, classification and short rewrites as the jobs for minimal reasoning; Anthropic recommends low effort for simpler tasks such as subagents
+        refs: [prompt-template-seed]
+        url: https://platform.claude.com/docs/en/build-with-claude/effort
+  - layout: process
+    title: Run cheap first
+    tagline: Rerun only the failures at high effort
+    idea: Three nodes in a row; a bot runs every case at low effort, a check against the criteria marks the failures, and only those rerun at high effort; the pass rate holds at about half the cost
+    labels: [Run all low, Check criteria, Rerun failures high, Half the cost]
+    narration: >
+      Suppose we cannot tell in advance which summaries are hard. Then we find out cheaply. We run every case at low
+      effort first. Next we check each result against the criteria we wrote, and that check is where the pass and
+      fail marks come from. Only the cases that failed run again, this time at high effort. Anthropic's cost guide
+      describes this pattern for outputs we can check, and the pass rate held at about half the cost. The cost drops
+      because most cases never needed the expensive run. One thing holds the pattern up, which is a check we can run
+      by machine. Without criteria we cannot tell which cases failed, so every case would have to run at high
+      effort. This is also why we reach for the effort dial before the model dial. Anthropic's model guide says
+      tuning effort is often a better lever than switching models. And its academy tutorial adds that a frontier
+      model at medium or low effort often outperforms an older model at high or maximum effort. So the order of
+      repair is effort first, then tier.
+    cues:
+      - text: "Suppose we cannot tell in advance which summaries are hard."
+        beat: "Six small summary documents appear in a row at the top"
+      - text: "Then we find out cheaply."
+        beat: "A dotted path appears from the documents toward the first stage"
+      - text: "We run every case at low effort first."
+        beat: "The first stage, a bot labelled Run all low, appears and the documents flow into it"
+      - text: "Next we check each result against the criteria we wrote,"
+        beat: "The second stage, a checklist labelled Check criteria, appears"
+      - text: "and that check is where the pass and fail marks come from."
+        beat: "Four documents get green badges and two get red badges"
+      - text: "Only the cases that failed run again,"
+        beat: "The two red documents travel along the path"
+      - text: "this time at high effort."
+        beat: "The third stage, a bot labelled Rerun failures high, appears"
+      - text: "Anthropic's cost guide describes this pattern"
+        beat: "The whole path glows"
+      - text: "for outputs we can check,"
+        beat: "The checklist stage pulses"
+      - text: "and the pass rate held at about half the cost."
+        beat: "A tile Half the cost appears with a green badge"
+      - text: "The cost drops because most cases never needed the expensive run."
+        beat: "The four green documents glow; the third stage stays small"
+      - text: "One thing holds the pattern up,"
+        beat: "The checklist stage pulses again"
+      - text: "which is a check we can run by machine."
+        beat: "A small tag By machine appears on the checklist stage"
+      - text: "Without criteria we cannot tell which cases failed,"
+        beat: "A warning badge replaces the checklist marks"
+      - text: "so every case would have to run at high effort."
+        beat: "All six documents turn toward the third stage"
+      - text: "This is also why we reach for the effort dial before the model dial."
+        beat: "The picture fades; two steps appear, Effort first and Model tier"
+      - text: "Anthropic's model guide says tuning effort is often a better lever"
+        beat: "The Effort first step lights"
+      - text: "than switching models."
+        beat: "A takeaway tile appears: Anthropic advises tuning effort before switching models."
+      - text: "And its academy tutorial adds that a frontier model"
+        beat: "The tile holds; a small bot appears beside Model tier"
+      - text: "at medium or low effort often outperforms an older model"
+        beat: "A green badge appears on the frontier bot"
+      - text: "at high or maximum effort."
+        beat: "A smaller older bot with a dial at maximum appears beside it"
+      - text: "So the order of repair is effort first, then tier."
+        beat: "Both steps light in order, Effort first and then Model tier"
+    sources:
+      - claim: Anthropic's cost guide describes running low effort first and re-running only the failures at high; the pass rate held at about half the cost
+        refs: [prompt-template-seed]
+        url: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence
+        monitor: true
+      - claim: 'Anthropic: "Tuning effort is often a better lever than switching models"'
+        refs: [research-brief-claude, prompt-template-seed]
+        url: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model
+        date: 2026-12-15
+      - claim: Claude Academy says a frontier model at medium or low effort often outperforms an older model at high or maximum effort
+        refs: [prompt-template-seed]
+        url: https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat
+  - layout: comparison
+    title: Length is the cheap lever
+    tagline: Halve the output and the wait halves
+    idea: Two bars; halving the output tokens halves the response time, while halving the prompt saves only 1 to 5 percent
+    labels: [Halve the output, Halve the prompt, About half, 1 to 5 percent]
+    narration: >
+      Effort has a cheaper companion, which is the length of the answer itself. Output costs five times what input
+      costs, and vendors bill thinking as output, so a shorter answer saves more than a shorter prompt. OpenAI
+      measured it. Cutting the output tokens by half cuts the response time by about half, while cutting the prompt
+      by half saves only one to five percent. So we set the length in the prompt, in sentences or paragraphs, since
+      Anthropic's guidance says models track word counts poorly. For the daily summary that means asking for the
+      three worst delays and nothing else. Two habits trim the token surface from the other side. First, we name a
+      file by its path. The agent then reads it once, or reads only the part it needs, while a pasted document gets
+      re-read on every turn. Second, we switch off web search, research mode and the connectors that the task will
+      not use. Each tool definition and each tool result adds tokens. Neither habit changes how the agent thinks,
+      and both shrink what each call carries.
+    cues:
+      - text: "Effort has a cheaper companion,"
+        beat: "Two card outlines appear"
+      - text: "which is the length of the answer itself."
+        beat: "The card heads Halve the output and Halve the prompt appear"
+      - text: "Output costs five times what input costs,"
+        beat: "A small pair of token chips appears, output five times input"
+      - text: "and vendors bill thinking as output,"
+        beat: "A tag Thinking is output appears on the output chip"
+      - text: "so a shorter answer saves more than a shorter prompt."
+        beat: "The output chip lights"
+      - text: "OpenAI measured it."
+        beat: "A full-length time bar appears in each card"
+      - text: "Cutting the output tokens by half cuts the response time"
+        beat: "In the left card the time bar shrinks"
+      - text: "by about half,"
+        beat: "The label About half appears on the left bar"
+      - text: "while cutting the prompt by half saves only one to five percent."
+        beat: "The right bar shrinks very slightly and 1 to 5 percent appears"
+      - text: "So we set the length in the prompt,"
+        beat: "The cards fade; a prompt card appears"
+      - text: "in sentences or paragraphs,"
+        beat: "A label Sentences or paragraphs appears"
+      - text: "since Anthropic's guidance says models track word counts poorly."
+        beat: "A word count tag appears with a warning badge"
+      - text: "For the daily summary that means asking for the three worst delays"
+        beat: "The prompt card text appears: Name the three worst delays and stop."
+      - text: "and nothing else."
+        beat: "A short two-line answer appears under the prompt"
+      - text: "Two habits trim the token surface from the other side."
+        beat: "The picture fades; a bot call box appears in the centre"
+      - text: "First, we name a file by its path."
+        beat: "A document chip labelled File path arrives at the bot"
+      - text: "The agent then reads it once, or reads only the part it needs,"
+        beat: "One arrow carries the chip in once and a green badge appears"
+      - text: "while a pasted document gets re-read on every turn."
+        beat: "A pasted document with three repeating arrows and a warning badge appears"
+      - text: "Second, we switch off web search, research mode"
+        beat: "Tool chips Web search and Research appear"
+      - text: "and the connectors that the task will not use."
+        beat: "A third chip Connectors appears and all three get stop badges"
+      - text: "Each tool definition and each tool result adds tokens."
+        beat: "The three chips shrink away from the call box"
+      - text: "Neither habit changes how the agent thinks,"
+        beat: "The call box holds"
+      - text: "and both shrink what each call carries."
+        beat: "The call box outline tightens around less"
+    sources:
+      - claim: Cutting output tokens by half cuts response time by about half; cutting the prompt by half saves only 1 to 5 percent (OpenAI)
+        refs: [prompt-template-seed]
+        url: https://developers.openai.com/api/docs/guides/latency-optimization
+        monitor: true
+      - claim: Anthropic's latency guidance says to specify length in sentences or paragraphs, which models track better than word counts
+        refs: [prompt-template-seed]
+        url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency
+      - claim: Anthropic's list prices charge five times as much for output as for input
+        refs: [prompt-template-seed]
+        url: https://platform.claude.com/docs/en/about-claude/pricing
+      - claim: A pasted document in an agent surface is re-read on every turn; naming the file by path lets the agent read it once or read only the part it needs
+        refs: [prompt-template-seed]
+      - claim: Each tool definition and each tool result is tokens, so unused web search, research and connectors should be disabled
+        refs: [prompt-template-seed]
+  - layout: comparison
+    title: More thinking, worse answers
+    tagline: The evidence against turning the dial to max
+    idea: One card shows the expectation, more thinking giving a better answer; the other shows a bot spending 1,953% more tokens on "2 + 3" and abandoning a correct answer
+    labels: [Expected, Found, More thinking, "1,953% more tokens"]
+    narration: >
+      It is tempting to turn the dial up and trust the result. We expect more thinking to give a better answer. The
+      evidence says otherwise, and has for three years. The first systematic study asked reasoning models for the
+      sum of two and three. They spent one thousand, nine hundred and fifty-three percent more tokens than
+      conventional models, and one answer ran to thirteen separate solutions of the same addition. Is that only a
+      toy sum? The pattern holds on real work too. On agentic software tasks, higher overthinking scores went with
+      lower success, and picking the less overthought run raised success by almost thirty percent while cutting
+      compute by forty-three percent. A twenty twenty-six study at the ACL language conference found models
+      abandoning correct answers when pushed to reason longer. Anthropic's own guidance says max adds significant
+      cost for relatively small quality gains. OpenAI says to use extra high only when our own tests show a clear
+      benefit. So we do not start at max. A frontier model at max effort on every trivial step, with no measurement,
+      is how teams optimize the wrong thing.
+    cues:
+      - text: "It is tempting to turn the dial up and trust the result."
+        beat: "Two card outlines appear; the left card head Expected appears"
+      - text: "We expect more thinking to give a better answer."
+        beat: "A rising line appears in the left card labelled More thinking"
+      - text: "The evidence says otherwise,"
+        beat: "The right card head Found appears"
+      - text: "and has for three years."
+        beat: "The right card gains a first row frame"
+      - text: "The first systematic study asked reasoning models"
+        beat: "A small bot appears in the right card"
+      - text: "for the sum of two and three."
+        beat: "A speech bubble 2 + 3 appears"
+      - text: "They spent one thousand, nine hundred and fifty-three percent"
+        beat: "A counter runs up toward 1,953% more tokens"
+      - text: "more tokens than conventional models,"
+        beat: "The counter settles on 1,953% more tokens"
+      - text: "and one answer ran to thirteen separate solutions"
+        beat: "A stack of thirteen thin solution slabs builds under the bot"
+      - text: "of the same addition."
+        beat: "The stack holds"
+      - text: "Is that only a toy sum?"
+        beat: "The bubble and stack fade out"
+      - text: "The pattern holds on real work too."
+        beat: "A row Lower agent success appears with a falling mark"
+      - text: "On agentic software tasks, higher overthinking scores"
+        beat: "The row gets a small overthinking marker"
+      - text: "went with lower success,"
+        beat: "The falling mark darkens"
+      - text: "and picking the less overthought run raised success"
+        beat: "A second small bar pair appears in the row"
+      - text: "by almost thirty percent while cutting compute by forty-three percent."
+        beat: "The pair shows success up and compute down"
+      - text: "A twenty twenty-six study at the ACL language conference found"
+        beat: "The row fades; a row Correct answers abandoned appears"
+      - text: "models abandoning correct answers when pushed to reason longer."
+        beat: "A correct check badge turns into a cross"
+      - text: "Anthropic's own guidance says max adds significant cost"
+        beat: "A row Small gains at max appears"
+      - text: "for relatively small quality gains."
+        beat: "A tiny gain bar sits beside a tall cost bar"
+      - text: "OpenAI says to use extra high only when our own tests"
+        beat: "A small dial at max appears"
+      - text: "show a clear benefit."
+        beat: "A tick appears beside a Test first tag"
+      - text: "So we do not start at max."
+        beat: "A stop badge settles on the left card rising line"
+      - text: "A frontier model at max effort on every trivial step,"
+        beat: "The left card fades; a bot with a dial at max appears"
+      - text: "with no measurement, is how teams optimize the wrong thing."
+        beat: "A warning badge appears on the bot"
+    sources:
+      - claim: o1-style models spent 1,953 percent more tokens than conventional models on "2+3=?", with one example running to 13 separate solutions (Chen et al., arXiv 2412.21187, 2024)
+        refs: [prompt-template-seed]
+        url: https://arxiv.org/abs/2412.21187
+        date: 2024-12-30
+      - claim: On agentic software tasks higher overthinking scores correlated with lower success; picking the less overthought trajectory raised success almost 30 percent and cut compute 43 percent (Cuadron et al., 2025)
+        refs: [prompt-template-seed]
+        url: https://arxiv.org/abs/2502.08235
+      - claim: A 2026 Findings of ACL paper found models abandoning correct answers under extended reasoning
+        refs: [prompt-template-seed]
+        url: https://arxiv.org/abs/2604.10739
+      - claim: Anthropic's effort page says max adds significant cost for relatively small quality gains; OpenAI says to use extra high only when evals show a clear benefit that justifies the extra latency and cost
+        refs: [prompt-template-seed]
+        url: https://platform.claude.com/docs/en/build-with-claude/effort
+      - claim: Model selection breaks down when teams run a frontier model at max effort on every trivial step without measuring latency or thinking-token spend
+        refs: [research-brief-gemini]
+        url: https://platform.claude.com/docs/en/build-with-claude/effort
+        date: 2026-12-15
+  - layout: summary
+    title: What we established
+    tagline: Five points, in the order we met them
+    idea: Five points light one per line in the order taught, with the shipment summary as a small anchor, then all light together
+    labels: [Effort and surface, "Reads, calls, checks", Fresh conversation, Cheap first, Effort before model]
+    bullets:
+      - Effort level and token surface set every call
+      - Higher effort reads, calls, checks more
+      - Fresh conversation for each piece of work
+      - Run cheap first, rerun failures high
+      - Tune effort before switching models
+    narration: >
+      We started from two lines of answer, and they were the small part of what we spent. The effort level and the
+      token surface set the cost of every call. Vendors bill thinking tokens as output and every turn resends the
+      thread. Higher effort makes the agent read more, call more tools and check more, so it earns its cost on hard
+      jobs and wastes it on easy ones. A fresh conversation for each piece of work stops the thread from being
+      re-read all week. We run cheap first, and we rerun the failures at high effort. And when a result disappoints,
+      we tune effort before we switch models. Whether any of this worked is a question that only criteria can
+      answer, and writing the criteria that tell us is where the next segment starts.
+    cues:
+      - text: "We started from two lines of answer,"
+        beat: "The small anchor, the two-line summary, appears at the left"
+      - text: "and they were the small part of what we spent."
+        beat: "The anchor holds beside an empty list"
+      - text: "The effort level and the token surface set the cost of every call."
+        beat: "Point one lights: Effort level and token surface"
+      - text: "Vendors bill thinking tokens as output"
+        beat: "Point one holds"
+      - text: "and every turn resends the thread."
+        beat: "Point one holds with a small meter"
+      - text: "Higher effort makes the agent read more,"
+        beat: "Point two lights: Reads, calls, checks"
+      - text: "call more tools and check more,"
+        beat: "Point two holds"
+      - text: "so it earns its cost on hard jobs and wastes it on easy ones."
+        beat: "Point two holds"
+      - text: "A fresh conversation for each piece of work"
+        beat: "Point three lights: Fresh conversation"
+      - text: "stops the thread from being re-read all week."
+        beat: "Point three holds"
+      - text: "We run cheap first, and we rerun the failures at high effort."
+        beat: "Point four lights: Cheap first"
+      - text: "And when a result disappoints, we tune effort before we switch models."
+        beat: "Point five lights: Effort before model"
+      - text: "Whether any of this worked is a question"
+        beat: "All five points light together"
+      - text: "that only criteria can answer,"
+        beat: "The anchor glows"
+      - text: "and writing the criteria that tell us"
+        beat: "The anchor and list hold"
+      - text: "is where the next segment starts."
+        beat: "The anchor and list hold"

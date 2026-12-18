@@ -1,0 +1,767 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 2
+title: Defining a Tool
+topic: 'Tools: tool definitions; input schemas'
+description: What the model receives about a tool, how to write a description and a schema, what each tool can read, do and remember, and a spec a coding agent can build from.
+learning_outcomes:
+- 'Set up a project for a piece of their own work, state what each tool in it can read, do and remember, and specify a tool for the coding agent to build with its inputs, outputs, failure behaviour, and
+  structured output a script can check (partly supported: the read, do, remember card is stated as practice; the tool spec elements are supported by the Claude and OpenAI tool documentation)'
+motif: tool
+voice_notes:
+- Conversational pace, a host thinking through a design with colleagues. Plain sentences, no rush.
+- JSON is read "jay son". Poka-yoke is read "poe kah yoh kay". SWE-bench is read "swee bench". Tool names such as get_order are read as plain words, "get order".
+- Numbers are spoken as words. Order numbers are described, never read out digit by digit.
+pronounce:
+  JSON: jay son
+  poka-yoke: poe kah yoke ay
+  SWE-bench: swee bench
+  get_order: get order
+  draft_customer_email: draft customer email
+  lookup_policy: lookup policy
+  github_list_prs: git hub list P Rs
+  slack_send_message: slack send message
+  github_pr: git hub P R
+  additionalProperties: additional properties
+  order_id: order I D
+  ORD-: O R D
+  Anthropic's: Anthropic's
+slides:
+- layout: cover
+  title: Defining a Tool
+  tagline: What the model knows about a tool, and who told it
+  idea: A customer asks where an order is with no number; the bot calls get_order with an invented number; the call goes through to the server; then the question
+  labels:
+  - Where is my order?
+  - get_order
+  - Invented number
+  - Call goes through
+  narration: 'Suppose a customer asks a support chat where their order is. There is no order number in it, no email address, nothing a lookup could use. We would expect the agent to ask for one. Instead
+    the model reaches for its lookup tool, get_order, and fills in the one field it needs with a number it made up. Nobody gave it that number. It looks real and has the right shape, so the call goes through
+    to the server. The server finds an order with that number, and the agent starts describing a parcel that belongs to someone else. The answer came with a delivery date, so the customer trusts it. Anthropic''s
+    own guidance names this failure: models guess parameters that nobody provided. Its example is a weather lookup that comes back for New York when the user never named a city. Nothing in the model or
+    the server broke. Both followed their instructions. So what does the model actually know about a tool, and who told it?'
+  cues:
+  - text: Suppose a customer asks a support chat
+    beat: The customer appears at the left of the stage
+  - text: where their order is.
+    beat: A speech bubble with the question appears above the customer
+  - text: There is no order number in it, no email address,
+    beat: The support agent bot appears in the middle
+  - text: nothing a lookup could use.
+    beat: A dashed empty slot appears beside the question; the bot lights
+  - text: We would expect the agent to ask for one.
+    beat: The bot stays lit; a question mark pulses beside the empty slot
+  - text: Instead the model reaches for its lookup tool, get_order,
+    beat: A get_order chip rises from the bot
+  - text: and fills in the one field it needs with a number it made up.
+    beat: An order number fills the chip and the label Invented number appears
+  - text: Nobody gave it that number.
+    beat: The invented number is outlined
+  - text: It looks real and has the right shape,
+    beat: The chip is outlined as valid
+  - text: so the call goes through to the server.
+    beat: The chip travels along the dotted path to the order server; the label Call goes through appears with a warning badge
+  - text: The server finds an order with that number,
+    beat: The server stays lit and the warning badge pulses
+  - text: and the agent starts describing a parcel that belongs to someone else.
+    beat: A parcel tile for someone else's order appears under the server
+  - text: The answer came with a delivery date, so the customer trusts it.
+    beat: The parcel tile shows a delivery date
+  - text: 'Anthropic''s own guidance names this failure:'
+    beat: The invented number is outlined again
+  - text: models guess parameters that nobody provided.
+    beat: The outline holds on the number
+  - text: Its example is a weather lookup that comes back for New York
+    beat: No new element; the chip glows
+  - text: when the user never named a city.
+    beat: The chip dims
+  - text: Nothing in the model or the server broke.
+    beat: Everything fades except the bot and the server
+  - text: Both followed their instructions.
+    beat: No new element; the previous beat holds
+  - text: So what does the model actually know about a tool, and who told it?
+    beat: The question tile rises under the bot
+  sources:
+  - claim: Models guess unprovided parameters on ambiguous requests, for example inventing a city for a weather lookup when none was given (moved here to an order lookup)
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+    date: '2026-12-15'
+  - claim: Order number shown on screen (ORD- plus six digits) is an invented illustration
+    refs:
+    - research-brief-claude
+- layout: agenda
+  title: What this segment covers
+  tagline: Five steps, in the order we would build a tool
+  idea: Five numbered chips appear one per line; the first carries three small pills
+  labels:
+  - Tool definition
+  - Input schema
+  - Tool call
+  bullets:
+  - Define tool definition, input schema and tool call
+  - See what the model receives about every tool
+  - Write descriptions that say when not to use
+  - Write a schema that rejects invented fields
+  - State what each tool can read, do and remember
+  narration: 'Fixing that call takes five steps, in the order we would build a tool. First we define three terms: tool definition, input schema and tool call, so everything after them can lean on those
+    words. Then we look at what the model receives about every tool, since that is all it has to go on. Next comes the description, which has to say when not to use a tool. After that we write a schema
+    that rejects fields nobody should invent. Last, we state what each tool can read, do and remember, since that decides how much damage a wrong call can do.'
+  cues:
+  - text: Fixing that call takes five steps, in the order we would build a tool.
+    beat: Chip row appears empty; first chip number pops
+  - text: 'First we define three terms: tool definition,'
+    beat: Chip 1 text appears with three pills one by one
+  - text: input schema and tool call,
+    beat: No new element; the previous beat holds
+  - text: so everything after them can lean on those words.
+    beat: The three pills stay lit
+  - text: Then we look at what the model receives about every tool,
+    beat: Chip 2 appears
+  - text: since that is all it has to go on.
+    beat: Chip 2 stays lit
+  - text: Next comes the description, which has to say when not to use a tool.
+    beat: Chip 3 appears
+  - text: After that we write a schema that rejects fields nobody should invent.
+    beat: Chip 4 appears
+  - text: Last, we state what each tool can read, do and remember,
+    beat: Chip 5 appears
+  - text: since that decides how much damage a wrong call can do.
+    beat: All five chips light together
+- layout: definition
+  title: A tool, as a service-desk form
+  tagline: Definition, schema and call, each with its job
+  idea: A service-desk form that names itself, lists required fields and returns a receipt; three pills build in turn and outline its parts
+  labels:
+  - Tool definition
+  - Input schema
+  - Tool call
+  - Service-desk form
+  narration: So to put names on those parts, think about the form we fill in to request a new laptop from the service desk. It has a name and a plain description of what it is for. It lists the fields we
+    have to complete, and it hands back a receipt. A tool works the same way for a model. The name and the description of when to use it make up the tool definition, and it is all the model knows about
+    the tool. The list of fields, written in JSON, a text format for structured data, is the input schema. It says which fields we must supply and what each one holds. When the model wants the form submitted,
+    it writes out a request, and that request is a tool call. A call is only a request, though. Our own code decides whether it runs, with which values, and what comes back. The model fills in the form
+    and never goes near the desk. So the definition is what the model reads, the schema is what it fills in, and the call is what it asks for.
+  cues:
+  - text: So to put names on those parts,
+    beat: The service-desk form appears with its header, description bars, fields and receipt strip
+  - text: think about the form we fill in to request a new laptop
+    beat: No new element; the previous beat holds
+  - text: from the service desk.
+    beat: The label Service-desk form appears above it
+  - text: It has a name and a plain description of what it is for.
+    beat: The header and description block is tinted
+  - text: It lists the fields we have to complete,
+    beat: The three field boxes are tinted
+  - text: and it hands back a receipt.
+    beat: The receipt strip is tinted
+  - text: A tool works the same way for a model.
+    beat: All parts dim to normal; the form holds
+  - text: The name and the description of when to use it
+    beat: An outline surrounds the header and description
+  - text: make up the tool definition,
+    beat: The pill Tool definition appears with its short label
+  - text: and it is all the model knows about the tool.
+    beat: No new element; the previous beat holds
+  - text: The list of fields, written in JSON,
+    beat: An outline surrounds the field boxes
+  - text: a text format for structured data,
+    beat: No new element; the previous beat holds
+  - text: is the input schema.
+    beat: The pill Input schema appears with its short label
+  - text: It says which fields we must supply and what each one holds.
+    beat: The required marks light on the fields
+  - text: When the model wants the form submitted, it writes out a request,
+    beat: A small bot appears and a dotted arrow reaches the form
+  - text: and that request is a tool call.
+    beat: The pill Tool call appears with its short label
+  - text: A call is only a request, though.
+    beat: The dotted arrow shows a small gate before the form
+  - text: Our own code decides whether it runs,
+    beat: The gate lights
+  - text: with which values, and what comes back.
+    beat: No new element; the previous beat holds
+  - text: The model fills in the form and never goes near the desk.
+    beat: The bot stays on its side of the gate
+  - text: So the definition is what the model reads,
+    beat: The first two pills light
+  - text: the schema is what it fills in,
+    beat: No new element; the previous beat holds
+  - text: and the call is what it asks for.
+    beat: All three pills light
+  sources:
+  - claim: 'A tool definition works like an internal service-desk form: name, when to submit it, mandatory fields (the input schema), a receipt (the tool result)'
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+    date: '2026-12-15'
+  - claim: A tool is a name, a plain-language description of when to use it and an input schema in JSON Schema; the model only requests a call and our code decides what the tool can read, do and remember
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: '2026-12-15'
+- layout: comparison
+  title: What the model receives
+  tagline: Every tool rides along on every turn
+  idea: 'Two cards: what the model sees, with a tool block that grows as tools are added, and what our code controls; the line The model only asks lights on both'
+  labels:
+  - Model sees
+  - Our code controls
+  - Tokens each turn
+  - The model only asks
+  narration: 'Then what does the model actually receive about a tool? Every request we send carries the tool names, descriptions and schemas, written out as text next to the conversation. The model reads
+    all of it again on every turn. That is the whole of its picture of the tool: a name, a description and a list of fields. Each turn means one more trip round the loop. Add a tool and that block grows,
+    and so does the count of tokens, the small pieces of text the model reads and we pay for. A few dozen overlapping tools inflate that cost on every turn, and they give the model more to choose between.
+    Now consider what the model cannot do. It cannot run anything. It asks. Our code decides whether the call runs at all, what the tool may touch, and what comes back. Picture a new hire who can fill in
+    any form but holds no key to the building. That gap is where we manage the risk. The model only asks, and we answer.'
+  cues:
+  - text: Then what does the model actually receive about a tool?
+    beat: The left card appears with its head Model sees
+  - text: Every request we send carries the tool names,
+    beat: The instructions block and the conversation block appear
+  - text: descriptions and schemas,
+    beat: No new element; the previous beat holds
+  - text: written out as text next to the conversation.
+    beat: The tool block appears under them with the first tool
+  - text: The model reads all of it again on every turn.
+    beat: A highlight sweeps the whole stack once
+  - text: 'That is the whole of its picture of the tool:'
+    beat: The highlight holds on the tool block
+  - text: a name, a description and a list of fields.
+    beat: No new element; the previous beat holds
+  - text: Each turn means one more trip round the loop.
+    beat: The stack pulses once
+  - text: Add a tool and that block grows, and so does the count of tokens,
+    beat: Two more tools join the block and the meter rises; the label Tokens each turn appears
+  - text: the small pieces of text the model reads and we pay for.
+    beat: The meter fills further
+  - text: A few dozen overlapping tools inflate that cost on every turn,
+    beat: The block stays full and the meter peaks
+  - text: and they give the model more to choose between.
+    beat: The meter holds; the left card stays lit
+  - text: Now consider what the model cannot do.
+    beat: The right card appears with its head Our code controls
+  - text: It cannot run anything. It asks.
+    beat: 'The first control tile appears: Whether the call runs'
+  - text: Our code decides whether the call runs at all,
+    beat: The first tile lights
+  - text: what the tool may touch, and what comes back.
+    beat: The second and third tiles appear in turn
+  - text: Picture a new hire who can fill in any form
+    beat: The three tiles stay lit
+  - text: but holds no key to the building.
+    beat: No new element; the previous beat holds
+  - text: That gap is where we manage the risk.
+    beat: A thin line joins the two cards
+  - text: The model only asks, and we answer.
+    beat: Both cards light and the tile The model only asks appears
+  sources:
+  - claim: Every API call with tools enabled injects tool names, descriptions and JSON Schema parameter definitions into the model's input
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/about-claude/pricing
+    date: '2026-12-15'
+  - claim: Exposing dozens of overlapping tools inflates input token spend on every turn and increases tool-selection confusion
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+    date: '2026-12-15'
+  - claim: The model only requests a call; our code decides what the tool can read, do and remember
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    - research-brief-openai
+- layout: excerpt
+  title: The description
+  tagline: Four sentences that say when, and when not
+  idea: A text panel holds the get_order description in four line groups; one callout per group; the caption quotes Anthropic
+  labels:
+  - What it does
+  - When to use it
+  - When not to
+  - The caveat
+  narration: 'Now back to the customer who gave no order number. The model guessed because nothing in the description told it not to. So we rewrite the description, and Anthropic says this part decides
+    the most. Its guide to defining tools asks for three to four sentences. The first says what the tool does: it fetches the status and delivery date of one order by its exact number. The second says when
+    to use it, which is whenever the customer has given an order number. The third says when not to: do not use it for name searches, and ask the customer for the number. That one sentence would have stopped
+    our invented number. The fourth carries a caveat: the result shows the last scan only, so a parcel can be newer than the screen. Anthropic''s advice is to give tool descriptions just as much prompt
+    engineering attention as the overall prompt. And a tool name should carry its service, as in github_list_prs or slack_send_message, so no two tools share a vague name like search.'
+  cues:
+  - text: Now back to the customer who gave no order number.
+    beat: The panel appears with the tool name get_order and an empty body
+  - text: The model guessed because nothing in the description told it not to.
+    beat: A faint placeholder line sits in the panel
+  - text: So we rewrite the description,
+    beat: The quote caption appears at the bottom
+  - text: and Anthropic says this part decides the most.
+    beat: No new element; the previous beat holds
+  - text: Its guide to defining tools asks for three to four sentences.
+    beat: Four empty line groups appear
+  - text: 'The first says what the tool does:'
+    beat: Group one fades in with the callout What it does
+  - text: it fetches the status and delivery date
+    beat: Group one holds lit
+  - text: of one order by its exact number.
+    beat: No new element; the previous beat holds
+  - text: The second says when to use it,
+    beat: Group two fades in with the callout When to use it
+  - text: which is whenever the customer has given an order number.
+    beat: Group two holds lit
+  - text: 'The third says when not to:'
+    beat: Group three fades in with the callout When not to
+  - text: do not use it for name searches, and ask the customer for the number.
+    beat: Group three stays lit and is outlined
+  - text: That one sentence would have stopped our invented number.
+    beat: The outline pulses once on group three
+  - text: 'The fourth carries a caveat: the result shows the last scan only,'
+    beat: Group four fades in with the callout The caveat
+  - text: so a parcel can be newer than the screen.
+    beat: Group four holds lit
+  - text: Anthropic's advice is to give tool descriptions
+    beat: All four groups light together
+  - text: just as much prompt engineering attention as the overall prompt.
+    beat: The panel holds
+  - text: And a tool name should carry its service, as in github_list_prs
+    beat: A name tag github_list_prs appears above the panel
+  - text: or slack_send_message, so no two tools share a vague name like search.
+    beat: A second tag slack_send_message appears beside it
+  sources:
+  - claim: Anthropic calls detailed descriptions "by far the most important factor in tool performance"; 3 to 4 sentences per tool covering what it does, when to use and not use it, parameter semantics
+      and caveats
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+    date: '2026-12-15'
+  - claim: Service-prefixed namespacing of tool names (github_list_prs, slack_send_message)
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+    date: '2026-12-15'
+  - claim: Tool descriptions deserve "just as much prompt engineering attention as your overall prompts" (Anthropic)
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: '2026-12-15'
+  - claim: 'Description excerpt with a not-for-name-searches boundary: adapted from the crm_lookup_account example, renamed to get_order'
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+    date: '2026-12-15'
+- layout: excerpt
+  title: The schema
+  tagline: A shape for every call, and a limit on the shape
+  idea: A code panel shows the get_order schema in four line groups with one callout each; the tile says a call can match and still be wrong
+  labels:
+  - Required field
+  - Its format
+  - No invented fields
+  - Strict
+  narration: But a description only tells the model when to call. The schema tells it what a call may contain, and we write it in JSON. For get_order it is short, and four details do almost all the work.
+    One field, order_id, must be present, so the platform refuses a call without an order number. The field also states its format, ORD- followed by six digits, which gives the model something to check
+    its guess against. Then additionalProperties set to false rejects any field we did not list, so the model cannot invent a customer name and slip it in. Last, strict set to true makes the platform hold
+    every call to that shape. Strictness has a price. Anthropic warns that strict mode across many complex tools can hit compilation limits and slow the first request, so it advises keeping strict mode
+    for the critical tools. And it guarantees shape only. A call can match the schema, carry a well-formed number that belongs to someone else, and still be the wrong call.
+  cues:
+  - text: But a description only tells the model when to call.
+    beat: The code panel appears with the input_schema opening line
+  - text: The schema tells it what a call may contain, and we write it in JSON.
+    beat: The panel holds; the first lines are visible
+  - text: For get_order it is short, and four details do almost all the work.
+    beat: The remaining lines appear dimmed
+  - text: One field, order_id, must be present,
+    beat: The required line lights with the callout Required field
+  - text: so the platform refuses a call without an order number.
+    beat: The callout holds
+  - text: The field also states its format, ORD- followed by six digits,
+    beat: The format lines light with the callout Its format
+  - text: which gives the model something to check its guess against.
+    beat: The callout holds
+  - text: Then additionalProperties set to false
+    beat: The additionalProperties line lights with the callout No invented fields
+  - text: rejects any field we did not list,
+    beat: No new element; the previous beat holds
+  - text: so the model cannot invent a customer name and slip it in.
+    beat: A crossed-out extra field appears beside the line
+  - text: Last, strict set to true
+    beat: The strict line lights with the callout Strict
+  - text: makes the platform hold every call to that shape.
+    beat: No new element; the previous beat holds
+  - text: Strictness has a price.
+    beat: The strict callout pulses
+  - text: Anthropic warns
+    beat: A small warning badge appears at the callout
+  - text: that strict mode across many complex tools can hit compilation limits
+    beat: No new element; the previous beat holds
+  - text: and slow the first request,
+    beat: The badge holds
+  - text: so it advises keeping strict mode for the critical tools.
+    beat: The badge holds
+  - text: And it guarantees shape only.
+    beat: All four callouts dim
+  - text: A call can match the schema,
+    beat: The tile A call can match the schema and still be the wrong call appears
+  - text: carry a well-formed number that belongs to someone else,
+    beat: No new element; the previous beat holds
+  - text: and still be the wrong call.
+    beat: The tile holds
+  sources:
+  - claim: 'Schema excerpt adapted from the get_invoice example: required field, format description ''INV- plus 6 digits'' renamed to an order format, additionalProperties false, strict true'
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: '2026-12-15'
+  - claim: 'A schema-valid call can still be the wrong call: strict mode guarantees shape, not judgement'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+  - claim: 'Enabling strict: true across many complex tools can hit grammar-compilation limits and add first-request latency; Anthropic advises reserving strict mode for critical tools'
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    date: '2026-12-15'
+- layout: comparison
+  title: What each tool can read, do, remember
+  tagline: Three answers for every tool in the shipment agent
+  idea: Three tool rows build against two columns, read and do, and remember; the tile says a read-only tool cannot do damage
+  labels:
+  - get_order
+  - draft_customer_email
+  - lookup_policy
+  - Can read and do
+  - Remembers
+  narration: 'Now that a call is well formed, we ask what the tool may do once it runs. Our shipment agent has three tools, and each gets the same three answers: what it can read, what it can do, and what
+    it remembers. The tool get_order reads the details of one order, changes nothing, and remembers nothing. The tool draft_customer_email writes a draft for a person to review, cannot send it, and remembers
+    nothing either. The tool lookup_policy reads only the policy library, so it can answer a question about refunds and cannot reach a customer file. A finance team sees the same split in an accounts-payable
+    agent: one tool reads an invoice, and a separate tool logs a discrepancy. Reading and writing are different tools, so each gets its own permission. Narrow, read-only tools reduce risk, though they add
+    calls and latency. Can a read-only tool still be wrong? Yes, it can return the wrong order. But it cannot cancel one, refund one or email anyone, so the damage stops at a bad answer that a person can
+    catch.'
+  cues:
+  - text: Now that a call is well formed,
+    beat: The two column heads appear
+  - text: we ask what the tool may do once it runs.
+    beat: No new element; the previous beat holds
+  - text: Our shipment agent has three tools,
+    beat: The first row head get_order appears
+  - text: 'and each gets the same three answers:'
+    beat: No new element; the previous beat holds
+  - text: what it can read, what it can do, and what it remembers.
+    beat: The column heads light in turn
+  - text: The tool get_order reads the details of one order,
+    beat: The first row's read and do cell fills
+  - text: changes nothing, and remembers nothing.
+    beat: The first row's remembers cell fills with Nothing
+  - text: The tool draft_customer_email writes a draft for a person to review,
+    beat: The second row appears with its cell
+  - text: cannot send it, and remembers nothing either.
+    beat: The second row's remembers cell fills
+  - text: The tool lookup_policy reads only the policy library,
+    beat: The third row appears with its cell
+  - text: so it can answer a question about refunds
+    beat: The third row's remembers cell fills
+  - text: and cannot reach a customer file.
+    beat: No new element; the previous beat holds
+  - text: 'A finance team sees the same split in an accounts-payable agent:'
+    beat: All three rows stay lit
+  - text: one tool reads an invoice, and a separate tool logs a discrepancy.
+    beat: No new element; the second row pulses to mark the write tool
+  - text: Reading and writing are different tools,
+    beat: The rows hold
+  - text: so each gets its own permission.
+    beat: No new element; the previous beat holds
+  - text: Narrow, read-only tools reduce risk,
+    beat: The rows hold
+  - text: though they add calls and latency.
+    beat: No new element; the previous beat holds
+  - text: Can a read-only tool still be wrong?
+    beat: The first row pulses
+  - text: Yes, it can return the wrong order.
+    beat: No new element; the previous beat holds
+  - text: But it cannot cancel one, refund one or email anyone,
+    beat: The tile appears
+  - text: so the damage stops at a bad answer that a person can catch.
+    beat: The tile holds
+  sources:
+  - claim: 'HR example: a lookup_policy(country, topic) tool can read only the policy library, cannot write and keeps no memory'
+    refs:
+    - research-brief-claude
+  - claim: Shipment agent may read the carrier data and draft emails but not send them
+    refs:
+    - research-brief-claude
+  - claim: 'Finance example: a read-only erp_get_invoice tool and a separate write tool erp_flag_discrepancy that logs an exception'
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: '2026-12-15'
+  - claim: Narrow, read-only tools reduce risk but add calls and latency
+    refs:
+    - research-brief-claude
+  - claim: 'Read, do, remember framing for each tool is stated as practice (the permissions a tool needs: what data it can access)'
+    refs:
+    - research-brief-claude
+    - research-brief-openai
+- layout: comparison
+  title: Few broad tools or many narrow
+  tagline: Each choice costs something
+  idea: 'Two cards: many narrow pull-request tools, each safe, with a growing token cost and a harder choice; one consolidated tool with an action field'
+  labels:
+  - Many narrow tools
+  - Few broad tools
+  - Action field
+  - Wrong pick
+  narration: 'And a tool set also has a size, and the technical lead owns that decision. Suppose a repository triage agent starts with five small pull-request tools: one to list requests, one to read one,
+    one to comment, one to label and one to close. Each is safe and easy to describe. But every one adds to the tokens the model reads on every turn, and the model now has five near neighbours to choose
+    between, so it sometimes picks the wrong one. With a few dozen tools, that gets worse. Anthropic''s tool guide suggests consolidating related operations. One github_pr tool takes an action field and
+    a request number, and the action says list, read, comment, label or close. The choice shrinks to filling in one field, which lowers the chance of a wrong pick. The price is a wider tool, so its description
+    and its permissions need more care. Which is better? Neither, every time. Narrow tools suit work where a mistake is costly, and a broad tool suits actions that share one permission.'
+  cues:
+  - text: And a tool set also has a size,
+    beat: The left card appears with its head Many narrow tools
+  - text: and the technical lead owns that decision.
+    beat: No new element; the previous beat holds
+  - text: Suppose a repository triage agent
+    beat: The first narrow tool appears
+  - text: 'starts with five small pull-request tools:'
+    beat: No new element; the previous beat holds
+  - text: one to list requests, one to read one, one to comment,
+    beat: Tools two and three appear
+  - text: one to label and one to close.
+    beat: Tools four and five appear
+  - text: Each is safe and easy to describe.
+    beat: All five tools light
+  - text: But every one adds to the tokens the model reads on every turn,
+    beat: The token meter appears and fills
+  - text: and the model now has five near neighbours to choose between,
+    beat: A warning badge appears with the label Wrong pick
+  - text: so it sometimes picks the wrong one.
+    beat: The badge pulses
+  - text: With a few dozen tools, that gets worse.
+    beat: The meter tops out
+  - text: Anthropic's tool guide suggests consolidating related operations.
+    beat: The right card appears with its head Few broad tools
+  - text: One github_pr tool takes an action field and a request number,
+    beat: The github_pr tool appears with the label Action field
+  - text: and the action says list, read, comment, label or close.
+    beat: Five action chips appear along the field
+  - text: The choice shrinks to filling in one field,
+    beat: The five chips light in turn
+  - text: which lowers the chance of a wrong pick.
+    beat: An ok badge appears with the label Wrong pick less likely
+  - text: The price is a wider tool,
+    beat: A thin line joins the two cards
+  - text: so its description and its permissions need more care.
+    beat: No new element; the previous beat holds
+  - text: Which is better?
+    beat: Both cards light
+  - text: Neither, every time.
+    beat: No new element; the previous beat holds
+  - text: Narrow tools suit work where a mistake is costly,
+    beat: The left card lights alone
+  - text: and a broad tool suits actions that share one permission.
+    beat: The right card lights alone
+  sources:
+  - claim: A technical lead must decide how many tools to expose; dozens of overlapping tools inflate input token spend each turn and increase selection confusion
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+    date: '2026-12-15'
+  - claim: A repository triage agent uses a consolidated github_pr(action, pr_number) tool in place of five overlapping PR tools, lowering selection ambiguity
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+    date: '2026-12-15'
+  - claim: Choose between few broad tools and many narrow ones; narrow read-only tools reduce risk but add calls and latency
+    refs:
+    - research-brief-claude
+- layout: process
+  title: A spec a coding agent can build
+  tagline: Five parts, written before anyone builds
+  idea: A get_order doc fills with five parts in turn, each stamped as named, then travels along a dotted path to a bot labelled coding agent
+  labels:
+  - Name and purpose
+  - Inputs
+  - Output
+  - Failure behaviour
+  - Read, do, remember
+  narration: 'Once we have designed the tool, someone has to build it, and for most of us that someone is a coding agent. It builds what the spec says, so the spec has to hold everything. The first part
+    is the name and the purpose, in a sentence a stranger would understand. The second is the inputs, with their types and which ones we must supply. The third is the output: the fields that come back,
+    in a shape a script can check. The fourth is the failure behaviour, what the tool returns when the order does not exist and what it returns when the system is down, and those are two different answers.
+    The fifth is what the tool can read, do and remember, which is the permission the coding agent builds in. This is the service-desk form again: a name, when to use it, the fields, the receipt and a plain
+    message when something goes wrong. Each part answers a question the coding agent would otherwise guess, and we have seen what a guess costs.'
+  cues:
+  - text: Once we have designed the tool, someone has to build it,
+    beat: The empty get_order doc appears
+  - text: and for most of us that someone is a coding agent.
+    beat: The coding agent bot appears at the far end with a dotted path
+  - text: It builds what the spec says, so the spec has to hold everything.
+    beat: The doc holds
+  - text: The first part is the name and the purpose,
+    beat: Part one fills and is stamped
+  - text: in a sentence a stranger would understand.
+    beat: Part one holds
+  - text: The second is the inputs,
+    beat: Part two fills and is stamped
+  - text: with their types and which ones we must supply.
+    beat: No new element; the previous beat holds
+  - text: 'The third is the output:'
+    beat: Part three fills and is stamped
+  - text: the fields that come back, in a shape a script can check.
+    beat: No new element; the previous beat holds
+  - text: The fourth is the failure behaviour,
+    beat: Part four fills and is stamped
+  - text: what the tool returns when the order does not exist
+    beat: Part four holds
+  - text: and what it returns when the system is down,
+    beat: Part four holds
+  - text: and those are two different answers.
+    beat: No new element; the previous beat holds
+  - text: The fifth is what the tool can read, do and remember,
+    beat: Part five fills and is stamped
+  - text: which is the permission the coding agent builds in.
+    beat: Part five holds
+  - text: 'This is the service-desk form again: a name, when to use it,'
+    beat: All five stamps light
+  - text: the fields, the receipt and a plain message when something goes wrong.
+    beat: The doc lifts off
+  - text: Each part answers a question the coding agent would otherwise guess,
+    beat: The doc travels along the dotted path
+  - text: and we have seen what a guess costs.
+    beat: The doc reaches the coding agent bot and a badge lights
+  sources:
+  - claim: For each tool, consider input types, output types, permissions (what data it can access) and failure modes
+    refs:
+    - research-brief-openai
+  - claim: 'A tool definition works like a service-desk form: name, when to submit, mandatory fields, receipt, plain-English error'
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+    date: '2026-12-15'
+  - claim: 'A tool is a capability handed to the model: a name, a description and an input schema; the spec carries the LO5 elements: inputs, outputs, failure behaviour, read, do and remember'
+    refs:
+    - research-brief-claude
+- layout: comparison
+  title: Where the time should go
+  tagline: Anthropic spent more time on tools than on the prompt
+  idea: 'Two time bars: ours mostly prompt polishing, Anthropic''s mostly tools; the tile says absolute file paths made its tool use flawless'
+  labels:
+  - Our time
+  - Anthropic's time
+  - Prompt
+  - Tools
+  narration: But most of us spend our polishing time on the prompt, and the tools get the time that remains. We write a tool description once, in a hurry, and then it sits there. The model reads it on every
+    call, so a weak one is a weak step in every run. Anthropic reports the opposite experience. Building its agent for the SWE-bench coding test, it spent more time on the tools than on the overall prompt.
+    One change stands out. Switching the tool to absolute file paths made the model use it "flawlessly". That change sits in the tool, and the prompt never moved. Anthropic's name for the habit is poka-yoke,
+    a manufacturing term for a design that makes mistakes hard to make. Its advice is to poka-yoke our tools, changing the arguments so that mistakes get harder. A required order format, a rejected extra
+    field and an absolute path are all small changes to the tool, and none of them touches the prompt. So where should the next hour go? Into the tool whose calls we have already seen go wrong.
+  cues:
+  - text: But most of us spend our polishing time on the prompt,
+    beat: The first bar Our time grows, mostly Prompt
+  - text: and the tools get the time that remains.
+    beat: A small Tools segment ends the first bar
+  - text: We write a tool description once, in a hurry,
+    beat: The Tools segment holds
+  - text: and then it sits there.
+    beat: No new element; the previous beat holds
+  - text: The model reads it on every call,
+    beat: The Tools segment pulses
+  - text: so a weak one is a weak step in every run.
+    beat: No new element; the previous beat holds
+  - text: Anthropic reports the opposite experience.
+    beat: The second bar Anthropic's time appears
+  - text: Building its agent for the SWE-bench coding test,
+    beat: The Tools segment of the second bar grows long
+  - text: it spent more time on the tools than on the overall prompt.
+    beat: A short Prompt segment completes the second bar
+  - text: One change stands out.
+    beat: The tile appears with its first words
+  - text: Switching the tool to absolute file paths
+    beat: The tile completes and the word flawlessly is outlined
+  - text: made the model use it "flawlessly".
+    beat: No new element; the previous beat holds
+  - text: That change sits in the tool, and the prompt never moved.
+    beat: The Tools segment pulses
+  - text: Anthropic's name for the habit is poka-yoke,
+    beat: The Tools segment of the second bar is outlined
+  - text: a manufacturing term for a design that makes mistakes hard to make.
+    beat: The outline holds
+  - text: Its advice is to poka-yoke our tools,
+    beat: The outline moves to both Tools segments
+  - text: changing the arguments so that mistakes get harder.
+    beat: The outline holds
+  - text: A required order format, a rejected extra field and an absolute path
+    beat: The three examples tick along the Tools segments
+  - text: are all small changes to the tool,
+    beat: The ticks hold
+  - text: and none of them touches the prompt.
+    beat: No new element; the previous beat holds
+  - text: So where should the next hour go?
+    beat: Both bars hold
+  - text: Into the tool whose calls we have already seen go wrong.
+    beat: The second bar lights
+  sources:
+  - claim: Anthropic reports spending more time on tools than on the overall prompt for its SWE-bench agent; switching to absolute file paths made the model use the tool "flawlessly"
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: '2026-12-15'
+  - claim: '"Poka-yoke your tools. Change the arguments so that it is harder to make mistakes." (Anthropic)'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: '2026-12-15'
+  - claim: Bar proportions on screen are schematic, drawn to show direction; no share is reported
+    refs:
+    - research-brief-claude
+- layout: summary
+  title: What we established
+  tagline: Five points, in the order we met them
+  idea: Five points build one per line with the get_order doc as a small anchor, then all light for the hand-off
+  labels:
+  - 'Tool: name, description, schema'
+  - Every definition rides on every call
+  - The description says when not
+  - Each tool states read, do, remember
+  - Time on tools pays back
+  bullets:
+  - A tool is a name, a description and a schema
+  - Every definition rides on every call
+  - The description says when not to use it
+  - Each tool states what it reads, does and remembers
+  - Time spent on tools pays back
+  narration: So where have we got with tools so far? A tool is a name, a description and a schema of accepted fields, and the model sees all three before it does anything. Every definition rides along on
+    every call, so each extra tool costs tokens on every turn. The description earns its place by saying when not to use the tool, and the schema keeps out fields nobody should invent. Each tool also states
+    what it reads, what it does and what it remembers, so a wrong call stays small. And the hours spent on tools pay back, as Anthropic found. One habit to try is to read a tool's description aloud to a
+    colleague who has never seen the system, and see whether they would call it at the right moment. What comes back when the tool runs or fails is where the next segment starts.
+  cues:
+  - text: So where have we got with tools so far?
+    beat: Point one builds
+  - text: A tool is a name, a description and a schema of accepted fields,
+    beat: No new element; the previous beat holds
+  - text: and the model sees all three before it does anything.
+    beat: The anchor doc lights
+  - text: Every definition rides along on every call,
+    beat: Point two builds
+  - text: so each extra tool costs tokens on every turn.
+    beat: Point two holds
+  - text: The description earns its place by saying when not to use the tool,
+    beat: Point three builds
+  - text: and the schema keeps out fields nobody should invent.
+    beat: Point three holds
+  - text: Each tool also states what it reads,
+    beat: Point four builds
+  - text: what it does and what it remembers,
+    beat: No new element; the previous beat holds
+  - text: so a wrong call stays small.
+    beat: Point four holds
+  - text: And the hours spent on tools pay back, as Anthropic found.
+    beat: Point five builds
+  - text: One habit to try is to read a tool's description aloud
+    beat: All five points light
+  - text: to a colleague who has never seen the system,
+    beat: The anchor doc pulses
+  - text: and see whether they would call it at the right moment.
+    beat: The anchor doc pulses
+  - text: What comes back when the tool runs or fails
+    beat: All five points hold lit with the anchor
+  - text: is where the next segment starts.
+    beat: No new element; the previous beat holds

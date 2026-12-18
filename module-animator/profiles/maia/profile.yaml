@@ -1,0 +1,45 @@
+# MAIA. Paths are relative to the repository root, the folder the skill runs from.
+# No master sheet yet: each {unit}/module-inputs.md is written by hand from assets/module-inputs-template.md.
+# When a sheet exists, add a `sheet:` block (see profiles/_template/profile.yaml) and intake.py will write the file.
+
+program: MAIA - Master AI Agents
+unit: Week
+
+research_glob: "research/research-brief-*.md"
+output_folder: animated-video
+
+inputs:
+  required: [Week, Week name, Learning outcomes, Conceptual topics]
+  deferred: [Hands-on exercises, Take-home, Mentored Learning Session (MLS) Case Studies]
+
+audience: >
+  A mixed cohort that builds agents for real work: high-agency functional professionals (operations, finance,
+  HR, sales, support) automating team workflows; developers, data analysts and data scientists; and technical
+  leads, architects, technical PMs and program or delivery managers. All have used chat models. Most have not
+  built an agent loop, written a harness, or run an eval, and the functional professionals do not write code
+  day to day.
+
+module_close_readers:
+  - a functional professional can, in their team's workflow
+  - a developer, analyst or data scientist can, in code
+  - a technical lead or delivery manager can decide
+
+limits:
+  wpm: 170
+  segment_minutes: [0, 12]     # a ceiling only: shorter is fine when every point is taught
+  content_scene_seconds: [0, 90]
+  short_scene_seconds: {agenda: [0, 60], summary: [0, 60], landing: [0, 60], list: [0, 60], close: [0, 60]}
+  content_scenes_max: 9
+
+voice:
+  edge_voice: en-US-AndrewMultilingualNeural
+  edge_rate: "+0%"
+
+# course_label only. dev_format stays off: the outcomes ask learners to trace the agent loop in code,
+# define tool schemas and check structured output, so code, JSON and schemas belong on screen.
+rule_packs: [course_label]
+writing_additions: writing.md
+research_prompt: research-prompt.md
+seed_material:
+  - module-animator/profiles/maia/prompt-template-seed.md
+intro_outro: true

@@ -1,0 +1,675 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 6
+title: Knowing When to Stop
+description: The three ways an agent run ends (done, give up, hand back), who signals each, where the hand-back line sits, and why done is a claim to check.
+topic: 'Stop conditions: done; give up; hand back to a person'
+learning_outcomes:
+- Write a complete G/T C S prompt for their own work, adding a stopping condition and/or a hand-back trigger when it is a goal (supported by all three briefs and the prompt template)
+- Wrap an agent in a simple harness with step and cost limits and checks on inputs and outputs (supported by all three briefs)
+- Explain to a colleague why a fluent AI answer can still be wrong (the done-is-a-claim scene links to it)
+motif: stop
+voice_notes:
+- Conversational pace, a host thinking aloud. Plain sentences, no rush.
+- '"OWASP" is read "oh wasp". "ASI" is read letter by letter, "A S I". "SDK" is read "S D K" and "API" is read "A P I".'
+- Numbers and amounts in words. The shipment counts (five hundred, two hundred and twelve) are spoken in full.
+pronounce:
+  OWASP: oh wasp
+  SDK: S D K
+  API: A P I
+  ASI: A S I
+slides:
+- layout: cover
+  title: Knowing When to Stop
+  tagline: Three questions a junior analyst asks before starting
+  idea: A person hands a delegation note to a junior analyst; three questions appear one by one on the note
+  labels:
+  - Us
+  - Junior analyst
+  - Delegation note
+  - Finished
+  - Giving up
+  - Red lines
+  - Agent
+  narration: Think of a time we handed a piece of work to a junior analyst and then went into meetings for the afternoon. Say it was a review of a courier's on-time performance, covering the five hundred most recent shipments in a log. Before we leave, the analyst needs three answers from us, and most of us have been caught out by at least one of them. What does finished look like? Without an answer, we come back to a half-done file or to a spreadsheet that has grown for hours. How long should the analyst keep going when stuck, before telling us? Without an answer, an afternoon disappears into one missing column. And which decisions belong to us? Those are the red lines, the points where the analyst stops and brings us the file. A good analyst asks all three before starting. An agent never asks. It does what the prompt allows for as long as the loop turns. So the answers have to be written down first, and they are the three ways an agent's run can end.
+  sources:
+  - claim: Delegating to a junior analyst means defining what finished looks like, a limit before stopping if stuck, and red lines where the analyst pauses and escalates
+    refs:
+    - research-brief-gemini
+  - claim: A goal prompt needs a stopping condition and a hand-back trigger; the running example asks for the 500 most recent shipments of a courier's on-time performance
+    refs:
+    - prompt-template-seed
+  cues:
+  - text: Think of a time we handed a piece of work to a junior analyst
+    beat: 'Two people appear: us, and the junior analyst'
+  - text: and then went into meetings for the afternoon.
+    beat: A document flies from us toward the middle
+  - text: Say it was a review of a courier's on-time performance,
+    beat: It opens into a Delegation note card
+  - text: covering the five hundred most recent shipments in a log.
+    beat: An arrow links the note to the analyst
+  - text: Before we leave, the analyst needs three answers from us,
+    beat: Three empty question circles appear on the note
+  - text: and most of us have been caught out by at least one of them.
+    beat: The note holds with its three question circles
+  - text: What does finished look like?
+    beat: The Finished label appears beside the first circle
+  - text: Without an answer, we come back to a half-done file
+    beat: A warning badge lands on Finished
+  - text: or to a spreadsheet that has grown for hours.
+    beat: A bar under Finished grows and keeps growing
+  - text: How long should the analyst keep going when stuck, before telling us?
+    beat: The Giving up label appears
+  - text: Without an answer, an afternoon disappears into one missing column.
+    beat: A warning badge lands on Giving up
+  - text: And which decisions belong to us?
+    beat: The Red lines label appears
+  - text: Those are the red lines,
+    beat: A red stop badge lands on Red lines
+  - text: the points where the analyst stops and brings us the file.
+    beat: A dotted path returns from the analyst to us
+  - text: A good analyst asks all three before starting.
+    beat: The three question circles turn into green ticks
+  - text: An agent never asks.
+    beat: The analyst fades out and an Agent bot fades in
+  - text: It does what the prompt allows for as long as the loop turns.
+    beat: A dotted loop rings the agent and a dot circles it
+  - text: So the answers have to be written down first,
+    beat: The note glows blue
+  - text: and they are the three ways an agent's run can end.
+    beat: The note keeps glowing, the loop keeps turning
+- layout: agenda
+  title: What this segment covers
+  tagline: Five steps, in the order a careful analyst would ask
+  idea: Five numbered chips appear one per spoken item; the first chip carries three small pills for the terms it defines
+  labels:
+  - Define the exits
+  - Who signals
+  - Hand-back line
+  - Escalation balance
+  - Check done
+  bullets:
+  - Define done, give up and hand back
+  - Show what signals each exit
+  - Decide where the hand-back line sits
+  - Balance too many approvals against too few
+  - Check a done against what happened
+  narration: 'Those three answers raise five questions, and we take them in the order a careful analyst would ask them. First we name the three exits and give each a plain definition: done, give up and hand back. Then we look at who signals each one, since the model, the harness and our own code each play a part. Next comes the line that decides which actions wait for a person. After that we weigh the cost of asking too often against the cost of asking too rarely. Last, we check a finished claim against what really happened.'
+  cues:
+  - text: Those three answers raise five questions,
+    beat: Five empty numbered circles appear down the left
+  - text: and we take them in the order a careful analyst would ask them.
+    beat: A dotted line joins the five circles
+  - text: 'First we name the three exits and give each a plain definition:'
+    beat: 'Chip one appears: Define done, give up and hand back'
+  - text: done, give up and hand back.
+    beat: 'Three pills appear: Done, Give up, Hand back'
+  - text: Then we look at who signals each one,
+    beat: 'Chip two appears: Show what signals each exit'
+  - text: since the model, the harness and our own code each play a part.
+    beat: Chip two glows blue
+  - text: Next comes the line that decides which actions wait for a person.
+    beat: 'Chip three appears: Decide where the hand-back line sits'
+  - text: After that we weigh the cost of asking too often
+    beat: 'Chip four appears: Balance too many approvals against too few'
+  - text: against the cost of asking too rarely.
+    beat: Chip four glows blue
+  - text: Last, we check a finished claim against what really happened.
+    beat: 'Chip five appears: Check a done against what happened'
+- layout: definition
+  title: Three exits
+  tagline: Every run ends in exactly one of them
+  idea: Three pills on three exits of one bot object; each term appears after its example
+  labels:
+  - Done
+  - Give up
+  - Hand back
+  narration: The shipment agent gets its afternoon alone with the log, and it can end that afternoon in three different ways. Suppose it works through all five hundred shipments, ticks every success criterion and returns the vendor summary. That run ended well, and we call it done. Now suppose the courier's data feed fails three times in a row, and the harness stops the run and says why. Nothing was finished, yet nothing was left in doubt, so we call this one give up. And suppose the agent reaches a courier credit above the amount we set. The run pauses there, because a person has to decide, and we call that hand back. So done means every success criterion is met. Give up means a limit stopped the run and the agent states the reason. Hand back means the run paused for a person to decide. Each one is easy to recognise once we have written it down in advance. Without names for them, an agent can stop and leave us guessing which kind of stop it was.
+  sources:
+  - claim: Every run ends in exactly one of three ways, done, give up or hand back
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    - research-brief-openai
+  - claim: Running example, the shipment agent with 500 shipments and a failed feed (illustrative)
+    refs:
+    - prompt-template-seed
+  cues:
+  - text: The shipment agent gets its afternoon alone with the log,
+    beat: The shipment agent bot appears with its name
+  - text: and it can end that afternoon in three different ways.
+    beat: Three dotted exit paths fan out to the right
+  - text: Suppose it works through all five hundred shipments,
+    beat: A finished document appears at the end of the first path
+  - text: ticks every success criterion and returns the vendor summary.
+    beat: A green tick lands on the document
+  - text: That run ended well, and we call it done.
+    beat: The Done pill appears beside it
+  - text: Now suppose the courier's data feed fails three times in a row,
+    beat: A server appears at the end of the second path
+  - text: and the harness stops the run and says why.
+    beat: A red stop badge lands on the server
+  - text: Nothing was finished, yet nothing was left in doubt,
+    beat: A small reason note appears beside the server
+  - text: so we call this one give up.
+    beat: The Give up pill appears
+  - text: And suppose the agent reaches a courier credit
+    beat: A credit document appears at the end of the third path
+  - text: above the amount we set.
+    beat: A warning badge lands on the credit document
+  - text: The run pauses there, because a person has to decide,
+    beat: A person appears with a pause marker
+  - text: and we call that hand back.
+    beat: The Hand back pill appears
+  - text: So done means every success criterion is met.
+    beat: 'The first exit lights and its definition appears: Every criterion met'
+  - text: Give up means a limit stopped the run
+    beat: 'The second exit lights and its definition appears: Limit hit, reason given'
+  - text: and the agent states the reason.
+    beat: The second exit stays lit
+  - text: Hand back means the run paused for a person to decide.
+    beat: 'The third exit lights and its definition appears: A person decides'
+  - text: Each one is easy to recognise once we have written it down in advance.
+    beat: All three exits stay lit
+  - text: Without names for them, an agent can stop
+    beat: 'A warning badge appears on the bot: no name for the exit'
+  - text: and leave us guessing which kind of stop it was.
+    beat: The badge fades and the three exits hold
+- layout: excerpt
+  title: How done is decided
+  tagline: The model signals it and our code confirms it
+  idea: A code panel of six lines from finish; one callout per line group
+  labels:
+  - The model's signal
+  - Our check
+  - Done or hand back
+  narration: Of the three exits, done is the one we meet most, and it starts with the model. When the shipment agent has written its vendor summary, it ends its turn without asking for another tool. In Anthropic's API, the stop reason is then no longer tool use, and that is the model's signal. Should we believe it? Not yet, because a model that sounds finished may have skipped a shipment. So our code reads the answer against the success criteria, for example that every shipment has a status and every late one has a cause. If the answer meets them, the function returns done. If it does not, the run goes to a person with the answer attached. So the signal comes from the model, and the word done comes from our code. The check itself is ordinary code that answers yes or no for each criterion, so it costs almost nothing to run. That small cost is worth paying on every run. We write those few lines once, and every agent we build can use them unchanged.
+  sources:
+  - claim: Done is usually the model ending its turn without requesting a tool; in Anthropic's API the stop reason is no longer tool_use
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: 2026-12-15
+  - claim: The harness ideally verifies done against an external state check; the finish function checks the answer against criteria before returning done
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+  cues:
+  - text: Of the three exits, done is the one we meet most,
+    beat: The code panel appears with the first line, def finish
+  - text: and it starts with the model.
+    beat: The line testing the stop reason appears
+  - text: When the shipment agent has written its vendor summary,
+    beat: The panel holds
+  - text: it ends its turn without asking for another tool.
+    beat: The line that reads the final answer appears
+  - text: In Anthropic's API, the stop reason is then no longer tool use,
+    beat: A blue bar marks those lines and the callout The model's signal appears
+  - text: and that is the model's signal.
+    beat: The callout holds
+  - text: Should we believe it?
+    beat: A warning badge appears by the callout
+  - text: Not yet, because a model that sounds finished
+    beat: The warning holds
+  - text: may have skipped a shipment.
+    beat: The warning holds
+  - text: So our code reads the answer against the success criteria,
+    beat: The criteria line appears with a bar and the callout Our check; the warning fades
+  - text: for example that every shipment has a status
+    beat: The criteria bar pulses
+  - text: and every late one has a cause.
+    beat: The criteria bar pulses again
+  - text: If the answer meets them, the function returns done.
+    beat: The return-done line appears with a bar and the callout Done or hand back
+  - text: If it does not, the run goes to a person with the answer attached.
+    beat: The return-handback line appears
+  - text: So the signal comes from the model,
+    beat: A green tick appears by the last callout
+  - text: and the word done comes from our code.
+    beat: The three callouts stay lit
+  - text: The check itself is ordinary code that answers yes or no
+    beat: The three callouts stay lit
+  - text: for each criterion, so it costs almost nothing to run.
+    beat: The three callouts stay lit
+  - text: That small cost is worth paying on every run.
+    beat: The panel holds
+  - text: We write those few lines once,
+    beat: The panel holds
+  - text: and every agent we build can use them unchanged.
+    beat: The panel holds
+- layout: process
+  title: How a run gives up
+  tagline: A limit stops the run and says why
+  idea: A run marker travels a dotted path and meets limit gates; at the gate it stops and returns a note
+  labels:
+  - Run
+  - Limit hit
+  - Stop
+  - Reason and state
+  narration: 'Sometimes the agent cannot finish, and then the harness has to be the one that says so. Picture an order for the shipment agent to process the five hundred most recent shipments, then stop and tell us how many remain. That order is itself a limit. Remember the step limit and the cost limit in dollars? A step limit ends a run that keeps looping. Three failed lookups end a run that keeps hitting the same missing data. A reply cut off by the length limit ends a run that cannot finish its answer, and a refusal ends a run the model will not continue. The model decides none of these, since a counter or a flag in the code does. When a gate closes, the run leaves a note with the reason and the state: say, five hundred shipments processed and two hundred and twelve remaining. With that note a person can pick the work up without starting over. We can also write a plain phrase into the prompt for giving up and a different one for handing back, so the code can tell the two apart.'
+  sources:
+  - claim: Give up is a harness limit, such as OpenAI's MaxTurnsExceeded
+    refs:
+    - research-brief-claude
+    url: https://openai.github.io/openai-agents-python/running_agents/
+    date: 2026-12-15
+  - claim: Stop if you reach either limit, the model refuses, or the response is incomplete; tell the caller why you stopped
+    refs:
+    - research-brief-openai
+  - claim: Process the 500 most recent shipments, then stop and report how many remain (the remaining count of 212 is illustrative)
+    refs:
+    - prompt-template-seed
+  - claim: A clear phrase in the system prompt for give up and a distinct one for hand-off
+    refs:
+    - research-brief-openai
+  cues:
+  - text: Sometimes the agent cannot finish,
+    beat: A navy Run marker appears at the start of a path
+  - text: and then the harness has to be the one that says so.
+    beat: A dotted path appears to the right
+  - text: Picture an order for the shipment agent
+    beat: The run stays at the start
+  - text: to process the five hundred most recent shipments,
+    beat: 'A tile appears: Process 500 shipments'
+  - text: then stop and tell us how many remain.
+    beat: The tile holds
+  - text: That order is itself a limit.
+    beat: A red stop badge lands on the order tile
+  - text: Remember the step limit and the cost limit in dollars?
+    beat: The path holds
+  - text: A step limit ends a run that keeps looping.
+    beat: 'The first gate appears: Step limit'
+  - text: Three failed lookups end a run
+    beat: 'The second gate appears: Failed lookups'
+  - text: that keeps hitting the same missing data.
+    beat: The second gate holds
+  - text: A reply cut off by the length limit ends a run
+    beat: 'The third gate appears: Length cut-off'
+  - text: that cannot finish its answer,
+    beat: The third gate holds
+  - text: and a refusal ends a run the model will not continue.
+    beat: 'The fourth gate appears: Refusal'
+  - text: The model decides none of these,
+    beat: A Limit hit tag appears above the first gate
+  - text: since a counter or a flag in the code does.
+    beat: The run marker travels to the first gate
+  - text: When a gate closes, the run leaves a note
+    beat: 'A note card appears: Reason and state'
+  - text: 'with the reason and the state:'
+    beat: The note card holds
+  - text: say, five hundred shipments processed
+    beat: The note reads Processed 500 shipments
+  - text: and two hundred and twelve remaining.
+    beat: The note adds 212 remain
+  - text: With that note a person can pick the work up without starting over.
+    beat: An arrow carries the note to a person
+  - text: We can also write a plain phrase into the prompt for giving up
+    beat: A Prompt tile appears
+  - text: and a different one for handing back,
+    beat: A Give up pill and a Hand back pill appear under it
+  - text: so the code can tell the two apart.
+    beat: Both pills pulse
+- layout: process
+  title: How a run hands back
+  tagline: A rule in the prompt, enforced by code
+  idea: A bot reaches a flagged action, the code pauses the run at a gate, a person decides, and the run resumes
+  labels:
+  - Flagged action
+  - Code pauses
+  - Person decides
+  - Resume
+  narration: 'The third exit needs a person, and the agent has to know ahead of time which moments those are. Suppose the shipment agent has finished its analysis and now wants to claim a service credit from the courier, for an amount over the limit we set. The prompt carries a rule for that moment: any credit above the limit waits for approval. Is a rule in a prompt enough? It is only a request, so our code enforces it before the claim goes out. The code pauses the run and saves where it stands. A person reads the proposed action and approves or rejects it. OpenAI''s Agents SDK surfaces pending approvals for this purpose, and when the person answers, the run resumes from the saved point without repeating a finished step. The same pattern works outside operations. A pipeline-repair agent is done when its tests pass, and it hands back whenever its fix would change a production schema. In both cases the rule is written in plain words for the model and enforced by code that the model cannot talk its way past.'
+  sources:
+  - claim: Hand back is a rule written in the prompt and enforced in code
+    refs:
+    - research-brief-claude
+  - claim: OpenAI's Agents SDK surfaces pending human approvals in result.interruptions and resumes from the saved state without re-running completed tools
+    refs:
+    - research-brief-gemini
+    url: https://openai.github.io/openai-agents-python/results/
+    date: 2026-12-15
+  - claim: A pipeline-repair agent is done when tests pass and hands back if the fix would change a production schema
+    refs:
+    - research-brief-claude
+  - claim: Finance example, hand back any refund over a set amount
+    refs:
+    - research-brief-claude
+  cues:
+  - text: The third exit needs a person,
+    beat: The shipment agent bot appears
+  - text: and the agent has to know ahead of time which moments those are.
+    beat: A Flagged action tile appears
+  - text: Suppose the shipment agent has finished its analysis
+    beat: The tile holds
+  - text: and now wants to claim a service credit from the courier,
+    beat: A dotted path joins the bot to the tile
+  - text: for an amount over the limit we set.
+    beat: A warning badge lands on the action
+  - text: 'The prompt carries a rule for that moment:'
+    beat: A Rule in the prompt tile appears above
+  - text: any credit above the limit waits for approval.
+    beat: A dotted link joins the rule to the action
+  - text: Is a rule in a prompt enough? It is only a request,
+    beat: A yellow gate appears and a path reaches it
+  - text: so our code enforces it before the claim goes out.
+    beat: A Code pauses pill appears under the gate
+  - text: The code pauses the run and saves where it stands.
+    beat: A Saved state tile appears above the gate
+  - text: A person reads the proposed action and approves or rejects it.
+    beat: A person appears with the label Person decides
+  - text: OpenAI's Agents SDK surfaces pending approvals for this purpose,
+    beat: An approve tick and a reject cross appear
+  - text: and when the person answers, the run resumes from the saved point
+    beat: A dotted return path draws under everything with a Resume pill
+  - text: without repeating a finished step.
+    beat: A dot travels the return path back to the bot
+  - text: The same pattern works outside operations.
+    beat: The dot arrives at the bot
+  - text: A pipeline-repair agent is done when its tests pass,
+    beat: A Tests pass tile with a green tick appears
+  - text: and it hands back whenever its fix would change a production schema.
+    beat: A Production schema tile with a warning appears
+  - text: In both cases the rule is written in plain words for the model
+    beat: The gate glows blue
+  - text: and enforced by code that the model cannot talk its way past.
+    beat: The gate keeps glowing
+- layout: process
+  title: Who signals each exit
+  tagline: The model, the harness and our rules each own one
+  idea: The loop is drawn once with three exit paths leaving it; each path lights in turn with its signaller and its shipment example
+  labels:
+  - Done
+  - Give up
+  - Hand back
+  - Model and our check
+  - Harness
+  - Rule in code
+  narration: Once we have met all three exits, the next question is who raises the signal for each one, since that decides where our checks go. Inside the loop the agent reasons, calls a tool and reads the result, round after round, until something ends it. Done comes from the model, which stops asking for tools, and then our code confirms it. The shipment agent says it has covered all five hundred, and the code checks that every shipment has a status. Give up comes from the harness. Nobody asks the model whether it feels like quitting, since a counter notices when the step limit arrives. Hand back comes from a rule in code. The prompt names the situation, and the code spots the courier credit above the limit and stops the run. So the model supplies the meaning, the harness supplies the hard limits, and our rules supply the red lines. OpenAI's practical guide to building agents draws the same split between the model's own signals and the harness's fixed exits.
+  sources:
+  - claim: The first branch trusts the model's stop signal only after an independent criteria check; give up is the harness rule; hand back is the trigger
+    refs:
+    - research-brief-claude
+  - claim: Stopping splits between the model (semantic completion signals) and the harness (deterministic exit enforcement)
+    refs:
+    - research-brief-gemini
+    url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+    date: 2026-12-15
+  cues:
+  - text: Once we have met all three exits,
+    beat: The agent bot appears
+  - text: the next question is who raises the signal for each one,
+    beat: A dotted loop draws around the bot
+  - text: since that decides where our checks go.
+    beat: A dot starts circling the loop
+  - text: Inside the loop the agent reasons, calls a tool and reads the result,
+    beat: The dot keeps circling
+  - text: round after round, until something ends it.
+    beat: The dot keeps circling
+  - text: Done comes from the model, which stops asking for tools,
+    beat: An exit path leaves the loop to a Done pill
+  - text: and then our code confirms it.
+    beat: The label Model and our check appears
+  - text: The shipment agent says it has covered all five hundred,
+    beat: The first exit holds
+  - text: and the code checks that every shipment has a status.
+    beat: A green tick lands on Done
+  - text: Give up comes from the harness.
+    beat: A second exit path leaves to a Give up pill
+  - text: Nobody asks the model whether it feels like quitting,
+    beat: The second exit holds
+  - text: since a counter notices when the step limit arrives.
+    beat: The label Harness appears with a red stop badge
+  - text: Hand back comes from a rule in code.
+    beat: A third exit path leaves to a Hand back pill
+  - text: The prompt names the situation,
+    beat: The third exit holds
+  - text: and the code spots the courier credit above the limit
+    beat: The label Rule in code appears
+  - text: and stops the run.
+    beat: A warning badge lands on Hand back
+  - text: So the model supplies the meaning,
+    beat: The first signaller label lights blue
+  - text: the harness supplies the hard limits,
+    beat: The second signaller label lights blue
+  - text: and our rules supply the red lines.
+    beat: The third signaller label lights blue
+  - text: OpenAI's practical guide to building agents draws the same split
+    beat: The whole loop glows blue
+  - text: between the model's own signals and the harness's fixed exits.
+    beat: The loop keeps glowing
+- layout: comparison
+  title: Where the hand-back line sits
+  tagline: Undoable work runs on; hard-to-undo work waits
+  idea: Two cards face each other; reversible local actions run to completion, hard-to-reverse actions wait for a person behind a gate
+  labels:
+  - Runs on
+  - Waits for a person
+  - Reversible
+  - local
+  - Hard to reverse
+  narration: Deciding which actions go behind the gate falls to us. How do we choose? One test settles most cases. We ask whether the action can be undone and whether it stays inside our own files. Reading the shipment log, drafting the vendor summary and sorting late shipments by cause all pass, so they run to completion without anyone watching. These are cheap to repeat, so a mistake costs us a rerun and little else. Sending the summary to the courier, posting a claim in a shared finance system and changing a production schema fail it. They are hard to reverse, they touch shared systems, or other people see them, so they wait for a person. Where we set that line has a price. A low threshold means more review time and lower risk. A high threshold means more autonomy and more exposure to errors that compound, because each step builds on the last. So whoever owns the workflow sets the line, and a lead can take the cost of each setting into a planning meeting.
+  sources:
+  - claim: Reversible, local actions can run to completion; actions that are hard to reverse, affect shared systems or are visible to others wait for confirmation
+    refs:
+    - prompt-template-seed
+  - claim: A low hand-back threshold means more human review time and lower risk; a high threshold means more autonomy and more exposure to compounding errors
+    refs:
+    - research-brief-claude
+  cues:
+  - text: Deciding which actions go behind the gate falls to us.
+    beat: 'The left card appears with its head: Runs on'
+  - text: How do we choose? One test settles most cases.
+    beat: 'The right card appears with its head: Waits for a person'
+  - text: We ask whether the action can be undone
+    beat: 'The left card gains its label: Reversible, local'
+  - text: and whether it stays inside our own files.
+    beat: The left card holds
+  - text: Reading the shipment log, drafting the vendor summary
+    beat: 'Two action tiles appear in the left card: Read shipment log, Draft vendor summary'
+  - text: and sorting late shipments by cause all pass,
+    beat: 'The third action appears: Sort late shipments'
+  - text: so they run to completion without anyone watching.
+    beat: Green ticks land on the three actions
+  - text: These are cheap to repeat,
+    beat: The left card glows blue
+  - text: so a mistake costs us a rerun and little else.
+    beat: The left card holds
+  - text: Sending the summary to the courier,
+    beat: 'The first right-card action appears: Send to courier'
+  - text: posting a claim in a shared finance system
+    beat: 'The second appears: Post a claim'
+  - text: and changing a production schema fail it.
+    beat: 'The third appears: Change production schema'
+  - text: They are hard to reverse, they touch shared systems,
+    beat: The right card gains its label Hard to reverse and a yellow gate
+  - text: or other people see them, so they wait for a person.
+    beat: Warning badges land on the three actions
+  - text: Where we set that line has a price.
+    beat: A dotted line joins the two cards
+  - text: A low threshold means more review time and lower risk.
+    beat: 'A tile appears under the left card: More review time'
+  - text: A high threshold means more autonomy and more exposure to errors
+    beat: 'A tile appears under the right card: More exposure'
+  - text: that compound, because each step builds on the last.
+    beat: The tiles hold
+  - text: So whoever owns the workflow sets the line,
+    beat: A Workflow owner pill appears above the cards
+  - text: and a lead can take the cost of each setting into a planning meeting.
+    beat: A dotted link drops from the owner toward the cards
+- layout: process
+  title: Too many approvals, too few
+  tagline: The right amount of asking sits between two failures
+  idea: A dial sits on a dotted path with three stops; too many approvals, sign-off on risky writes, too few
+  labels:
+  - Too many approvals
+  - Sign-off on risky writes
+  - Too few
+  - Rubber stamp
+  - Silent retries
+  narration: 'Setting the line too low is a failure of its own. A team that approves everything soon stops reading, and OWASP, the group that publishes security risks for agent applications, lists human-agent trust exploitation as ASI nine. A stack of polished summaries stamped without reading is how that risk gets in. Setting the line too high fails differently: a write slips through that nobody meant to allow, or a retry loop spins unnoticed and spends money. The middle setting depends on how well we know the agent. Early in a rollout, we can require sign-off on every medium and high risk write, which costs review time and also shows us the edge cases for the test set. Once the pass rates settle, low-risk actions can move to automatic. One signal does not belong in this balance, which is asking the model how confident it feels. A fluent answer can sound sure and still be wrong, so a confidence figure from the model is a poor reason to skip a person.'
+  sources:
+  - claim: A technical lead must tune the autonomy boundary between over-escalation (rubber-stamping, ASI09) and under-escalation (irreversible writes, silent retry loops)
+    refs:
+    - research-brief-gemini
+    url: https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/
+    date: 2026-12-15
+  - claim: Early in deployment, require human sign-off on all medium and high risk write tools; once eval pass rates stabilize, low-risk actions can move to automated execution
+    refs:
+    - research-brief-gemini
+  - claim: Stop conditions break down when teams rely on the model's self-reported confidence, because models can be confidently wrong on ambiguous facts
+    refs:
+    - research-brief-gemini
+  cues:
+  - text: Setting the line too low is a failure of its own.
+    beat: A dotted path with three stops appears
+  - text: A team that approves everything soon stops reading,
+    beat: The dial sits on the first stop, labelled Too many approvals
+  - text: and OWASP, the group that publishes security risks
+    beat: A stack of three documents appears above the stop
+  - text: for agent applications,
+    beat: The stack holds
+  - text: lists human-agent trust exploitation as ASI nine.
+    beat: An ASI09 tag appears above the stack
+  - text: A stack of polished summaries stamped without reading
+    beat: Green stamps land on the three documents
+  - text: is how that risk gets in.
+    beat: The label Rubber stamp appears
+  - text: 'Setting the line too high fails differently:'
+    beat: The dial slides to the last stop and Too few appears
+  - text: a write slips through that nobody meant to allow,
+    beat: A document with a red stop badge appears above it
+  - text: or a retry loop spins unnoticed and spends money.
+    beat: A dotted retry loop and the label Silent retries appear
+  - text: The middle setting depends on how well we know the agent.
+    beat: 'The dial slides back to the middle stop: Sign-off on risky writes'
+  - text: Early in a rollout, we can require sign-off
+    beat: A person appears above the middle stop
+  - text: on every medium and high risk write, which costs review time
+    beat: A green tick lands by the person
+  - text: and also shows us the edge cases for the test set.
+    beat: The middle stop glows blue
+  - text: Once the pass rates settle, low-risk actions can move to automatic.
+    beat: The glow pulses
+  - text: One signal does not belong in this balance,
+    beat: 'A tile appears: Model''s confidence'
+  - text: which is asking the model how confident it feels.
+    beat: The tile holds
+  - text: A fluent answer can sound sure and still be wrong,
+    beat: A red stop badge lands on the confidence tile
+  - text: so a confidence figure from the model
+    beat: The finished dial holds
+  - text: is a poor reason to skip a person.
+    beat: The finished dial holds
+- layout: comparison
+  title: Done is a claim
+  tagline: The transcript says it; the database shows it
+  idea: A transcript reading "Your flight has been booked." faces a database with no reservation; a quote tile names Anthropic's guidance
+  labels:
+  - Transcript
+  - Database
+  - Claim
+  - Outcome
+  narration: 'Everything so far assumes that done is true whenever the agent says so, and that assumption deserves one more look. Anthropic''s own article on evaluating agents describes a flight agent whose transcript ends with the words your flight has been booked. The test that matters is whether the reservation exists in the database, and in that example it did not. The transcript made a claim, and the database held the outcome. The same gap can open with the shipment agent. Its summary can say that all five hundred shipments are processed while a dozen have no status at all. That is why the check in our code reads the environment, such as a passing test or a saved row, and leaves the model''s own words out of it. Anthropic''s guidance for unattended agents puts it in one line: treat a text-only end of turn as a report, and look elsewhere for proof that the task is done. This also answers the question this module started with. A sentence can sound finished and still be wrong, and we find out by checking.'
+  sources:
+  - claim: Anthropic's example of a flight agent that says "Your flight has been booked" when the real test is whether the reservation exists in the database
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: 2026-12-15
+  - claim: Anthropic's Claude Opus 5.5 guidance, "Treat a text-only end of turn as a report rather than as proof the task is done."
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
+    date: 2026-12-15
+  cues:
+  - text: Everything so far assumes that done is true
+    beat: The Transcript card appears
+  - text: whenever the agent says so,
+    beat: The card holds
+  - text: and that assumption deserves one more look.
+    beat: A message bubble appears
+  - text: Anthropic's own article on evaluating agents describes a flight agent
+    beat: 'The bubble reads: Your flight has been booked.'
+  - text: whose transcript ends with the words your flight has been booked.
+    beat: The Database card appears with a database
+  - text: The test that matters is whether the reservation exists
+    beat: The label No reservation appears with a red stop badge
+  - text: in the database, and in that example it did not.
+    beat: A Claim pill and an Outcome pill appear
+  - text: The transcript made a claim, and the database held the outcome.
+    beat: A dotted line joins the cards and both light
+  - text: The same gap can open with the shipment agent.
+    beat: The cards dim
+  - text: Its summary can say that all five hundred shipments are processed
+    beat: 'The bubble text swaps to: All shipments processed.'
+  - text: while a dozen have no status at all.
+    beat: 'The database label swaps to: A dozen lack status, with a warning'
+  - text: That is why the check in our code reads the environment,
+    beat: An Our check pill appears under the database
+  - text: such as a passing test or a saved row,
+    beat: An arrow runs from the check up to the database
+  - text: and leaves the model's own words out of it.
+    beat: The arrow holds
+  - text: 'Anthropic''s guidance for unattended agents puts it in one line:'
+    beat: The Anthropic quote tile appears
+  - text: treat a text-only end of turn as a report,
+    beat: The quote holds
+  - text: and look elsewhere for proof that the task is done.
+    beat: The quote holds
+  - text: This also answers the question this module started with.
+    beat: The quote holds
+  - text: A sentence can sound finished and still be wrong,
+    beat: The database card glows blue
+  - text: and we find out by checking.
+    beat: The glow pulses
+- layout: summary
+  title: What we established
+  tagline: Five points, in the order we met them
+  idea: Five takeaway lines build in the order taught, then all light; the shipment agent bot sits small beside them
+  labels:
+  - Three exits
+  - Model and code
+  - Pause for a person
+  - The gate line
+  - A claim
+  bullets:
+  - Every run ends in one of three exits
+  - Done is the model's signal, checked by code
+  - A hand-back pauses the run for a person
+  - Reversible work runs on, hard-to-reverse work waits
+  - Done is a claim until confirmed
+  narration: So where does that leave the afternoon we handed over? Every run ends in one of three exits, and the answers we write down before leaving name each of them. Done starts with the model's signal and becomes true only when our code confirms it. A hand-back pauses the run for a person, and the rule for it lives in the prompt and in code. Reversible work runs on to the end, while hard-to-reverse work waits at the gate. A done is a claim until the database, the tests or a saved row confirm it. We write the stop as a line we can check, such as stopped after five hundred shipments and said how many remain. That line is also the first of the standing instructions an agent reads on every turn, which is where we go next.
+  cues:
+  - text: So where does that leave the afternoon we handed over?
+    beat: The shipment agent bot appears
+  - text: Every run ends in one of three exits,
+    beat: Three small exit dots fan out from the bot and the first takeaway appears
+  - text: and the answers we write down before leaving name each of them.
+    beat: The first takeaway holds
+  - text: Done starts with the model's signal
+    beat: 'The second takeaway appears: Done is the model''s signal, checked by code'
+  - text: and becomes true only when our code confirms it.
+    beat: The second takeaway holds
+  - text: A hand-back pauses the run for a person,
+    beat: 'The third takeaway appears: A hand-back pauses the run'
+  - text: and the rule for it lives in the prompt and in code.
+    beat: The third takeaway holds
+  - text: Reversible work runs on to the end,
+    beat: 'The fourth takeaway appears: Reversible work runs on'
+  - text: while hard-to-reverse work waits at the gate.
+    beat: The fourth takeaway holds
+  - text: A done is a claim until the database, the tests
+    beat: 'The fifth takeaway appears: Done is a claim until confirmed'
+  - text: or a saved row confirm it.
+    beat: The fifth takeaway holds
+  - text: We write the stop as a line we can check,
+    beat: All five takeaways light blue
+  - text: such as stopped after five hundred shipments and said how many remain.
+    beat: The lit takeaways pulse in turn
+  - text: That line is also the first of the standing instructions
+    beat: The lit takeaways pulse in turn
+  - text: an agent reads on every turn,
+    beat: The ring around the bot glows
+  - text: which is where we go next.
+    beat: The ring pulses and holds

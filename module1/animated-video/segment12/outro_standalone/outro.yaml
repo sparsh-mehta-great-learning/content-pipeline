@@ -1,0 +1,35 @@
+points:
+- head: Save every run
+  body: A trace keeps the messages, the tool calls and the prompt version.
+- head: One run is a sample
+  body: An agent varies between runs, so one pass proves little.
+- head: Match failure to fix
+  body: A wrong tool, a vague prompt and a weak grader each need a fix.
+- head: Check the grader too
+  body: When a grade looks wrong, we read the trace before blaming the agent.
+known: Case fourteen
+unknown: Any failed run
+cues:
+- text: A trace keeps the messages, the tool calls and the prompt version.
+  show: p1
+- text: An agent varies from run to run, so one pass is a sample.
+  show: p2
+- text: Each kind of failure has its own fix,
+  show: p3
+- text: and sometimes the thing to fix is the grader itself.
+  show: p4
+- text: We read all of this in the trace of case fourteen,
+  show: known
+- text: and the same reading works on any failed run.
+  show: unknown
+- text: When a case fails now, the trace says why, and we fix the cause.
+  show: output
+module: Foundations and Prompting for Agents
+segment: 12
+video_title: Traces and Fixes
+pronounce:
+  Laban: lah ban
+  Opus: oh pus
+  CORE-Bench: core bench
+  SDK: S D K
+  OpenAI: Open A I

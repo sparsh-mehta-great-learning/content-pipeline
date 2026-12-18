@@ -1,0 +1,11 @@
+INTRO: Traces and Fixes
+Format: speaker full screen, talking to camera. About 30 seconds (77 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A team runs twenty test cases on its shipment agent every Friday, and case fourteen fails. The run was never saved, so they run it again, it passes, and nobody knows whether anything was fixed.
+3. The easy way through: Saving every run as a trace changes that. We read the trace of case fourteen and match the failure to its fix.
+
+SCRIPT (as spoken)
+Hi everyone. A team runs twenty test cases on its shipment agent every Friday, and this week case fourteen fails. They open the results and find a red mark and nothing else. The run was never saved. So they run it again, it passes, and nobody knows whether anything was fixed. Saving every run as a trace changes that. We'll read the trace of case fourteen, find what went wrong, and match the failure to its fix.

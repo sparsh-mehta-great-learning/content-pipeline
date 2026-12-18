@@ -1,0 +1,19 @@
+INTRO: <Video title>
+Format: speaker full screen, talking to camera. About 30 seconds (<words> words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: <A concrete situation the learner will meet, and what it costs or risks if they cannot handle it. Two to four short sentences.>
+3. The easy way through: <The fix is smaller than it sounds: what this video gives them, in plain words, and the worked example it uses. Two or three sentences.>
+
+SCRIPT (as spoken)
+<Parts 1 to 3 joined into one paragraph, exactly as the speaker says it. 65 to 88 words.>
+
+Check it: python <skill>/scripts/intro_outro.py check-intro <this file>
+Rules: references/intro-outro.md. Example, shipped for "Version Control with Git":
+
+  Hi everyone. Most of us have a folder like this somewhere: report, report final, report final two, and one called
+  final real. Nobody remembers which one works. Now add a coding agent that can change five files in a few seconds,
+  and it gets messy quickly. Version control sorts that out. We keep one folder, Git keeps a history of every change,
+  and we can always go back. It's less work than it sounds, and VS Code already has it built in.

@@ -1,0 +1,29 @@
+# Outro for Segment 2, Defining a Tool. Rules: module-animator/references/intro-outro.md
+# module, segment and video_title come from the segment spec. Voice and pronunciation: the segment's own.
+points:
+- head: A tool has three parts
+  body: Each tool has a name, a description and a schema of fields.
+- head: Say when to leave it
+  body: The description also says when the tool should stay unused.
+- head: The schema blocks guesses
+  body: Required fields keep out values that nobody gave the model.
+- head: Keep each tool small
+  body: Each tool states what it reads, what it does and what it remembers.
+known: The order lookup
+unknown: Any tool we define
+cues:
+- text: A tool reaches the model as a name, a description and a schema.
+  show: p1
+- text: The description says when to use it, and when to leave it alone.
+  show: p2
+- text: The schema lists the fields, so nothing gets invented.
+  show: p3
+- text: And each tool says what it reads, what it does and what it keeps,
+  show: p4
+- text: so a wrong call stays small.
+- text: That was the order lookup,
+  show: known
+- text: and every other tool we define gets the same treatment.
+  show: unknown
+- text: A colleague can now read our tool aloud and know when to call it.
+  show: output

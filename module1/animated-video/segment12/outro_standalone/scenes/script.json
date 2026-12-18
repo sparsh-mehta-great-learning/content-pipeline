@@ -1,0 +1,72 @@
+{
+  "title": "Foundations and Prompting for Agents: Traces and Fixes: outro",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 12,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Traces and Fixes",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A trace keeps the messages, the tool calls and the prompt version.",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "An agent varies from run to run, so one pass is a sample.",
+          "dur": 5.8,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "Each kind of failure has its own fix,",
+          "dur": 3.7,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "and sometimes the thing to fix is the grader itself.",
+          "dur": 4.5,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "We read all of this in the trace of case fourteen,",
+          "dur": 4.9,
+          "beat": "The known card (Case fourteen) appears top right"
+        },
+        {
+          "id": "outroc6",
+          "text": "and the same reading works on any failed run.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any failed run"
+        },
+        {
+          "id": "outroc7",
+          "text": "When a case fails now, the trace says why, and we fix the cause.",
+          "dur": 6.2,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "Laban": "lah ban",
+    "Opus": "oh pus",
+    "CORE-Bench": "core bench",
+    "SDK": "S D K",
+    "OpenAI": "Open A I"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

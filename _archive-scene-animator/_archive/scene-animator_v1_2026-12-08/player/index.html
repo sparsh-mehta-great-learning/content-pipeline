@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene Animator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/player/player.css">
+</head>
+<body>
+<div id="app">
+  <div id="stageWrap">
+    <div id="stage">
+      <img id="bg" alt="">
+      <div id="titleEl"></div>
+      <div id="taglineEl"></div>
+      <svg id="svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="sub" hidden><span id="subText" spellcheck="false"></span></div>
+      <div id="err" hidden></div>
+    </div>
+  </div>
+
+  <div id="transport">
+    <button id="playBtn" title="Play / pause (space)">&#9654;</button>
+    <div id="scrubWrap"><div id="ticks"></div><input id="scrub" type="range" min="0" max="10000" value="0"></div>
+    <span id="clock">0:00 / 0:00</span>
+    <select id="rate" title="Preview playback speed">
+      <option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option>
+    </select>
+    <button id="muteBtn" title="Mute the voiceover in this preview">Sound on</button>
+    <button id="subBtn" title="Show/hide the subtitle preview (never part of the exported video)">Subtitles on</button>
+  </div>
+
+  <aside id="panel">
+    <div id="panelTop">
+      <div class="row srv">
+        <button id="genBtn" title="Generate the voiceover for new or edited lines, then timings update">1. Voiceover</button>
+        <button id="exportBtn" title="Render the MP4 (voiceover embedded) and the .srt">2. Export MP4</button>
+      </div>
+      <div class="row srv">
+        <button id="approveBtn" class="primary" title="Voiceover, then MP4 + SRT, in one go">Approve &amp; render</button>
+        <button id="genAllBtn" title="Regenerate every line, even unchanged ones">Redo all voices</button>
+      </div>
+      <div id="fr" class="sa">
+        <h5>Voiceover (free, no API key)</h5>
+        <div id="frEmb" hidden></div>
+        <label>Engine
+          <select id="frEngine">
+            <option value="kokoro" selected>Kokoro (default): speaks in this tab</option>
+            <option value="edge">Edge: Microsoft neural voices (needs the helper)</option>
+          </select>
+        </label>
+        <label>Voice <select id="frVoice"></select></label>
+        <label>Speed
+          <select id="frSpeed">
+            <option value="0.85">0.85x slower</option><option value="0.9">0.9x</option><option value="0.95">0.95x</option>
+            <option value="1" selected>1x normal</option>
+            <option value="1.05">1.05x</option><option value="1.1">1.1x</option><option value="1.15">1.15x faster</option>
+          </select>
+        </label>
+        <div id="frEdgeBox" hidden>
+          <label>Helper address <input id="frHelper" type="text" value="http://127.0.0.1:8765" spellcheck="false"></label>
+          <div id="frSteps">Microsoft's service cannot be called from a web page, so a small helper runs on this computer:
+            <b>1.</b> <code>pip install edge-tts</code> <b>2.</b> <a id="frHelperDl" download="edge_tts_helper.py" href="#">download edge_tts_helper.py</a>
+            and run <code>python edge_tts_helper.py</code> <b>3.</b> leave it open, then press the button below.</div>
+          <button id="frLoad" type="button" title="Checks that the helper is running and lists every Edge voice">Check helper and list all voices</button>
+        </div>
+        <div id="lv">
+          <h6>Live preview with voice</h6>
+          <button id="lvBtn" type="button" class="primary" title="Speaks every line with the engine above. Then Play runs the animation with these voices, line by line.">Speak all lines</button>
+          <label class="inline"><input id="lvAuto" type="checkbox" checked> Re-speak a line automatically after I edit it</label>
+          <div id="lvMsg"></div>
+          <div id="lvHint">Press Play to watch with the voice. Edit any line: only that line is spoken again and the timeline closes up around it. Each line also has a &#9654; button. The final MP4 reuses these voices, with no speaking again.</div>
+        </div>
+        <div class="row">
+          <button id="frTry" type="button" title="Speaks the first line of the current scene so you can hear the voice before rendering">Try this voice</button>
+        </div>
+        <button id="frBtn" class="primary" title="Speaks every line with the engine above, then renders the video with the voice-over embedded.">Download video with free voiceover</button>
+        <div id="frMsg"></div>
+        <div id="frHint"></div>
+      </div>
+      <div id="vo" class="sa">
+        <h5>Voiceover (OpenAI)</h5>
+        <div id="voEmb" hidden></div>
+        <label>API key
+          <input id="voKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+        </label>
+        <label class="inline"><input id="voShow" type="checkbox"> Show key</label>
+        <label>Base URL
+          <input id="voBase" type="text" value="https://api.openai.com/v1" spellcheck="false">
+        </label>
+        <details>
+          <summary>Voice settings</summary>
+          <label>Model <input id="voModel" type="text" spellcheck="false"></label>
+          <label>Voice <input id="voVoice" type="text" spellcheck="false"></label>
+          <label>Voice instructions <textarea id="voInstr" rows="5" spellcheck="false"></textarea></label>
+          <button id="voReset" type="button">Reset to defaults</button>
+        </details>
+        <button id="voBtn" class="primary" disabled title="Needs the API key. Makes one API call per scene, then renders the video with the voice-over embedded.">Download video with voiceover</button>
+        <div id="voMsg"></div>
+        <div id="voHint"></div>
+      </div>
+      <div class="row sa">
+        <button id="mp4Btn" class="primary" title="Render the video in this page (Chrome/Edge): 1080p, 60 fps, no audio, no subtitles">Export MP4 (no voice)</button>
+        <button id="srtBtn" title="Subtitles as a separate .srt file">Download SRT</button>
+      </div>
+      <div class="row sa">
+        <button id="dlBtn" title="Save your edits as script.json (give it back to Claude or your Python step)">Save script.json</button>
+        <button id="loadBtn" title="Load a script.json">Load</button>
+        <button id="resetBtn" title="Discard edits made in this browser">Reset</button>
+        <input type="file" id="loadFile" accept=".json,application/json" hidden>
+      </div>
+      <div class="row"><span id="saveState">Loading...</span></div>
+      <div id="stale"></div>
+      <pre id="log" hidden></pre>
+      <div id="links"></div>
+    </div>
+    <div id="scenes"></div>
+  </aside>
+</div>
+<script src="/player/lib.js"></script>
+<script src="/player/mp4.js"></script>
+<script src="/player/voiceover.js"></script>
+<script src="/player/player.js"></script>
+</body>
+</html>

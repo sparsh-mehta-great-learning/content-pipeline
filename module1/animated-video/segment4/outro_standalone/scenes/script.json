@@ -1,0 +1,75 @@
+{
+  "title": "Foundations and Prompting for Agents: Answers as Data: outro",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 4,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Answers as Data",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "Structured output holds the model to a form our code can read.",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "The schema fixes syntax and types, and our code still checks values.",
+          "dur": 5.3,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "A refused or broken reply gets one retry, then goes to a person.",
+          "dur": 5.8,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "And a schema checks the shape only,",
+          "dur": 3.3,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "so we open one output and ask which fields could be invented.",
+          "dur": 5.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "The overnight ticket importer was where we tried it,",
+          "dur": 4.1,
+          "beat": "The known card (The ticket importer) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and any code that reads a reply can lean on it.",
+          "dur": 4.9,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any reply code reads"
+        },
+        {
+          "id": "outroc8",
+          "text": "Every step after the model now gets data it can check.",
+          "dur": 4.9,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "JSON": "jay son",
+    "Pydantic": "pie dantic"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

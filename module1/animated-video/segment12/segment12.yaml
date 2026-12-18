@@ -1,0 +1,628 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 12
+title: Traces and Fixes
+topic: Saved runs (traces); checking runs against the test set, with the fixes
+learning_outcomes:
+- Write a short criteria list, build a test set of at least 20 cases before adding features, run the agent against it and save the runs (supported by two briefs)
+- 'Grade an output against criteria and, when it fails, fix the right thing: add context, raise effort, update the prompt or harness, or start a new conversation (supported by two briefs)'
+description: Saving every run as a trace, choosing graders, allowing for run-to-run variation, matching each failure to a fix, and checking the grader itself.
+motif: cases
+pronounce:
+  Laban: lah ban
+  Opus: oh pus
+  CORE-Bench: core bench
+  SDK: S D K
+  OpenAI: Open A I
+voice_notes:
+- Conversational pace, a host thinking aloud. Plain sentences, no rush.
+- '"Laban" is read "lah ban". "Opus" is read "oh pus". "CORE-Bench" is read "core bench". "SDK" is read "S D K". "Sonnet" and "Opus" are ordinary words.'
+- Numbers and percentages are spoken as words ("seventy-five percent", "ninety-six point one two").
+slides:
+- layout: cover
+  title: Traces and Fixes
+  tagline: Case 14 failed, and nobody saved the run
+  idea: A results strip of twenty cases with one red chip, 14; clicking it opens an empty panel; the question appears
+  labels:
+  - Twenty cases
+  - Case 14
+  - Nothing saved
+  sources:
+  - claim: A common oversight is not saving runs systematically, which makes debugging hard
+    refs:
+    - research-brief-openai
+  - claim: Evals break down when teams score only the agent final prose rather than the outcome
+    refs:
+    - research-brief-gemini
+  narration: 'Consider a team whose shipment agent runs against twenty test cases every Friday. The agent reads carrier data and drafts delay emails for customers. This Friday, nineteen cases pass and one fails, case fourteen. Nineteen out of twenty sounds like a good week, until someone asks about the one. The team opens the results to find out why, and finds a red mark and nothing else. The run was never saved. There are no messages, no list of the tools the agent called, and no way to tell which version of the prompt made the failure. So the team does what most teams do, and runs case fourteen again. It passes. Is the problem fixed? We can’t say, as nobody saw the first attempt. An agent can vary from run to run, so a second pass proves little. That leaves a failure we can neither explain nor fix, since the right fix depends on what the agent actually did. And what it did is gone. So before the next failure arrives, here is the question to answer: what would we need to see to fix it?'
+  cues:
+  - text: Consider a team whose shipment agent
+    beat: Label Twenty cases and the first ten numbered chips appear
+  - text: runs against twenty test cases every Friday.
+    beat: The other ten chips appear, completing the strip of twenty
+  - text: The agent reads carrier data and drafts delay emails for customers.
+    beat: A bot, an arrow and a Delay email card appear at lower left
+  - text: This Friday, nineteen cases pass and one fails, case fourteen.
+    beat: Chip 14 turns red and a Case 14 tag appears below it
+  - text: Nineteen out of twenty sounds like a good week,
+    beat: A red ring grows and fades around chip 14
+  - text: until someone asks about the one.
+    beat: The strip holds with chip 14 red
+  - text: The team opens the results to find out why,
+    beat: The results panel opens at lower right, empty
+  - text: and finds a red mark and nothing else.
+    beat: Label Nothing saved appears in the panel
+  - text: The run was never saved.
+    beat: A red stop badge appears on the panel corner
+  - text: There are no messages, no list of the tools the agent called,
+    beat: Two dashed empty bars appear in the panel
+  - text: and no way to tell which version of the prompt made the failure.
+    beat: A third dashed bar appears
+  - text: So the team does what most teams do, and runs case fourteen again.
+    beat: Chip 14 pulses as the case runs again
+  - text: It passes.
+    beat: Chip 14 turns green
+  - text: Is the problem fixed? We can’t say, as nobody saw the first attempt.
+    beat: A yellow warning badge appears beside chip 14
+  - text: An agent can vary from run to run, so a second pass proves little.
+    beat: The warning badge breathes beside the green chip and the empty panel
+  - text: That leaves a failure we can neither explain nor fix,
+    beat: A yellow outline appears around the empty panel
+  - text: since the right fix depends on what the agent actually did.
+    beat: The outline holds
+  - text: And what it did is gone.
+    beat: The agent and the panel fade toward grey
+  - text: 'So before the next failure arrives, here is the question to answer:'
+    beat: 'The question tile appears: What would we need to see to fix it?'
+  - text: what would we need to see to fix it?
+    beat: The question holds at full strength
+- layout: agenda
+  title: What this segment covers
+  tagline: Five steps, in the order a careful team meets them
+  idea: Five numbered chips appear as each is spoken; the definitions chip shows three pills
+  labels:
+  - Trace
+  - Grader
+  - Trial
+  bullets:
+  - Define trace, grader and trial
+  - Save every run with prompt version
+  - Choose code, model or human graders
+  - Allow for runs that vary
+  - Match each failure to its fix
+  narration: 'So that question has five parts, and we’ll take them in the order a careful team would meet them. First we name the three terms that carry the rest: trace, grader and trial. Then we save every run, tagged with the prompt version that made it. After that we choose what marks each run: code, a model or a person. Next we allow for runs that vary, since one attempt says little. And last we match each failure to the fix that suits it, which sometimes means starting the conversation over.'
+  cues:
+  - text: So that question has five parts,
+    beat: Five numbered circles appear down the left
+  - text: and we’ll take them in the order a careful team would meet them.
+    beat: The five circles pulse in turn
+  - text: 'First we name the three terms that carry the rest:'
+    beat: 'First card appears: Define trace, grader and trial'
+  - text: trace, grader and trial.
+    beat: 'Three pills appear one by one: Trace, Grader, Trial'
+  - text: Then we save every run, tagged with the prompt version that made it.
+    beat: 'Second card appears: Save every run with prompt version'
+  - text: 'After that we choose what marks each run: code, a model or a person.'
+    beat: 'Third card appears: Choose code, model or human graders'
+  - text: Next we allow for runs that vary, since one attempt says little.
+    beat: 'Fourth card appears: Allow for runs that vary'
+  - text: And last we match each failure to the fix that suits it,
+    beat: 'Fifth card appears: Match each failure to its fix'
+  - text: which sometimes means starting the conversation over.
+    beat: All five cards are outlined in blue together
+- layout: definition
+  title: Trace, grader and trial
+  tagline: A saved run, a scorer and one attempt
+  idea: 'Three columns, each an example first and then its term: a saved run, a scorer beside a run, two differing attempts'
+  labels:
+  - Trace
+  - Grader
+  - Trial
+  - Saved run
+  - One attempt
+  sources:
+  - claim: Anthropic defines trial (one attempt), grader (code, model or human logic that scores) and transcript (full record of a trial, also called trace)
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: '2026-12-15'
+  narration: Now go back to case fourteen and suppose we had saved the run. The agent read the order, called the carrier lookup, read what came back, and drafted an email to the customer. Every message, every tool call and every result in that sequence, kept in order, is what we call a trace. So a trace is a saved run, the full story of what the agent did. With it, we can follow the agent step by step and see where it went wrong. Anthropic’s guide calls this a transcript, and treats trace as another name for it. Something then has to decide whether that run was good. It might be a few lines of code, another model, or a person. That marker is a grader, which scores a run against our criteria. One more word. Case fourteen can run more than once. Each attempt at a single case is a trial. Run it twice and we have two trials, and the two can differ. Trace, grader and trial are all we need to build everything else.
+  cues:
+  - text: Now go back to case fourteen and suppose we had saved the run.
+    beat: A card with a Case 14 tag appears in the first column
+  - text: The agent read the order, called the carrier lookup,
+    beat: Rows Order read and Carrier lookup appear
+  - text: read what came back, and drafted an email to the customer.
+    beat: Rows Result back and Email drafted appear
+  - text: Every message, every tool call and every result in that sequence,
+    beat: The four rows hold in order
+  - text: kept in order, is what we call a trace.
+    beat: The Trace pill drops onto the top of the card
+  - text: So a trace is a saved run, the full story of what the agent did.
+    beat: The caption Saved run appears under the card
+  - text: With it, we can follow the agent step by step
+    beat: The four rows light up one after another
+  - text: and see where it went wrong.
+    beat: The rows finish lighting
+  - text: Anthropic’s guide calls this a transcript,
+    beat: The card outline glows blue
+  - text: and treats trace as another name for it.
+    beat: The outline holds
+  - text: Something then has to decide whether that run was good.
+    beat: A second card appears with a mini run and a scorer showing a question mark
+  - text: It might be a few lines of code, another model, or a person.
+    beat: Chips Code, Model and Person appear under the scorer
+  - text: That marker is a grader, which scores a run against our criteria.
+    beat: The Grader pill drops on and a check replaces the question mark
+  - text: One more word. Case fourteen can run more than once.
+    beat: A third card appears with a Case 14 tag
+  - text: Each attempt at a single case is a trial.
+    beat: Attempt 1 appears with a red stop badge; caption One attempt appears
+  - text: Run it twice and we have two trials, and the two can differ.
+    beat: Attempt 2 appears with a green check; the Trial pill drops on
+  - text: Trace, grader and trial are all we need to build everything else.
+    beat: All three cards are outlined together
+- layout: excerpt
+  title: Saving every run
+  tagline: Twenty cases first, then one saved line per case
+  idea: An eval runner of about eleven lines with four callouts, then two toggles for default tracing
+  labels:
+  - Twenty cases first
+  - Run each case
+  - Grade against criteria
+  - Save the trace
+  - Tracing on
+  - Sensitive data
+  sources:
+  - claim: 'Eval runner excerpt: cases file, assert of at least 20 cases, run each case, grade, write one line per case with prompt version and transcript'
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: '2026-12-15'
+  - claim: 'OpenAI Agents SDK: tracing is enabled by default, spans for model generations, tool calls and guardrails; trace_include_sensitive_data defaults to True'
+    refs:
+    - research-brief-claude
+    url: https://openai.github.io/openai-agents-python/tracing/
+    date: '2026-12-15'
+  - claim: 'Twenty cases as the minimum starting test set (Anthropic: 20-50 simple tasks from real failures is a great start)'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: '2026-12-15'
+  narration: 'Next, saving every run takes about a dozen lines around the agent we already have. The first two lines load the test set and stop the run if it holds fewer than twenty cases. That check keeps us from adding features before the test set exists. Next, a loop sends each case through the agent, and gets back the final answer along with the full transcript. Then comes the grade: one line applies our criteria and returns pass or fail. Last comes the save. Every case writes one line to a file for this run, holding the case, the result, the prompt version and the whole trace. A failure means little until we know which prompt version made it. Change the prompt next week, and we can still tell which runs belong to which version. Some tools save runs for us. OpenAI’s Agents SDK turns tracing on by default, recording model calls, tool calls and guardrail checks. The setting that includes sensitive data defaults to on as well, so before tracing customer data, we decide who may read the traces.'
+  cues:
+  - text: Next, saving every run takes about a dozen lines
+    beat: The code panel appears with the first five lines
+  - text: around the agent we already have.
+    beat: The remaining code lines appear
+  - text: The first two lines load the test set
+    beat: The first two lines are highlighted; callout Twenty cases first appears
+  - text: and stop the run if it holds fewer than twenty cases.
+    beat: The highlight on the assert line pulses
+  - text: That check keeps us from adding features before the test set exists.
+    beat: The highlight holds on the check
+  - text: Next, a loop sends each case through the agent,
+    beat: The loop lines are highlighted; callout Run each case appears
+  - text: and gets back the final answer along with the full transcript.
+    beat: The highlight holds on the answer and the trace
+  - text: 'Then comes the grade: one line applies our criteria'
+    beat: The grade line is highlighted; callout Grade against criteria appears
+  - text: and returns pass or fail.
+    beat: A green pass mark appears on the grade callout
+  - text: Last comes the save.
+    beat: The save lines are highlighted; callout Save the trace appears
+  - text: Every case writes one line to a file for this run,
+    beat: The write line is outlined
+  - text: holding the case, the result, the prompt version and the whole trace.
+    beat: The prompt version line is outlined
+  - text: A failure means little until we know which prompt version made it.
+    beat: The version outline pulses
+  - text: Change the prompt next week, and we can still tell
+    beat: The version outline holds
+  - text: which runs belong to which version.
+    beat: The version outline holds while runs are tied to versions
+  - text: Some tools save runs for us.
+    beat: The code panel and callouts fade out
+  - text: OpenAI’s Agents SDK turns tracing on by default,
+    beat: A Tracing toggle appears, switched on
+  - text: recording model calls, tool calls and guardrail checks.
+    beat: Tags Model calls, Tool calls and Guardrails appear
+  - text: The setting that includes sensitive data defaults to on as well,
+    beat: A Sensitive data toggle appears, switched on, with a yellow warning badge
+  - text: so before tracing customer data, we decide who may read the traces.
+    beat: 'The tile appears: Decide who may read the traces.'
+- layout: comparison
+  title: Three kinds of grader
+  tagline: 'Code, model or human: each with a strength and a cost'
+  idea: Three rows on one board, each a grader with a strength chip and a cost chip, then who marks what
+  labels:
+  - Code
+  - Model
+  - Human
+  - Brittle
+  - Expensive and slow
+  sources:
+  - claim: Code graders Fast, Cheap, Objective but Brittle; model graders flexible but Non-deterministic and need human calibration; human graders Gold standard but Expensive and Slow
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: '2026-12-15'
+  narration: Once we save the runs, something has to mark them, and there are three kinds of marker to choose from. The cheapest is code. A short function checks that the delivery date is present, or that the refund matches the order total. Code is fast, cheap and objective, and it is brittle, since it only knows the exact thing we told it to look for. That makes code the right marker for anything with one correct answer. A model can mark what code can’t, like the tone of a delay email. It is flexible, but it varies from run to run, so we compare its marks with a person’s before we trust it. A person is the gold standard, and the costliest and slowest option. So who should mark what? Code can mark every run, since it costs almost nothing. A model can mark the judgment calls, once a person has checked it. And people check a sample, because their time is the scarcest. That split is a cost decision, and the team lead owns it.
+  cues:
+  - text: Once we save the runs, something has to mark them,
+    beat: Three empty grader rows appear on the board
+  - text: and there are three kinds of marker to choose from.
+    beat: The names Code, Model and Human appear
+  - text: The cheapest is code.
+    beat: The code row is outlined
+  - text: A short function checks that the delivery date is present,
+    beat: A first check badge appears in the code row
+  - text: or that the refund matches the order total.
+    beat: A second check badge appears
+  - text: Code is fast, cheap and objective, and it is brittle,
+    beat: Chip Fast and cheap appears on the code row
+  - text: since it only knows the exact thing we told it to look for.
+    beat: Chip Brittle appears with a yellow outline
+  - text: That makes code the right marker for anything with one correct answer.
+    beat: The code row holds, outlined
+  - text: A model can mark what code can’t, like the tone of a delay email.
+    beat: The model row is outlined and the code row relaxes
+  - text: It is flexible, but it varies from run to run,
+    beat: Chip Flexible appears on the model row
+  - text: so we compare its marks with a person’s before we trust it.
+    beat: Chip Varies appears and an arrow points to the human row
+  - text: A person is the gold standard, and the costliest and slowest option.
+    beat: The human row is outlined; chips Gold standard and Expensive and slow appear
+  - text: So who should mark what?
+    beat: The outlines clear
+  - text: Code can mark every run, since it costs almost nothing.
+    beat: Tag Every run appears on the code row
+  - text: A model can mark the judgment calls, once a person has checked it.
+    beat: Tag Judgment calls appears on the model row
+  - text: And people check a sample, because their time is the scarcest.
+    beat: Tag A sample appears on the human row
+  - text: That split is a cost decision, and the team lead owns it.
+    beat: 'The tile appears: Who marks what is a cost decision.'
+- layout: number
+  title: One run is a sample
+  tagline: Seventy-five percent per trial is about forty-two for three
+  idea: A ring fills to 75%; three rings multiply down to a large ring at about 42%; a tile states the lesson
+  labels:
+  - One trial 75%
+  - Three in a row
+  - About 42%
+  sources:
+  - claim: At a 75% per-trial success rate, the chance of passing all three trials is about 42% (0.75 cubed is 0.4219)
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: '2026-12-15'
+  narration: 'A grader marks one run, but how much does one run tell us? Say case fourteen passes three times in every four attempts. That is a seventy-five percent success rate for each trial. We run it once, and it passes. Good news? Barely, because one time in four it would have failed. That is also why case fourteen passed the second time, with nobody having fixed anything. Now ask for something harder: three passes in a row. Each trial is a fresh attempt, so the chances multiply. Three quarters, times three quarters, times three quarters, comes to about forty-two percent. So an agent that passes three attempts in four fails to pass three in a row more often than it succeeds. Anthropic’s guide uses these same numbers to show how much agents vary from run to run. So one passing run is a sample, and each case should run more than once. Every extra trial is another billed run, so the number of trials is a budget decision. That cost is small next to shipping an agent that passed by luck.'
+  cues:
+  - text: A grader marks one run, but how much does one run tell us?
+    beat: A ring appears, empty
+  - text: Say case fourteen passes three times in every four attempts.
+    beat: The ring fills to three quarters
+  - text: That is a seventy-five percent success rate for each trial.
+    beat: The figure counts up to 75% under the label One trial 75%
+  - text: We run it once, and it passes.
+    beat: A green check appears on the filled part
+  - text: Good news? Barely, because one time in four it would have failed.
+    beat: A yellow warning appears on the empty quarter
+  - text: That is also why case fourteen passed the second time,
+    beat: The ring pulses
+  - text: with nobody having fixed anything.
+    beat: The ring pulses again
+  - text: 'Now ask for something harder: three passes in a row.'
+    beat: The first ring fades; three small rings at 75% appear in a row under the label Three in a row
+  - text: Each trial is a fresh attempt, so the chances multiply.
+    beat: Multiplication signs appear between the rings
+  - text: Three quarters, times three quarters, times three quarters,
+    beat: An equals sign appears, then a large ring
+  - text: comes to about forty-two percent.
+    beat: The large ring fills and the figure counts to about 42% with its label
+  - text: So an agent that passes three attempts in four
+    beat: The large ring holds
+  - text: fails to pass three in a row more often than it succeeds.
+    beat: The large ring turns yellow
+  - text: Anthropic’s guide uses these same numbers to show
+    beat: The caption Anthropic’s guide on evals appears
+  - text: how much agents vary from run to run.
+    beat: The caption holds
+  - text: So one passing run is a sample,
+    beat: 'The tile appears: One passing run is a sample, so each case runs more than once.'
+  - text: and each case should run more than once.
+    beat: The tile pulses
+  - text: Every extra trial is another billed run,
+    beat: The tile holds
+  - text: so the number of trials is a budget decision.
+    beat: The tile pulses again
+  - text: That cost is small next to shipping an agent that passed by luck.
+    beat: The tile holds
+- layout: process
+  title: Match the failure to the fix
+  tagline: Did it not know enough, or not try hard enough?
+  idea: A failed trace travels to a decision point and lights one of four fixes
+  labels:
+  - Add context
+  - Raise effort
+  - Update prompt or harness
+  - New conversation
+  sources:
+  - claim: 'Claude Code team frames the choice as one question: did the model not know enough, or not try hard enough (missing knowledge is a context or model problem; skipped steps and thin verification are an effort problem)'
+    refs:
+    - prompt-template-seed
+    note: seed material, passage beginning "The diagnostic at the bottom saves more tokens"
+  - claim: 'Inspecting why a trace failed points to the fix: add context, raise effort or model tier, update prompt or harness, start a new conversation'
+    refs:
+    - research-brief-gemini
+    - research-brief-claude
+  - claim: A failure traced to a missing table description is fixed by adding context, not by changing the model
+    refs:
+    - research-brief-claude
+  narration: 'Now suppose case fourteen fails in two of its three trials, and this time we saved the runs. Opening the trace, we see the agent called the carrier lookup, got back a status code nobody had explained to it, and guessed the delay. That is a failure we can name, and a named failure is one we can fix. Anthropic’s Claude Code team frames the choice of fix as one question: did the model not know enough, or did it not try hard enough? Here it did not know enough, because nobody had described that code. Missing facts call for the first fix: add context. Skipped steps or thin checking call for the second: raise effort, or move to a stronger model tier. Vague instructions or missing limits call for the third: update the prompt or the harness. And a thread that went wrong early calls for the fourth, a new conversation. Without the trace, every one of those would be a guess. The trace tells us which fix to try. We change one thing, then run the twenty cases again to see what moved.'
+  cues:
+  - text: Now suppose case fourteen fails in two of its three trials,
+    beat: A failed trace card with a stop badge appears at left, labelled Failed trace
+  - text: and this time we saved the runs.
+    beat: A tag Run saved appears under it
+  - text: Opening the trace, we see the agent called the carrier lookup,
+    beat: A dotted path draws and a marker travels toward the decision point
+  - text: got back a status code nobody had explained to it,
+    beat: The decision point appears
+  - text: and guessed the delay.
+    beat: The decision point pulses
+  - text: That is a failure we can name, and a named failure is one we can fix.
+    beat: The stop badge on the trace pulses
+  - text: 'Anthropic’s Claude Code team frames the choice of fix as one question:'
+    beat: Four fix cards appear on the right, dimmed
+  - text: did the model not know enough, or did it not try hard enough?
+    beat: 'The question tile appears: Did it not know enough, or did it not try hard enough?'
+  - text: Here it did not know enough, because nobody had described that code.
+    beat: The Add context card lights blue
+  - text: 'Missing facts call for the first fix: add context.'
+    beat: Add context stays lit
+  - text: 'Skipped steps or thin checking call for the second: raise effort,'
+    beat: Raise effort lights and the first card dims
+  - text: or move to a stronger model tier.
+    beat: Raise effort stays lit
+  - text: 'Vague instructions or missing limits call for the third:'
+    beat: Update prompt or harness lights and the second card dims
+  - text: update the prompt or the harness.
+    beat: Update prompt or harness stays lit
+  - text: And a thread that went wrong early calls for the fourth,
+    beat: New conversation lights and the third card dims
+  - text: a new conversation.
+    beat: New conversation stays lit
+  - text: Without the trace, every one of those would be a guess.
+    beat: The last card dims a little and the trace pulses
+  - text: The trace tells us which fix to try. We change one thing,
+    beat: The pill Run the cases appears
+  - text: then run the twenty cases again to see what moved.
+    beat: A loop line draws back to the trace and a marker circles once
+- layout: comparison
+  title: When to start fresh
+  tagline: Fifteen models in one preprint (Laban et al., 2025)
+  idea: 'Two bars on one scale: requirements dripped over turns against one clean prompt, then the two-corrections rule'
+  labels:
+  - Dripped over turns
+  - One clean prompt
+  - 39% lower
+  - 95.1% recovered
+  sources:
+  - claim: 'Laban et al. (May 2025, arXiv 2505.06120): 15 LLMs, 600 instructions, six generation tasks, 39% average performance drop when requirements are dripped across turns'
+    refs:
+    - research-brief-gemini
+    url: https://arxiv.org/pdf/2505.06120
+    date: '2026-12-15'
+    monitor: true
+    contradiction: OpenReview peer reviewers note the simulated user never corrected wrong assumptions, so 39% is a controlled stress-test bound rather than a universal constant; Figure 1 summarises it as -35%
+    side_taken: Narration states 39% and says plainly it is a controlled simulation and a stress test; the caption carries the caveat
+  - claim: Consolidating sharded requirements into one clean prompt recovered 95.1% of single-turn performance
+    refs:
+    - research-brief-gemini
+    url: https://www.alphaxiv.org/abs/2505.06120
+    date: '2026-12-15'
+    monitor: true
+  - claim: After two failed corrections, clear the conversation and rewrite the prompt (Anthropic best-practice guidance for Claude Code)
+    refs:
+    - prompt-template-seed
+  narration: 'But the fourth fix needs more care, because it feels like giving up. When a conversation has gone wrong, most of us keep patching it. A long thread feels like context, but it keeps every wrong turn. A twenty twenty-five preprint tested that habit on fifteen models across six kinds of generation task. When the requirements arrived piece by piece over several turns, performance fell thirty-nine percent on average. Most of the drop came from models trusting early wrong assumptions. When the same requirements arrived together in one clean prompt, the models recovered ninety-five point one percent of their single-turn performance. That was a controlled simulation in which the simulated user never corrected a wrong assumption, so thirty-nine percent is a stress test. Real chats may fall less, but the direction is very probably the same. Anthropic’s guidance for Claude Code gives a practical limit: after two failed corrections, clear the conversation and rewrite the prompt with everything in it. That makes the fourth fix a cheap test. Write the requirements once, in one message, and run the case again.'
+  cues:
+  - text: But the fourth fix needs more care, because it feels like giving up.
+    beat: A dashed baseline and the label Single turn appear
+  - text: When a conversation has gone wrong, most of us keep patching it.
+    beat: The label Dripped over turns appears
+  - text: A long thread feels like context, but it keeps every wrong turn.
+    beat: The label brightens
+  - text: A twenty twenty-five preprint tested that habit on fifteen models
+    beat: The pill 15 models appears
+  - text: across six kinds of generation task.
+    beat: The pill pulses
+  - text: When the requirements arrived piece by piece over several turns,
+    beat: The dripped bar grows
+  - text: performance fell thirty-nine percent on average.
+    beat: The label 39% lower appears in the bar
+  - text: Most of the drop came from models trusting early wrong assumptions.
+    beat: A yellow dashed outline pulses around the dripped bar
+  - text: When the same requirements arrived together in one clean prompt,
+    beat: The label One clean prompt appears
+  - text: the models recovered ninety-five point one percent
+    beat: The clean bar grows
+  - text: of their single-turn performance.
+    beat: The label 95.1% recovered appears in the bar
+  - text: That was a controlled simulation in which the simulated user
+    beat: The baseline pulses
+  - text: never corrected a wrong assumption,
+    beat: The baseline pulses again
+  - text: so thirty-nine percent is a stress test.
+    beat: The yellow outline pulses around the dripped bar again
+  - text: Real chats may fall less, but the direction is very probably the same.
+    beat: The baseline pulses once more
+  - text: 'Anthropic’s guidance for Claude Code gives a practical limit:'
+    beat: The pill 15 models pulses
+  - text: after two failed corrections, clear the conversation
+    beat: 'The tile appears: After two failed corrections, start a new conversation.'
+  - text: and rewrite the prompt with everything in it.
+    beat: The tile holds
+  - text: That makes the fourth fix a cheap test.
+    beat: The tile pulses
+  - text: Write the requirements once, in one message, and run the case again.
+    beat: The tile holds
+- layout: comparison
+  title: When the grader is wrong
+  tagline: A rigid grader can fail a valid answer
+  idea: 'Left card: the answer 96.12 struck out against the expected 96.124991; right card: grade the output, with Anthropic advice'
+  labels:
+  - Agent answer
+  - Expected answer
+  - Grader rejects
+  - Grade the output
+  sources:
+  - claim: Opus 4.5 initially scored 42% on CORE-Bench partly because grading penalised 96.12 when the expected answer was 96.124991; a less constrained scaffold plus grading fixes moved it from 42% to 95%
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: '2026-10-18'
+    monitor: true
+  - claim: 'Quote: it is often better to grade what the agent produced, not the path it took (Anthropic)'
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: '2026-12-15'
+  narration: Everything so far has assumed the grader is right. Sometimes the grader is the thing that failed. Remember the code grader that checks an answer exactly? Suppose the saved run shows the agent answered ninety-six point one two, and the grader expected ninety-six point one two four nine nine one. That answer is correct to two decimal places, and the grader had no room for it. Anthropic’s own guide reports this on a benchmark called CORE-Bench. Claude Opus four point five first scored forty-two percent, partly because rigid grading rejected valid answers like that one. With a less constrained setup and the grading fixed, the same model reached ninety-five percent. So a failed case has two suspects, the agent and the grader. A person reading the saved run can tell which in seconds. Neither suspect shows up without the saved run. Anthropic advises that it’s often better to grade what the agent produced, not the path it took. Grading the output gives the agent more than one way to be right.
+  cues:
+  - text: Everything so far has assumed the grader is right.
+    beat: Two empty cards appear
+  - text: Sometimes the grader is the thing that failed.
+    beat: The header Rigid grader appears
+  - text: Remember the code grader that checks an answer exactly?
+    beat: The left card outline pulses
+  - text: Suppose the saved run shows the agent answered
+    beat: The left card outline pulses again
+  - text: ninety-six point one two,
+    beat: Row Agent answer appears with the value 96.12
+  - text: and the grader expected ninety-six point one two four nine nine one.
+    beat: Row Expected answer appears with the value 96.124991
+  - text: That answer is correct to two decimal places,
+    beat: A green check appears beside 96.12
+  - text: and the grader had no room for it.
+    beat: A red strike crosses 96.12; the pill Grader rejects and a stop badge appear
+  - text: Anthropic’s own guide reports this on a benchmark called CORE-Bench.
+    beat: The caption Opus 4.5 on CORE-Bench appears
+  - text: Claude Opus four point five first scored forty-two percent,
+    beat: The score 42% appears in red
+  - text: partly because rigid grading rejected valid answers like that one.
+    beat: The score holds
+  - text: With a less constrained setup and the grading fixed,
+    beat: An arrow appears
+  - text: the same model reached ninety-five percent.
+    beat: The score 95% appears in green
+  - text: So a failed case has two suspects, the agent and the grader.
+    beat: The header Grade the output appears and the left outline pulses
+  - text: A person reading the saved run can tell which in seconds.
+    beat: A Saved run document and a magnifier appear in the right card
+  - text: Neither suspect shows up without the saved run.
+    beat: The magnifier pulses over the run
+  - text: Anthropic advises that it’s often better to grade
+    beat: The tile with Anthropic’s advice appears and the run fades
+  - text: what the agent produced, not the path it took.
+    beat: The tile holds
+  - text: Grading the output gives the agent more than one way to be right.
+    beat: A green check appears and the right card is outlined in green
+- layout: summary
+  title: What we established
+  tagline: Five habits, in the order we met them
+  idea: Five points light one per line with twenty cases as a small anchor, then all light
+  labels:
+  - Twenty cases
+  bullets:
+  - Every run saved with its prompt version
+  - Code brittle, model flexible, human gold
+  - One pass is a sample
+  - Context, effort, or fresh start
+  - When a case fails, check the grader
+  sources:
+  - claim: Twenty cases as the starting test set
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+  narration: 'So case fourteen comes down to five habits, in the order we met them. Every run gets saved with the prompt version that produced it. Code graders are brittle, model graders are flexible, and people are the gold standard we compare against. One passing run is a sample, so each case runs more than once. When a case fails, the trace points to the fix: more context, more effort, a better prompt or harness, or a fresh start. And before we blame the agent, we check that the grader was fair. A saved run turns a debate about case fourteen into a fix we can test. Twenty saved and graded cases tell us which fix we need.'
+  cues:
+  - text: So case fourteen comes down to five habits, in the order we met them.
+    beat: The grid of twenty cases appears with the label Twenty cases
+  - text: Every run gets saved with the prompt version that produced it.
+    beat: Point one builds
+  - text: Code graders are brittle, model graders are flexible,
+    beat: Point two builds
+  - text: and people are the gold standard we compare against.
+    beat: Point two is outlined
+  - text: One passing run is a sample, so each case runs more than once.
+    beat: Point three builds
+  - text: 'When a case fails, the trace points to the fix:'
+    beat: Point four builds
+  - text: more context, more effort, a better prompt or harness,
+    beat: Point four is outlined
+  - text: or a fresh start.
+    beat: Point four is outlined again
+  - text: And before we blame the agent, we check that the grader was fair.
+    beat: Point five builds
+  - text: A saved run turns a debate about case fourteen into a fix we can test.
+    beat: All five points are outlined together
+  - text: Twenty saved and graded cases tell us which fix we need.
+    beat: The twenty-case grid lights
+- layout: close
+  title: What each of us takes away
+  tagline: One takeaway for each reader
+  idea: Three columns, one per reader, then a band with the big idea
+  labels:
+  - Functional professional
+  - Developer or analyst
+  - Technical lead
+  bullets:
+  - Write a goal and a checkable criteria list
+  - Run the loop against twenty saved cases
+  - Decide tier, effort, hand-back from saved runs
+  sources:
+  - claim: Twenty saved cases as the starting test set
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+  narration: A functional professional can write a goal and a criteria list. A developer or analyst can run the loop against twenty saved cases. A technical lead can set tier, effort and hand-back from saved runs. An agent is a model in a loop that our code bounds, and we trust it as far as its saved test runs show.
+  cues:
+  - text: A functional professional can write a goal and a criteria list.
+    beat: 'Column one builds: Functional professional with its takeaway'
+  - text: A developer or analyst can run the loop against twenty saved cases.
+    beat: 'Column two builds: Developer, analyst, data scientist with its takeaway'
+  - text: A technical lead can set tier, effort and hand-back from saved runs.
+    beat: 'Column three builds: Technical lead or delivery manager with its takeaway'
+  - text: An agent is a model in a loop that our code bounds,
+    beat: The band beneath builds with the first clause of the big idea
+  - text: and we trust it as far as its saved test runs show.
+    beat: The band completes with the second clause
+- layout: landing
+  title: One thing to keep
+  tagline: Run the twenty cases again
+  idea: The closing observation builds clause by clause, then holds
+  text: Before the next feature, run the twenty cases again. It takes less time than explaining afterwards why nobody did.
+  labels:
+  - Before the next feature
+  - Run the twenty cases
+  - Less time than explaining
+  sources:
+  - claim: Twenty cases as the starting test set
+    refs:
+    - research-brief-claude
+  narration: And all of this comes down to one small habit we can keep. Before the next feature, we run the twenty cases again. It takes less time than explaining afterwards why nobody did.
+  cues:
+  - text: And all of this comes down to one small habit we can keep.
+    beat: A strip of twenty case chips appears
+  - text: Before the next feature, we run the twenty cases again.
+    beat: Clauses Before the next feature and run the twenty cases again appear one after the other
+  - text: It takes less time than explaining afterwards
+    beat: The clause It takes less time than explaining appears
+  - text: why nobody did.
+    beat: The clause afterwards why nobody did appears and the whole sentence holds

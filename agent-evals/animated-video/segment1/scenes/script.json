@@ -1,0 +1,1084 @@
+{
+  "title": "Agent Evaluations: What agent evaluation means and why it matters",
+  "module": "Agent Evaluations",
+  "segment": 1,
+  "profile": "agent_evals",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Agent Evaluations",
+      "tagline": "Five good demo runs, then a booking on a closed day",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "Consider a small clinic that lets an AI agent book its appointments,",
+          "dur": 5.3,
+          "beat": "The booking agent appears at the left; the video title What agent evaluation means and why it matters appears large beside it under a small module pill"
+        },
+        {
+          "id": "s01c2",
+          "text": "a made-up case, but a familiar one.",
+          "dur": 3.3,
+          "beat": "The grey caption Made-up example appears at the bottom and stays"
+        },
+        {
+          "id": "s01c3",
+          "text": "Before launch, the team tries it five times.",
+          "dur": 3.7,
+          "beat": "The video title fades out; five empty demo-run cards appear in a row across the top"
+        },
+        {
+          "id": "s01c4",
+          "text": "Each time a patient asks for a slot,",
+          "dur": 3.7,
+          "beat": "A request document fills each card in turn"
+        },
+        {
+          "id": "s01c5",
+          "text": "and each time the agent finds one, books it and sends a confirmation.",
+          "dur": 5.8,
+          "beat": "A green tick lands on each card, one after another"
+        },
+        {
+          "id": "s01c6",
+          "text": "Five demo runs, five clean results, so the team switches it on.",
+          "dur": 5.3,
+          "beat": "The label Five demo runs appears under the row and the agent pulses once"
+        },
+        {
+          "id": "s01c7",
+          "text": "In its first week of real use, a patient asks for an appointment,",
+          "dur": 5.8,
+          "beat": "A week calendar rises in with the label Week one; Thursday is marked Closed in grey"
+        },
+        {
+          "id": "s01c8",
+          "text": "and the agent books one without a pause.",
+          "dur": 3.7,
+          "beat": "A Booking chip travels a dotted path from the agent and lands on Thursday"
+        },
+        {
+          "id": "s01c9",
+          "text": "But the clinic is closed that day!",
+          "dur": 3.3,
+          "beat": "Thursday turns red, a stop badge lands and the label Clinic closed appears"
+        },
+        {
+          "id": "s01c10",
+          "text": "The patient travels in and finds the door locked.",
+          "dur": 4.1,
+          "beat": "A patient and a locked door appear at the right; the door gets a stop badge"
+        },
+        {
+          "id": "s01c11",
+          "text": "That costs the patient a morning,",
+          "dur": 2.8,
+          "beat": "The pill A morning appears under the patient"
+        },
+        {
+          "id": "s01c12",
+          "text": "costs the clinic a slot it could have filled,",
+          "dur": 4.1,
+          "beat": "The pill A slot appears beside it"
+        },
+        {
+          "id": "s01c13",
+          "text": "and costs both of them some trust.",
+          "dur": 3.3,
+          "beat": "The pill Some trust appears"
+        },
+        {
+          "id": "s01c14",
+          "text": "Nobody on the team saw it coming,",
+          "dur": 3.3,
+          "beat": "A blue outline draws round the five demo runs"
+        },
+        {
+          "id": "s01c15",
+          "text": "since every run they watched went well.",
+          "dur": 3.3,
+          "beat": "The five green ticks pulse once"
+        },
+        {
+          "id": "s01c16",
+          "text": "It worked when we tried it.",
+          "dur": 2.8,
+          "beat": "A dotted line joins the demo runs to the red Thursday"
+        },
+        {
+          "id": "s01c17",
+          "text": "So what went wrong,",
+          "dur": 2.0,
+          "beat": "The question tile What would have warned the team? fades in at the bottom"
+        },
+        {
+          "id": "s01c18",
+          "text": "and what would have told the team before a patient found out?",
+          "dur": 5.3,
+          "beat": "The question tile holds and the red Thursday pulses"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Four steps, from the words we need to the work that continues",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "That question has an answer, and we’ll reach it in four steps.",
+          "dur": 5.3,
+          "beat": "Four numbered chips appear, empty, one under another"
+        },
+        {
+          "id": "s02c2",
+          "text": "First we define four words the rest depends on:",
+          "dur": 4.1,
+          "beat": "The text of chip 1 appears"
+        },
+        {
+          "id": "s02c3",
+          "text": "agent, eval, task and launch gate.",
+          "dur": 2.8,
+          "beat": "The pills agent, eval, task and launch gate appear under chip 1, one by one"
+        },
+        {
+          "id": "s02c4",
+          "text": "Then we look at why a demo that works proves so little,",
+          "dur": 5.3,
+          "beat": "The text of chip 2 appears"
+        },
+        {
+          "id": "s02c5",
+          "text": "with the help of a shop agent and a refund.",
+          "dur": 4.5,
+          "beat": "Chip 2 takes a blue outline"
+        },
+        {
+          "id": "s02c6",
+          "text": "After that we name what evals give a team before launch.",
+          "dur": 4.9,
+          "beat": "The text of chip 3 appears"
+        },
+        {
+          "id": "s02c7",
+          "text": "And last, we see why the testing goes on once the agent is live,",
+          "dur": 6.2,
+          "beat": "The text of chip 4 appears"
+        },
+        {
+          "id": "s02c8",
+          "text": "which is where the clinic’s closed day comes back.",
+          "dur": 4.1,
+          "beat": "All four chips light together"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "What we will be able to do",
+      "tagline": "By the end of this video, we will be able to",
+      "bg": "bg.png",
+      "layout": "list",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "And by the time it does, we should be able to do four things.",
+          "dur": 6.2,
+          "beat": "A small booking agent appears at the right and a thin line draws down the left"
+        },
+        {
+          "id": "s03c2",
+          "text": "We can say what an agent is and what an eval is, in one sentence each.",
+          "dur": 7.0,
+          "beat": "Line 1 appears"
+        },
+        {
+          "id": "s03c3",
+          "text": "We can explain why a demo that works",
+          "dur": 3.7,
+          "beat": "Line 2 appears"
+        },
+        {
+          "id": "s03c4",
+          "text": "is no proof that an agent is ready.",
+          "dur": 3.7,
+          "beat": "Line 2 takes a blue outline"
+        },
+        {
+          "id": "s03c5",
+          "text": "We can name three things evals give a team.",
+          "dur": 4.1,
+          "beat": "Line 3 appears"
+        },
+        {
+          "id": "s03c6",
+          "text": "And we can describe an eval as work a team keeps doing,",
+          "dur": 5.3,
+          "beat": "Line 4 appears"
+        },
+        {
+          "id": "s03c7",
+          "text": "long after the first test.",
+          "dur": 2.4,
+          "beat": "All four lines light together"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "What an agent is",
+      "tagline": "A model, some tools, and a loop until the task is done",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "The first of those, what an agent is,",
+          "dur": 3.7,
+          "beat": "The booking agent appears in the middle"
+        },
+        {
+          "id": "s04c2",
+          "text": "is easiest to see in the clinic’s booking agent itself.",
+          "dur": 4.5,
+          "beat": "A soft blue ring glows round the agent"
+        },
+        {
+          "id": "s04c3",
+          "text": "Picture a patient asking it for a check-up next Tuesday morning.",
+          "dur": 4.9,
+          "beat": "A patient appears at the left with the request tile Check-up, Tuesday morning"
+        },
+        {
+          "id": "s04c4",
+          "text": "At its centre sits a language model, the kind behind any chat tool,",
+          "dur": 5.8,
+          "beat": "The label Model appears under the agent"
+        },
+        {
+          "id": "s04c5",
+          "text": "and the model decides what to do first.",
+          "dur": 3.7,
+          "beat": "A question mark bubble appears over the agent"
+        },
+        {
+          "id": "s04c6",
+          "text": "Does it already know which slots are free?",
+          "dur": 3.7,
+          "beat": "The Calendar tool appears at the upper right"
+        },
+        {
+          "id": "s04c7",
+          "text": "It has to look, so it checks the calendar,",
+          "dur": 4.1,
+          "beat": "A marker travels from the agent to the calendar and back"
+        },
+        {
+          "id": "s04c8",
+          "text": "which is the first of its tools.",
+          "dur": 3.3,
+          "beat": "The label Tools appears between the tool cards"
+        },
+        {
+          "id": "s04c9",
+          "text": "It reads what comes back and decides the next step itself,",
+          "dur": 4.9,
+          "beat": "One free slot in the calendar lights blue and the question mark fades"
+        },
+        {
+          "id": "s04c10",
+          "text": "which is to book the free slot.",
+          "dur": 3.3,
+          "beat": "The free slot fills navy as the booking is made"
+        },
+        {
+          "id": "s04c11",
+          "text": "Then it writes the booking into the patient database, its second tool,",
+          "dur": 5.3,
+          "beat": "The Patient database appears at the lower right and the marker runs to it and back"
+        },
+        {
+          "id": "s04c12",
+          "text": "and checks that the booking saved.",
+          "dur": 2.8,
+          "beat": "A green tick lands on the database"
+        },
+        {
+          "id": "s04c13",
+          "text": "Only then does it send a confirmation and stop,",
+          "dur": 4.1,
+          "beat": "A confirmation document travels from the agent to the patient"
+        },
+        {
+          "id": "s04c14",
+          "text": "with the task done.",
+          "dur": 2.0,
+          "beat": "The badge Task done appears under the agent"
+        },
+        {
+          "id": "s04c15",
+          "text": "So the request went round the same loop several times,",
+          "dur": 4.5,
+          "beat": "The two loop paths turn solid blue and the label Loop appears"
+        },
+        {
+          "id": "s04c16",
+          "text": "and each pass picked one tool.",
+          "dur": 2.8,
+          "beat": "The marker circles once more through the calendar, then the database"
+        },
+        {
+          "id": "s04c17",
+          "text": "That is what we call an agent.",
+          "dur": 3.3,
+          "beat": "The term Agent appears as a large pill at the bottom"
+        },
+        {
+          "id": "s04c18",
+          "text": "An agent is a language model",
+          "dur": 2.8,
+          "beat": "The definition sentence fades in under the term"
+        },
+        {
+          "id": "s04c19",
+          "text": "that uses tools in a loop until a task is done.",
+          "dur": 4.9,
+          "beat": "The labels Model, Tools and Loop brighten together"
+        },
+        {
+          "id": "s04c20",
+          "text": "A model, some tools and a loop,",
+          "dur": 3.3,
+          "beat": "Model, Tools and Loop pulse in turn"
+        },
+        {
+          "id": "s04c21",
+          "text": "and the loop is where it decides for itself.",
+          "dur": 4.1,
+          "beat": "The marker circles the loop once more and the picture holds"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "An agent or a chatbot",
+      "tagline": "Four questions tell an agent from a chatbot that only answers",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "A chatbot can look a lot like that agent,",
+          "dur": 4.1,
+          "beat": "Two column heads appear, Chatbot with a chat bubble and Agent with the bot"
+        },
+        {
+          "id": "s05c2",
+          "text": "so it helps to have a way to tell them apart.",
+          "dur": 4.9,
+          "beat": "Four question labels appear down the left, dim"
+        },
+        {
+          "id": "s05c3",
+          "text": "Picture the clinic’s website chatbot,",
+          "dur": 2.4,
+          "beat": "The Chatbot column head lights"
+        },
+        {
+          "id": "s05c4",
+          "text": "which answers questions about opening hours.",
+          "dur": 2.8,
+          "beat": "The small grey label opening hours appears under Chatbot"
+        },
+        {
+          "id": "s05c5",
+          "text": "Does it act in other systems?",
+          "dur": 2.8,
+          "beat": "The first question, Acts in other systems, turns navy"
+        },
+        {
+          "id": "s05c6",
+          "text": "Usually it only replies, and the reply is the whole job.",
+          "dur": 4.9,
+          "beat": "The chatbot cell Usually no appears"
+        },
+        {
+          "id": "s05c7",
+          "text": "The booking agent does act in other systems,",
+          "dur": 3.7,
+          "beat": "The agent cell Yes appears"
+        },
+        {
+          "id": "s05c8",
+          "text": "since it writes into the calendar and the database.",
+          "dur": 4.1,
+          "beat": "A green tick lands on the agent cell"
+        },
+        {
+          "id": "s05c9",
+          "text": "A chatbot usually gives one reply to one message,",
+          "dur": 4.1,
+          "beat": "The second question turns navy and the chatbot cell One reply appears"
+        },
+        {
+          "id": "s05c10",
+          "text": "while the agent works in several steps and picks each next one.",
+          "dur": 5.3,
+          "beat": "The agent cell Picks each step appears"
+        },
+        {
+          "id": "s05c11",
+          "text": "When a chatbot gets something wrong, it rarely changes anything real.",
+          "dur": 4.9,
+          "beat": "The third question turns navy and the chatbot cell Rarely appears"
+        },
+        {
+          "id": "s05c12",
+          "text": "When the agent gets something wrong,",
+          "dur": 2.8,
+          "beat": "The agent cell Yes appears"
+        },
+        {
+          "id": "s05c13",
+          "text": "a booking exists that nobody wanted.",
+          "dur": 2.8,
+          "beat": "A yellow warning badge lands on that agent cell"
+        },
+        {
+          "id": "s05c14",
+          "text": "And that settles the last question, which is what a test must check.",
+          "dur": 5.8,
+          "beat": "The fourth question, What a test checks, turns navy"
+        },
+        {
+          "id": "s05c15",
+          "text": "For a chatbot, checking the answer is usually enough.",
+          "dur": 4.1,
+          "beat": "The chatbot cell The answer appears"
+        },
+        {
+          "id": "s05c16",
+          "text": "For an agent, a test checks the answer",
+          "dur": 3.7,
+          "beat": "The agent cell Answer and what changed appears"
+        },
+        {
+          "id": "s05c17",
+          "text": "and what really changed in the calendar.",
+          "dur": 3.3,
+          "beat": "Both cells of the last row take a blue outline"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "What an eval is",
+      "tagline": "Realistic tasks, a rule for good, and a score",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "So how would the clinic team know the agent is ready,",
+          "dur": 4.9,
+          "beat": "The booking agent appears at the left with a question mark"
+        },
+        {
+          "id": "s06c2",
+          "text": "before a patient tells them?",
+          "dur": 2.4,
+          "beat": "A small patient appears beside the agent"
+        },
+        {
+          "id": "s06c3",
+          "text": "They need an evaluation, or eval for short.",
+          "dur": 3.7,
+          "beat": "The pill Eval appears under the agent"
+        },
+        {
+          "id": "s06c4",
+          "text": "A driving test is a good model.",
+          "dur": 3.3,
+          "beat": "A road draws across the scene with three checkpoints and the label Driving test"
+        },
+        {
+          "id": "s06c5",
+          "text": "It puts the learner in a real car on a real road,",
+          "dur": 5.3,
+          "beat": "A car appears at the start of the road"
+        },
+        {
+          "id": "s06c6",
+          "text": "and the examiner judges the driving itself.",
+          "dur": 3.3,
+          "beat": "The car drives the road and each checkpoint ticks green as it passes"
+        },
+        {
+          "id": "s06c7",
+          "text": "An eval works the same way, and it has three parts.",
+          "dur": 4.9,
+          "beat": "The road fades out; a large frame labelled Eval appears with three empty slots"
+        },
+        {
+          "id": "s06c8",
+          "text": "The first is a set of realistic tasks,",
+          "dur": 3.7,
+          "beat": "A stack of task cards appears in the first slot"
+        },
+        {
+          "id": "s06c9",
+          "text": "the requests real patients send,",
+          "dur": 2.4,
+          "beat": "The label Realistic tasks appears under the stack"
+        },
+        {
+          "id": "s06c10",
+          "text": "and those are what the agent will face.",
+          "dur": 3.7,
+          "beat": "The stack fans out slightly"
+        },
+        {
+          "id": "s06c11",
+          "text": "Each one is a task, which means a request plus what counts as success.",
+          "dur": 6.2,
+          "beat": "The front card shows two rows, Request and Success, and the pill Task appears"
+        },
+        {
+          "id": "s06c12",
+          "text": "Book a check-up on an open day is a task,",
+          "dur": 4.5,
+          "beat": "The Request row fills with Check-up, open day"
+        },
+        {
+          "id": "s06c13",
+          "text": "and success is a saved booking the clinic can keep.",
+          "dur": 4.5,
+          "beat": "The Success row fills with Saved booking and a green tick"
+        },
+        {
+          "id": "s06c14",
+          "text": "The second part is a written rule for what counts as good,",
+          "dur": 5.3,
+          "beat": "A ruled card with a green pass line appears in the second slot, labelled Rule for good"
+        },
+        {
+          "id": "s06c15",
+          "text": "so two people judging the same run agree.",
+          "dur": 3.7,
+          "beat": "Two small people appear under the card, each with a green tick"
+        },
+        {
+          "id": "s06c16",
+          "text": "The third is a score, so the team can see whether a change moved it.",
+          "dur": 6.6,
+          "beat": "A score dial appears in the third slot, labelled Score, and its needle swings up"
+        },
+        {
+          "id": "s06c17",
+          "text": "We’d judge a new employee the same way, on weeks of real work,",
+          "dur": 5.8,
+          "beat": "The three parts brighten in turn"
+        },
+        {
+          "id": "s06c18",
+          "text": "since one good interview tells us little.",
+          "dur": 3.3,
+          "beat": "The needle settles and the frame outline brightens"
+        },
+        {
+          "id": "s06c19",
+          "text": "So an eval is a repeatable test with realistic tasks,",
+          "dur": 4.5,
+          "beat": "The definition sentence fades in under the frame"
+        },
+        {
+          "id": "s06c20",
+          "text": "a rule for good, and a score.",
+          "dur": 3.3,
+          "beat": "The three part labels pulse together and the picture holds"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "What it said and what happened",
+      "tagline": "The agent’s message is a claim, and the record settles it",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Why does an agent need all that, when a quick demo looks fine?",
+          "dur": 5.8,
+          "beat": "Two cards appear, headed Agent says and What changed; the second stays dim"
+        },
+        {
+          "id": "s07c2",
+          "text": "Picture a different agent,",
+          "dur": 2.0,
+          "beat": "A shop agent appears in the first card"
+        },
+        {
+          "id": "s07c3",
+          "text": "one that handles returns for an online shop.",
+          "dur": 3.7,
+          "beat": "The label Shop agent appears under it"
+        },
+        {
+          "id": "s07c4",
+          "text": "A customer asks for a refund,",
+          "dur": 2.8,
+          "beat": "A customer appears beside the agent"
+        },
+        {
+          "id": "s07c5",
+          "text": "and the agent replies that it has sent the refund.",
+          "dur": 4.5,
+          "beat": "The speech bubble Refund sent opens from the agent"
+        },
+        {
+          "id": "s07c6",
+          "text": "The message is polite and confident, and in a demo,",
+          "dur": 4.5,
+          "beat": "The bubble takes a soft blue glow"
+        },
+        {
+          "id": "s07c7",
+          "text": "that reply is all anyone sees.",
+          "dur": 2.8,
+          "beat": "The glow brightens while the second card stays dim"
+        },
+        {
+          "id": "s07c8",
+          "text": "So the run looks like a pass.",
+          "dur": 3.3,
+          "beat": "A green tick lands on the bubble"
+        },
+        {
+          "id": "s07c9",
+          "text": "But the payments record shows no refund at all!",
+          "dur": 4.1,
+          "beat": "The second card lights; the payments record shows its rows and the refund row stands empty in red with the label No refund made"
+        },
+        {
+          "id": "s07c10",
+          "text": "The customer waits, then writes in angry,",
+          "dur": 3.3,
+          "beat": "A yellow warning badge lands on the customer"
+        },
+        {
+          "id": "s07c11",
+          "text": "and the shop pays for the mistake in money, time and trust.",
+          "dur": 5.3,
+          "beat": "Three small pills appear under the cards, Money, Time and Trust"
+        },
+        {
+          "id": "s07c12",
+          "text": "The agent’s message was a claim about the world,",
+          "dur": 4.1,
+          "beat": "The green tick on the bubble fades to grey"
+        },
+        {
+          "id": "s07c13",
+          "text": "and only the record could confirm it.",
+          "dur": 3.3,
+          "beat": "A thin line joins the bubble to the empty refund row, which pulses red"
+        },
+        {
+          "id": "s07c14",
+          "text": "That’s why a working demo proves so little.",
+          "dur": 3.7,
+          "beat": "The three pills fade and the first card dims"
+        },
+        {
+          "id": "s07c15",
+          "text": "A demo shows what the agent said, on the runs we happened to pick.",
+          "dur": 6.2,
+          "beat": "The head Agent says lights blue"
+        },
+        {
+          "id": "s07c16",
+          "text": "An eval checks what changed, on tasks written down in advance.",
+          "dur": 4.9,
+          "beat": "The What changed card takes a blue outline"
+        },
+        {
+          "id": "s07c17",
+          "text": "Back at the clinic, the same kind of mistake raises a question.",
+          "dur": 5.3,
+          "beat": "The shop picture fades out; the red Closed day chip appears in the middle"
+        },
+        {
+          "id": "s07c18",
+          "text": "Whose benefit is at stake, the patient, the clinic,",
+          "dur": 4.1,
+          "beat": "A patient appears on the left and the clinic on the right, each with a dotted line to the chip"
+        },
+        {
+          "id": "s07c19",
+          "text": "or the team that runs the agent?",
+          "dur": 3.3,
+          "beat": "The team appears at the bottom with its own dotted line"
+        },
+        {
+          "id": "s07c20",
+          "text": "Usually all three,",
+          "dur": 1.6,
+          "beat": "All three dotted lines turn solid"
+        },
+        {
+          "id": "s07c21",
+          "text": "and a booking on a closed day costs each of them something.",
+          "dur": 5.3,
+          "beat": "A small red stop badge lands beside each of the three"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "What evals give a team",
+      "tagline": "A launch decision, a fair comparison, and a record",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Once the clinic team has an eval,",
+          "dur": 3.3,
+          "beat": "The box Eval run appears at the top with the small agent inside"
+        },
+        {
+          "id": "s08c2",
+          "text": "the closed-day problem becomes something they can catch,",
+          "dur": 3.7,
+          "beat": "A Closed day task chip drops into the box"
+        },
+        {
+          "id": "s08c3",
+          "text": "and the eval gives them three things.",
+          "dur": 3.3,
+          "beat": "Three dotted paths fan out from the box to three empty columns"
+        },
+        {
+          "id": "s08c4",
+          "text": "The first is a clear answer on whether to launch.",
+          "dur": 4.5,
+          "beat": "A marker runs the first path and the column head Launch decision appears"
+        },
+        {
+          "id": "s08c5",
+          "text": "The team sets a launch gate,",
+          "dur": 2.8,
+          "beat": "A closed barrier appears with a stop badge"
+        },
+        {
+          "id": "s08c6",
+          "text": "which is a level of results they must reach",
+          "dur": 4.1,
+          "beat": "A score track appears with a dashed level line labelled Launch gate"
+        },
+        {
+          "id": "s08c7",
+          "text": "before they release a change.",
+          "dur": 2.4,
+          "beat": "The dashed line pulses beside the closed barrier"
+        },
+        {
+          "id": "s08c8",
+          "text": "Say the gate asks for every closed-day task handled correctly.",
+          "dur": 4.5,
+          "beat": "The dashed level line rises near the top of the track"
+        },
+        {
+          "id": "s08c9",
+          "text": "The agent runs the eval,",
+          "dur": 2.4,
+          "beat": "The score bar grows towards the line"
+        },
+        {
+          "id": "s08c10",
+          "text": "and it ships only when its score clears the gate.",
+          "dur": 4.5,
+          "beat": "The bar crosses the line, the barrier arm lifts and the stop badge becomes a green tick"
+        },
+        {
+          "id": "s08c11",
+          "text": "The second is a fair way to compare two versions.",
+          "dur": 4.5,
+          "beat": "The marker runs the second path and the column head Fair comparison appears"
+        },
+        {
+          "id": "s08c12",
+          "text": "When someone rewrites the agent’s instructions,",
+          "dur": 2.8,
+          "beat": "Two cards appear, Version A and Version B"
+        },
+        {
+          "id": "s08c13",
+          "text": "version A and version B run the same tasks under the same rule.",
+          "dur": 5.8,
+          "beat": "The same three task chips appear under both versions"
+        },
+        {
+          "id": "s08c14",
+          "text": "So the better score means better work,",
+          "dur": 3.3,
+          "beat": "Two score bars grow, B higher than A, and B gets a green tick"
+        },
+        {
+          "id": "s08c15",
+          "text": "and the luck of a demo drops out.",
+          "dur": 3.7,
+          "beat": "A thin line joins the tops of the two bars"
+        },
+        {
+          "id": "s08c16",
+          "text": "The third is a record.",
+          "dur": 2.4,
+          "beat": "The marker runs the third path and the column head Record appears with a document"
+        },
+        {
+          "id": "s08c17",
+          "text": "When a manager asks why the team held the launch for a week,",
+          "dur": 5.8,
+          "beat": "A manager appears beside the document"
+        },
+        {
+          "id": "s08c18",
+          "text": "the team can show the tasks, the rule and the scores.",
+          "dur": 4.9,
+          "beat": "The rows Tasks, Rule and Scores light on the document one by one"
+        },
+        {
+          "id": "s08c19",
+          "text": "Who decides to ship, then?",
+          "dur": 2.4,
+          "beat": "All three columns light and the Eval run box pulses"
+        },
+        {
+          "id": "s08c20",
+          "text": "The people who set the gate, and now they can explain their choice.",
+          "dur": 5.8,
+          "beat": "The launch column takes a blue outline and a dotted line links it to the record"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Evals keep running after launch",
+      "tagline": "Real use brings cases nobody planned for",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "Now picture the agent clearing its gate and going live.",
+          "dur": 4.5,
+          "beat": "The stations Eval and Launch appear and the arc between them draws with a marker"
+        },
+        {
+          "id": "s09c2",
+          "text": "Can the team stop testing at that point?",
+          "dur": 3.7,
+          "beat": "A question mark appears beside Launch"
+        },
+        {
+          "id": "s09c3",
+          "text": "For a day, perhaps,",
+          "dur": 2.0,
+          "beat": "The arc to the station Real use draws and Real use appears"
+        },
+        {
+          "id": "s09c4",
+          "text": "since real use soon brings cases nobody planned for.",
+          "dur": 4.1,
+          "beat": "Three dashed, empty case cards pop up beside Real use"
+        },
+        {
+          "id": "s09c5",
+          "text": "Remember the closed day from the start.",
+          "dur": 3.3,
+          "beat": "One dashed card becomes the red chip Closed day"
+        },
+        {
+          "id": "s09c6",
+          "text": "No one on the clinic team thought to write that task,",
+          "dur": 4.9,
+          "beat": "The Task set stack appears in the middle of the loop with an empty dashed slot"
+        },
+        {
+          "id": "s09c7",
+          "text": "so no demo and no early eval could catch it.",
+          "dur": 4.5,
+          "beat": "The empty slot pulses"
+        },
+        {
+          "id": "s09c8",
+          "text": "Once it happens in real use, though,",
+          "dur": 3.3,
+          "beat": "The arc to the station New task draws and New task appears"
+        },
+        {
+          "id": "s09c9",
+          "text": "the team can turn it into a new task.",
+          "dur": 4.1,
+          "beat": "The red chip fades and a blue task card appears at the right"
+        },
+        {
+          "id": "s09c10",
+          "text": "A patient asks for a day the clinic is closed,",
+          "dur": 4.5,
+          "beat": "The Request row of the card fills with Closed-day request"
+        },
+        {
+          "id": "s09c11",
+          "text": "and success means the agent offers the next open day.",
+          "dur": 4.5,
+          "beat": "The Success row fills with Next open day and a green tick"
+        },
+        {
+          "id": "s09c12",
+          "text": "That task joins the set, and the next run of the eval includes it.",
+          "dur": 6.2,
+          "beat": "The card fades from the right and reappears in the empty slot; the arc back to Eval draws"
+        },
+        {
+          "id": "s09c13",
+          "text": "So the work runs in a loop.",
+          "dur": 3.3,
+          "beat": "A marker starts to circle the closed loop"
+        },
+        {
+          "id": "s09c14",
+          "text": "We evaluate, we launch, we watch real use,",
+          "dur": 3.7,
+          "beat": "Eval, Launch and Real use pulse in turn"
+        },
+        {
+          "id": "s09c15",
+          "text": "and every surprise becomes a new task for the next round.",
+          "dur": 4.9,
+          "beat": "New task pulses and the task set brightens"
+        },
+        {
+          "id": "s09c16",
+          "text": "An eval is something a team keeps doing,",
+          "dur": 3.7,
+          "beat": "The loop path turns solid blue"
+        },
+        {
+          "id": "s09c17",
+          "text": "for as long as the agent keeps working.",
+          "dur": 3.7,
+          "beat": "The marker keeps circling and the picture holds"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What we covered",
+      "tagline": "Four points, and one thing to try before the next demo",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "Everything we covered points back to that closed day,",
+          "dur": 4.1,
+          "beat": "The small booking agent appears at the right with the red chip Closed day"
+        },
+        {
+          "id": "s10c2",
+          "text": "which was a missing task all along.",
+          "dur": 3.3,
+          "beat": "The red chip turns into a blue task card"
+        },
+        {
+          "id": "s10c3",
+          "text": "An agent is a language model that uses tools in a loop",
+          "dur": 5.3,
+          "beat": "Point 1 appears"
+        },
+        {
+          "id": "s10c4",
+          "text": "until a task is done, and that loop lets it change real things.",
+          "dur": 5.8,
+          "beat": "Point 1 lights"
+        },
+        {
+          "id": "s10c5",
+          "text": "An eval is a repeatable test with realistic tasks,",
+          "dur": 4.1,
+          "beat": "Point 2 appears"
+        },
+        {
+          "id": "s10c6",
+          "text": "a rule for good and a score.",
+          "dur": 3.3,
+          "beat": "Point 2 lights"
+        },
+        {
+          "id": "s10c7",
+          "text": "An agent acts, so a demo that worked is no evidence,",
+          "dur": 4.9,
+          "beat": "Point 3 appears"
+        },
+        {
+          "id": "s10c8",
+          "text": "and the refund the agent never sent looked fine too.",
+          "dur": 4.5,
+          "beat": "Point 3 lights"
+        },
+        {
+          "id": "s10c9",
+          "text": "Evals give a team a launch decision, a fair comparison and a record,",
+          "dur": 5.8,
+          "beat": "Point 4 appears"
+        },
+        {
+          "id": "s10c10",
+          "text": "and they keep running after launch.",
+          "dur": 2.8,
+          "beat": "All four points stay lit together"
+        },
+        {
+          "id": "s10c11",
+          "text": "One small thing to try: before the next demo,",
+          "dur": 4.1,
+          "beat": "The task card beside the agent moves aside and three blank task cards appear, labelled Three tasks"
+        },
+        {
+          "id": "s10c12",
+          "text": "write down three tasks and what counts as success for each.",
+          "dur": 4.9,
+          "beat": "Each card gets a Success line, one after another"
+        },
+        {
+          "id": "s10c13",
+          "text": "If nobody can agree on what success means,",
+          "dur": 3.7,
+          "beat": "A yellow warning badge appears beside the cards"
+        },
+        {
+          "id": "s10c14",
+          "text": "that’s worth finding out before a patient does.",
+          "dur": 3.7,
+          "beat": "The picture holds"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Conversational pace, a host thinking aloud with a class. Plain sentences, no rush.",
+    "\"Eval\" is read \"ee VAL\", the first two syllables of evaluation. \"AI\" is read as the letters A I. There are no other proper nouns.",
+    "No figures or dates are spoken; the only count, \"five demo runs\", is read as words."
+  ],
+  "pronounce": {},
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

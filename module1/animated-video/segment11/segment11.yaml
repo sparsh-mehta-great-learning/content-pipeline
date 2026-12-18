@@ -1,0 +1,686 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 11
+title: Criteria and Test Sets
+description: How to write success criteria we can check in a minute, and why twenty cases from real failures come before the first feature.
+topic: 'Evals and guardrails for this week: a first test set before features, with success criteria'
+learning_outcomes:
+- Write a short, concrete success criteria list to check an output in a few minutes, and a test set of at least 20 cases before adding features (supported by all three briefs; the few-minutes timing is a practice, not a measured figure)
+voice_notes:
+- Conversational pace, a host thinking aloud. Plain sentences, no rush.
+- '"Hamel Husain" is read "hah mel hoo sane". "SQL" is read "sequel". "JSON" is read "Jason". "Q3" is read "Q three". "Anthropic" and "eval" are read as plain English words.'
+- Numbers and dates in spoken form, for example "order eighty-eight twelve" and "the first of September, twenty twenty-six". Percentages and counts in words.
+pronounce:
+  Hamel Husain: hah mel hoo sane
+  SQL: sequel
+  JSON: Jason
+  Q3: Q three
+slides:
+- layout: cover
+  title: Criteria and Test Sets
+  tagline: It worked on the three things we tried
+  idea: Three prompts each get a green tick; a new feature ships and a fourth case nobody tried turns red; the question "How would we have known?" appears
+  labels:
+  - Three tries
+  - New feature
+  - Fourth case
+  - Turns red
+  narration: Consider a team that has built a shipment agent, one that reads the carrier's delay notices and drafts a note to the customer. They try it on three orders, and all three notes come back right. Someone says it worked on the three things we tried, and that sounds like enough. Then the team adds a feature, a lookup for a second carrier. They try the same three orders again, get three good notes, and ship it. A week later a customer writes in about an order nobody tried, one with two delays stacked on each other, and the note covers only one of them. The customer is polite, and the team still owes an answer. Did the new feature cause that? Perhaps. Was the old agent any better on that order? Perhaps not. We cannot say, because nobody wrote that case down before the change. Three tries gave us a feeling, and nobody can compare a feeling from one week to the next. So how would we have known? That is the question for this segment, and it starts with what we mean by right.
+  cues:
+  - text: Consider a team that has built a shipment agent,
+    beat: Shipment agent bot appears with its label
+  - text: one that reads the carrier's delay notices
+    beat: A Delay notice card arrives with an arrow into the bot
+  - text: and drafts a note to the customer.
+    beat: An arrow leaves the bot into a Customer note card
+  - text: They try it on three orders, and all three notes come back right.
+    beat: Three Try tiles appear under a Three tries label
+  - text: Someone says it worked on the three things we tried,
+    beat: Green ticks land on the first two tries
+  - text: and that sounds like enough.
+    beat: The third tick lands; all three tries are green
+  - text: Then the team adds a feature, a lookup for a second carrier.
+    beat: A New feature pill appears with an arrow into the chain
+  - text: They try the same three orders again,
+    beat: The three tries pulse once as they run again
+  - text: get three good notes, and ship it.
+    beat: The New feature pill gets a green tick
+  - text: A week later a customer writes in about an order nobody tried,
+    beat: 'A dashed Fourth case tile appears: Two delays'
+  - text: one with two delays stacked on each other,
+    beat: The Fourth case tile holds, still untried
+  - text: and the note covers only one of them.
+    beat: The fourth case turns red with a stop badge and a Turns red label
+  - text: The customer is polite, and the team still owes an answer.
+    beat: The red tile glows
+  - text: Did the new feature cause that?
+    beat: A halo rings the New feature pill
+  - text: Perhaps.
+    beat: A question mark replaces the tick on the pill
+  - text: Was the old agent any better on that order?
+    beat: A halo rings the three green tries
+  - text: Perhaps not.
+    beat: A question mark appears beside the tries
+  - text: We cannot say, because nobody wrote that case down before the change.
+    beat: A dashed slot labelled No saved case appears
+  - text: Three tries gave us a feeling,
+    beat: The green ticks fade to grey dots
+  - text: and nobody can compare a feeling from one week to the next.
+    beat: The grey dots hold; the halo fades
+  - text: So how would we have known?
+    beat: The question How would we have known? appears
+  - text: That is the question for this segment,
+    beat: The question tile holds
+  - text: and it starts with what we mean by right.
+    beat: The picture rests on the question
+  sources:
+  - claim: A shipment-delay agent that reads the carrier API and drafts emails (the running example)
+    refs:
+    - research-brief-claude
+  - claim: The vibe check, three ad-hoc prompts and a hope that a change helped, as against a repeatable test suite
+    refs:
+    - research-brief-gemini
+    url: https://hamel.dev/blog/posts/evals/index.html
+    date: 2026-12-15
+- layout: agenda
+  title: What this segment covers
+  tagline: Five steps from a vibe check to a first test set
+  idea: Five numbered chips appear as each is spoken; the definitions chip shows four small pills for the terms
+  labels:
+  - Define the terms
+  - Checkable lines
+  - Self-check
+  - Twenty cases
+  - Inside a case
+  bullets:
+  - Define success criteria, test case, test set, eval
+  - Turn weak criteria into checkable lines
+  - Use the self-check as a first pass
+  - Build twenty cases before features
+  - Show what each case holds
+  narration: 'That fourth case raises five questions, and we take them in the order a careful team would. First we give four terms an exact meaning: success criteria, test case, test set and eval. Then we turn a weak list of criteria into lines that we can check in a minute each. After that we find out how far to trust the agent when it grades its own work. Next we settle how many cases we need before we write the first feature. And last we look inside one case, so we know what goes into it.'
+  cues:
+  - text: That fourth case raises five questions,
+    beat: Dotted guide line draws down the left
+  - text: and we take them in the order a careful team would.
+    beat: The guide line holds under five empty slots
+  - text: 'First we give four terms an exact meaning:'
+    beat: Chip 1 and its item appear
+  - text: success criteria, test case, test set and eval.
+    beat: Four term pills appear one by one
+  - text: Then we turn a weak list of criteria into lines
+    beat: Chip 2 and its item appear
+  - text: that we can check in a minute each.
+    beat: Chip 2 holds
+  - text: After that we find out how far to trust the agent
+    beat: Chip 3 and its item appear
+  - text: when it grades its own work.
+    beat: Chip 3 holds
+  - text: Next we settle how many cases we need
+    beat: Chip 4 and its item appear
+  - text: before we write the first feature.
+    beat: Chip 4 holds
+  - text: And last we look inside one case,
+    beat: Chip 5 and its item appear
+  - text: so we know what goes into it.
+    beat: Chip 5 holds; all five lit
+- layout: definition
+  title: Four terms, one loop
+  tagline: Criteria, cases and sets make up an eval
+  idea: A ring labelled eval holds three pills, each with its own shipment-agent example; the ring closes as a bot run is graded line by line
+  labels:
+  - Eval
+  - Success criteria
+  - Test case
+  - Test set
+  narration: 'The shipment agent gets one order that arrived late. We want to know whether the note it drafts is right, and right needs a meaning we can check. So we write yes-or-no lines about the note. It names the carrier. It gives the new delivery date. It adds no promise the carrier has not made. Those lines are the success criteria, and the agent can pass or fail each one. Next we pair that order with what a good note must contain, and one such pair is a test case. Keep twenty or more cases together, fixed, and we have a test set. Then we run the agent on every case and grade each note, line by line. Anthropic describes an eval as a test for an AI system: give it an input, then apply grading logic to its output to measure success. So an eval is the whole loop, the cases, the run and the grading. Why keep the set fixed? Because a set that changes between runs cannot tell us whether the agent changed.'
+  cues:
+  - text: The shipment agent gets one order that arrived late.
+    beat: A Late order tile appears in the middle
+  - text: We want to know whether the note it drafts is right,
+    beat: An arrow and a Draft note tile appear below it
+  - text: and right needs a meaning we can check.
+    beat: A warning badge marks the draft note
+  - text: So we write yes-or-no lines about the note.
+    beat: The criteria card appears on the left
+  - text: It names the carrier.
+    beat: First line Names carrier appears
+  - text: It gives the new delivery date.
+    beat: Second line Gives new date appears
+  - text: It adds no promise the carrier has not made.
+    beat: Third line No new promise appears
+  - text: Those lines are the success criteria,
+    beat: The Success criteria pill appears above the card
+  - text: and the agent can pass or fail each one.
+    beat: The criteria card outlines in blue
+  - text: Next we pair that order with what a good note must contain,
+    beat: The draft note tile swaps to Expected note
+  - text: and one such pair is a test case.
+    beat: The Test case pill appears
+  - text: Keep twenty or more cases together, fixed, and we have a test set.
+    beat: A stack of cases appears on the right with the Test set pill
+  - text: Then we run the agent on every case and grade each note, line by line.
+    beat: A bot appears; the three lines get green ticks one by one
+  - text: 'Anthropic describes an eval as a test for an AI system:'
+    beat: The Eval pill appears at the top of the ring
+  - text: give it an input,
+    beat: The solid ring starts to draw around everything
+  - text: then apply grading logic to its output to measure success.
+    beat: The ring keeps drawing
+  - text: So an eval is the whole loop, the cases, the run and the grading.
+    beat: The ring closes and a dot circles it once
+  - text: Why keep the set fixed?
+    beat: A Fixed pill appears on the stack
+  - text: Because a set that changes between runs cannot
+    beat: The stack outlines in blue
+  - text: tell us whether the agent changed.
+    beat: The ring and the stack hold
+  sources:
+  - claim: 'Anthropic defines an eval as "a test for an AI system: give an AI an input, then apply grading logic to its output to measure success"'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: 2026-12-15
+  - claim: Anthropic's task is inputs plus success criteria; the order and the three criteria lines are an illustrative case to picture
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: 2026-12-15
+  - claim: A test set is the fixed cases an agent runs against; the floor of twenty or more cases
+    refs:
+    - research-brief-openai
+    - research-brief-gemini
+- layout: comparison
+  title: From a weak line to five
+  tagline: Every line ends in a yes or a no
+  idea: The weak line sits in one card; the other card builds five checkable lines one by one
+  labels:
+  - Weak
+  - Rewritten
+  - Source and cell
+  - Two decimals
+  - Only Q3 changed
+  - Urgent first
+  - One table
+  narration: Suppose a finance team asks an agent for the quarterly report and writes one line of criteria. The report is accurate, well-cited and professionally formatted. Everyone nods, because it sounds like a standard. Then the agent hands in its finished work, and nobody can say whether it passed. We find tidy tables and a few footnotes, and still no way to answer. Accurate to whom, and checked how? That one line holds three requirements, and each of them starts an argument. So we rewrite it as lines that have an answer. Every figure names its source file and cell, and we check that by looking. Percentages carry two decimal places, and we check that by counting. No figure outside Q three changed, since the second half of any edit is where agents slip. Urgent items come before routine ones. And the finished file is one table in the review folder. Five lines, and a yes or a no waits at the end of each. Someone else could grade the same report and reach the same answer, which the first line never allowed.
+  cues:
+  - text: Suppose a finance team asks an agent for the quarterly report
+    beat: The Weak card and its head pill appear
+  - text: and writes one line of criteria.
+    beat: The Weak card holds
+  - text: The report is accurate, well-cited and professionally formatted.
+    beat: The weak line appears on the card
+  - text: Everyone nods, because it sounds like a standard.
+    beat: A green tick lands on the weak line
+  - text: Then the agent hands in its finished work,
+    beat: The tick turns into a warning badge
+  - text: and nobody can say whether it passed.
+    beat: The warning badge holds
+  - text: We find tidy tables and a few footnotes, and still no way to answer.
+    beat: The weak line holds under the warning
+  - text: Accurate to whom, and checked how?
+    beat: The question mark pulses on the line
+  - text: That one line holds three requirements,
+    beat: 'Three small chips appear: Accurate, Well-cited, Formatted'
+  - text: and each of them starts an argument.
+    beat: Warning marks land on the three chips
+  - text: So we rewrite it as lines that have an answer.
+    beat: The Weak card dims; the Rewritten card and head appear
+  - text: Every figure names its source file and cell,
+    beat: Row Source and cell appears
+  - text: and we check that by looking.
+    beat: Its green tick lands
+  - text: Percentages carry two decimal places, and we check that by counting.
+    beat: Row Two decimals appears
+  - text: No figure outside Q three changed,
+    beat: Row Only Q3 changed appears
+  - text: since the second half of any edit is where agents slip.
+    beat: Its tick lands
+  - text: Urgent items come before routine ones.
+    beat: Row Urgent first appears
+  - text: And the finished file is one table in the review folder.
+    beat: Row One table appears
+  - text: Five lines, and a yes or a no waits at the end of each.
+    beat: All five ticks pulse together
+  - text: Someone else could grade the same report and reach the same answer,
+    beat: The Rewritten card outlines in blue
+  - text: which the first line never allowed.
+    beat: The card holds
+  sources:
+  - claim: The weak list "The report is accurate, well-cited and professionally formatted" and its five-line rewrite (source file and cell, two decimal places, no figure outside Q3 changed, urgent items first, one table in the review folder) stated as practice
+    refs:
+    - research-brief-claude
+  - claim: The finance team and the quarterly report are an illustrative case to picture
+    refs:
+    - research-brief-claude
+- layout: process
+  title: Five gates for a line
+  tagline: A line stays only when it passes all five gates
+  idea: One criteria line travels a dotted path through five gates, each lighting as it passes
+  labels:
+  - One requirement
+  - Yes or no
+  - Look
+  - count
+  - search
+  - Under a minute
+  - Five to seven
+  narration: Each line in that list has to pass five gates before we keep it. The first gate is one requirement. Accurate and well organised is two lines pretending to be one, and if one part can pass while the other fails, we split it. The second gate is a yes or a no. A line saying every figure names its source file and cell has an answer, and a line saying citations are good starts a debate. The third gate is that we can check it by looking, counting or searching, like under four hundred words, or the file is in the review folder. We save our judgment for the few qualities that need it. The fourth gate is time. Nobody checks a line that takes ten minutes, so we ask the agent to make checking easy, with a page number beside every quote. The last gate covers the whole list, which stays at five to seven lines. Compliance drops as instructions stack up, and the first lines get the most attention. A list that keeps growing means the job needs two prompts.
+  cues:
+  - text: Each line in that list has to pass five gates
+    beat: The Criteria line marker appears on a dotted path
+  - text: before we keep it.
+    beat: Five empty gates appear along the path
+  - text: The first gate is one requirement.
+    beat: Gate One requirement lights as the marker passes
+  - text: Accurate and well organised is two lines pretending to be one,
+    beat: The gate holds
+  - text: and if one part can pass while the other fails, we split it.
+    beat: The gate holds with its tick
+  - text: The second gate is a yes or a no.
+    beat: Gate Yes or no lights
+  - text: A line saying every figure names its source file and cell
+    beat: Gate holds
+  - text: has an answer, and a line saying citations are good starts a debate.
+    beat: The gate holds with its tick
+  - text: The third gate is that we can check it by looking,
+    beat: Gate Look, count, search lights as the marker passes
+  - text: counting or searching, like under four hundred words,
+    beat: The gate holds
+  - text: or the file is in the review folder.
+    beat: The gate holds with its tick
+  - text: We save our judgment for the few qualities that need it.
+    beat: The gate holds
+  - text: The fourth gate is time.
+    beat: Gate Under a minute lights
+  - text: Nobody checks a line that takes ten minutes,
+    beat: The gate holds
+  - text: so we ask the agent to make checking easy,
+    beat: The gate holds with its tick
+  - text: with a page number beside every quote.
+    beat: The gate holds
+  - text: The last gate covers the whole list,
+    beat: Gate Five to seven lights as the marker passes
+  - text: which stays at five to seven lines.
+    beat: The last gate holds
+  - text: Compliance drops as instructions stack up,
+    beat: The last gate holds
+  - text: and the first lines get the most attention.
+    beat: The last gate holds with its tick
+  - text: A list that keeps growing means the job needs two prompts.
+    beat: All five gates stay lit
+  sources:
+  - claim: The rules for a criteria line (one requirement, yes or no, check by looking, counting or searching, under a minute, five to seven lines, two prompts when the list keeps growing), stated as practice
+    refs:
+    - research-brief-claude
+- layout: process
+  title: Rule out known mistakes
+  tagline: Each mistake we have met earns its own line
+  idea: A report passes under a check line that reads no numbers appear that are absent from the source files; an invented figure is caught and flagged red
+  labels:
+  - Report
+  - Source files
+  - Invented figure
+  - Check line
+  narration: 'Those gates tell us how to build a line. They do not say which lines to write, and the best material is the mistakes we have already seen. Say the agent once put a figure into a report that appears in none of the source files, and nobody caught it for a week, until someone happened to check by hand. What line would have caught it? This one: no numbers appear that are absent from the source files. Now every report passes under that check, and an invented figure stops there. Each mistake we have met earns its own line. Edits earn two lines. When we ask the agent to update the Q three figures, we need one line saying they match the workbook and another saying no figure outside Q three changed. And remember the step limit on the shipment agent. A stop written once at the top of a prompt is a hope. Written again as a line we verify, it joins the grade. So one more line reads that the agent stopped within eight steps.'
+  cues:
+  - text: Those gates tell us how to build a line.
+    beat: The scene opens on empty space
+  - text: They do not say which lines to write,
+    beat: The scene holds
+  - text: and the best material is the mistakes we have already seen.
+    beat: A Report document appears
+  - text: Say the agent once put a figure into a report
+    beat: An Invented figure tile lands on the report
+  - text: that appears in none of the source files,
+    beat: Source files appear above
+  - text: and nobody caught it for a week,
+    beat: A warning badge marks the figure
+  - text: until someone happened to check by hand.
+    beat: The source files outline in blue
+  - text: 'What line would have caught it? This one:'
+    beat: The check bar and its label appear
+  - text: no numbers appear that are absent from the source files.
+    beat: The check sentence appears under it
+  - text: Now every report passes under that check,
+    beat: The report slides up to the check bar
+  - text: and an invented figure stops there.
+    beat: The invented figure turns red with a stop badge
+  - text: Each mistake we have met earns its own line.
+    beat: The first check line No invented figures appears
+  - text: Edits earn two lines.
+    beat: A bracket opens beside the next two lines
+  - text: When we ask the agent to update the Q three figures,
+    beat: Line Q3 matches workbook appears
+  - text: we need one line saying they match the workbook
+    beat: Its tick lands
+  - text: and another saying no figure outside Q three changed.
+    beat: Line Nothing else changed appears
+  - text: And remember the step limit on the shipment agent.
+    beat: The shipment bot appears with a Step limit pill
+  - text: A stop written once at the top of a prompt is a hope.
+    beat: The Step limit pill outlines in blue
+  - text: Written again as a line we verify, it joins the grade.
+    beat: A dotted arrow runs from the pill to a fourth slot
+  - text: So one more line reads that the agent stopped within eight steps.
+    beat: Line Stopped within eight steps appears with its tick
+  sources:
+  - claim: Name the mistakes to rule out; cover both halves of an edit; restate the stopping condition as a check, stated as practice
+    refs:
+    - research-brief-claude
+  - claim: The shipment agent stops at eight steps or fifty cents per case
+    refs:
+    - research-brief-claude
+- layout: comparison
+  title: The self-check is a first pass
+  tagline: The audit needs a grader that did not write the answer
+  idea: A bot rates its own output too highly and is labelled a first pass; a fresh session or a colleague grades the same output, with a person on anything that moves money or sends a message
+  labels:
+  - First pass
+  - The audit
+  - Fresh grader
+  - A person
+  narration: One more use for the list goes at the very end of the prompt, as a line that asks the agent to check its answer against these criteria. The agent reads its own output line by line and fixes what it finds. This catches errors, especially in code and arithmetic, so we use it. Can it also be the grader? Only as a first pass, since a model rates its own output too highly. The session that produced the work already believes it. That is why the audit needs a different grader. A fresh session, a different model or a colleague reads the same output against the same lines, without the first session's confidence. And when the output moves money, changes a policy or sends a message, a person reviews it before anyone acts. Picture an agent that drafts a supplier payment and reports that every line passed. The finance lead still reads it, because the payment is real money, and a pass from the author is only a pass from the author.
+  cues:
+  - text: One more use for the list goes at the very end of the prompt,
+    beat: The First pass card appears
+  - text: as a line that asks the agent to check its answer
+    beat: The card holds
+  - text: against these criteria.
+    beat: The bot and the Output doc appear in the card
+  - text: The agent reads its own output line by line and fixes what it finds.
+    beat: A dotted arrow runs from the bot to the output
+  - text: This catches errors, especially in code and arithmetic, so we use it.
+    beat: Three green ticks appear beside the output
+  - text: Can it also be the grader? Only as a first pass,
+    beat: The First pass head pill appears
+  - text: since a model rates its own output too highly.
+    beat: A Rated too highly tile appears with a warning badge
+  - text: The session that produced the work already believes it.
+    beat: The warning badge pulses
+  - text: That is why the audit needs a different grader.
+    beat: The audit card appears with its head pill
+  - text: A fresh session, a different model
+    beat: The Output doc and the Fresh grader bot appear
+  - text: or a colleague reads the same output against the same lines,
+    beat: A Colleague icon joins the bot
+  - text: without the first session's confidence.
+    beat: Arrows run from both graders to the output
+  - text: And when the output moves money, changes a policy or sends a message,
+    beat: A person pill appears in the audit card
+  - text: a person reviews it before anyone acts.
+    beat: The person pill gets a green tick
+  - text: Picture an agent that drafts a supplier payment
+    beat: A Supplier payment tile appears below
+  - text: and reports that every line passed.
+    beat: The payment tile gets a tick
+  - text: The finance lead still reads it, because the payment is real money,
+    beat: An arrow runs from the person to the payment
+  - text: and a pass from the author is only a pass from the author.
+    beat: Both cards hold
+  sources:
+  - claim: Add a closing line asking the agent to check its answer against these criteria (paraphrase of "Before you finish, verify your answer against these criteria"); treat the self-check as a first pass; never let the session that produced the work grade it; a person reviews anything that moves money, changes policy or sends a message
+    refs:
+    - research-brief-claude
+  - claim: The supplier payment is an illustrative case to picture
+    refs:
+    - research-brief-claude
+- layout: number
+  title: Twenty cases first
+  tagline: Real failures make the first twenty
+  idea: The figure 20 counts up large with real failures beneath it, and a tile quotes Anthropic; a bar shows mature suites growing past 100
+  labels:
+  - Twenty cases
+  - Real failures
+  - Before features
+  - Past 100
+  narration: So how many cases do we need before the first feature? Many teams assume hundreds, and so they put the work off. Anthropic's guidance on evaluating agents says that twenty to fifty simple tasks drawn from real failures is enough to start. The reason is that early changes to an agent have large effects, so a small set is enough to see them. We take the floor of that range, which is twenty cases, written before the first feature. Real failures matter more than invented ones, since a failure that already happened is a case we know is hard. Anthropic also recommends writing evals before the agent can pass them, and it calls that eval-driven development. Twenty is where we start, small enough to finish and large enough to catch a change that breaks something. Hamel Husain, who publishes a guide to evaluating AI systems, says in his guide from the first of September, twenty twenty-six, that repeatable suites often grow past a hundred cases. So the set grows as failures arrive, and each new failure becomes a new case.
+  cues:
+  - text: So how many cases do we need before the first feature?
+    beat: A grey question mark appears where the figure will go
+  - text: Many teams assume hundreds, and so they put the work off.
+    beat: The question mark pulses
+  - text: Anthropic's guidance on evaluating agents says that twenty to fifty
+    beat: The Anthropic quote tile appears
+  - text: simple tasks drawn from real failures is enough to start.
+    beat: The quote tile holds
+  - text: The reason is that early changes to an agent have large effects,
+    beat: The quote tile outlines in blue
+  - text: so a small set is enough to see them.
+    beat: The quote tile holds
+  - text: We take the floor of that range, which is twenty cases,
+    beat: The figure counts up to 20
+  - text: written before the first feature.
+    beat: Twenty cases and Before features labels appear
+  - text: Real failures matter more than invented ones,
+    beat: The Real failures pill appears
+  - text: since a failure that already happened is a case we know is hard.
+    beat: The Real failures pill holds
+  - text: Anthropic also recommends writing evals
+    beat: A halo rings Before features
+  - text: before the agent can pass them,
+    beat: The halo holds
+  - text: and it calls that eval-driven development.
+    beat: The halo holds
+  - text: Twenty is where we start, small enough to finish
+    beat: The figure pulses once
+  - text: and large enough to catch a change that breaks something.
+    beat: The figure holds
+  - text: Hamel Husain, who publishes a guide to evaluating AI systems,
+    beat: The bar track and its label appear
+  - text: says in his guide from the first of September, twenty twenty-six,
+    beat: The bar fills to the first twenty
+  - text: that repeatable suites often grow past a hundred cases.
+    beat: The tick at Past 100 appears
+  - text: So the set grows as failures arrive,
+    beat: The bar grows past the tick
+  - text: and each new failure becomes a new case.
+    beat: The bar holds as the figure rests
+  sources:
+  - claim: Anthropic says 20-50 simple tasks drawn from real failures is a great start (paraphrased on screen and in narration as enough to start), because early changes have large effect sizes
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: 2026-12-15
+  - claim: Anthropic recommends eval-driven development, building evals before agents can fulfill them
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: 2026-12-15
+  - claim: The floor of twenty cases before the first feature is stated as practice, with Anthropic named for the 20-50 range
+    refs:
+    - research-brief-claude
+    - research-brief-openai
+    - research-brief-gemini
+  - claim: Hamel Husain's guide of 1 September 2026 says repeatable suites often grow to 100+ cases
+    refs:
+    - research-brief-gemini
+    url: https://hamel.dev/blog/posts/evals-faq/how-many-examples-do-i-need-for-an-eval.html
+    date: 2026-12-15
+- layout: excerpt
+  title: One case, eight lines
+  tagline: An input, an expected result and a check
+  idea: Eight lines of JSON for one shipment agent case, with callouts on the input, the expected result, the check and the kind
+  labels:
+  - Input
+  - Expected result
+  - Check
+  - Normal and awkward
+  narration: 'Data teams already work this way, so their cases make a good model. Picture a team with twenty-five SQL questions, each with a known answer, graded by exact match. When one fails because a table was never described, the fix is the missing description. The shipment agent gets the same treatment. One case is a few lines of JSON, a plain text format of named fields. The input is the question about order eighty-eight twelve. The expected result says what a good note holds, which is both delay causes. The check says how we grade it, by looking for the customs hold and the port closure in the note. A last field marks the case as normal or awkward, since a set of easy cases proves very little. Each case is small and stands alone, so we can add one the day a failure appears. OpenAI''s guidance asks for twenty or more sample inputs covering normal and edge cases. Anthropic adds the test for a good case: two domain experts would independently reach the same pass or fail verdict.'
+  cues:
+  - text: Data teams already work this way, so their cases make a good model.
+    beat: 'Three tiles appear: 25 SQL questions, Known answers, Exact match'
+  - text: Picture a team with twenty-five SQL questions,
+    beat: The tiles hold with arrows between
+  - text: each with a known answer, graded by exact match.
+    beat: The tiles hold
+  - text: When one fails because a table was never described,
+    beat: A stop badge lands on Exact match and a Missing description tile appears
+  - text: the fix is the missing description.
+    beat: The fix tile gets a tick and the stop badge turns green
+  - text: The shipment agent gets the same treatment.
+    beat: The first scene fades; the JSON panel frame appears
+  - text: One case is a few lines of JSON, a plain text format of named fields.
+    beat: The eight JSON lines appear one by one
+  - text: The input is the question about order eighty-eight twelve.
+    beat: The Input callout appears with its line group lit
+  - text: The expected result says what a good note holds,
+    beat: The Input callout holds
+  - text: which is both delay causes.
+    beat: The Expected result callout appears
+  - text: The check says how we grade it,
+    beat: The callout holds
+  - text: by looking for the customs hold and the port closure in the note.
+    beat: The Check callout appears
+  - text: A last field marks the case as normal or awkward,
+    beat: The callout holds
+  - text: since a set of easy cases proves very little.
+    beat: The Normal and awkward callout appears
+  - text: Each case is small and stands alone,
+    beat: The callout holds
+  - text: so we can add one the day a failure appears.
+    beat: Two card edges appear behind the panel
+  - text: OpenAI's guidance asks for twenty
+    beat: The edges hold
+  - text: or more sample inputs covering normal and edge cases.
+    beat: The 20+ cases pill appears
+  - text: 'Anthropic adds the test for a good case:'
+    beat: Callouts dim
+  - text: two domain experts would independently
+    beat: Two experts appear with a tick between
+  - text: reach the same pass or fail verdict.
+    beat: The experts hold with Same verdict
+  sources:
+  - claim: 25 SQL questions with known answers, graded by exact match; a failure traced to a missing table description is fixed by adding context
+    refs:
+    - research-brief-claude
+  - claim: A test set of 20+ sample inputs covering normal and edge cases
+    refs:
+    - research-brief-openai
+  - claim: A good task is one where "two domain experts would independently reach the same pass/fail verdict"
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: 2026-12-15
+  - claim: Order 8812, the customs hold and the port closure are an illustrative case to picture
+    refs:
+    - research-brief-claude
+- layout: comparison
+  title: Build the set now
+  tagline: Twenty cases written early beat hundreds written late
+  idea: One card shows waiting for hundreds of cases, one shows twenty cases from real failures written early; a tile quotes Hamel Husain
+  labels:
+  - Wait for hundreds
+  - Twenty from failures
+  - Build now
+  - Build later
+  narration: 'That leaves the question of timing, and teams tend to get it wrong. They say a test set needs hundreds of cases and a proper tool, so it waits until after launch. Anthropic observes that teams procrastinate in just this way, and that evals become much harder to reverse-engineer after launch, when nobody remembers what the agent was meant to do. Early on, the failures are fresh. We remember the order that went wrong, and why. A fresh failure comes with its context: the order, the carrier data, what the customer expected. A case written while that is clear stays clear for whoever runs it next. Hamel Husain gives the starting advice in one line: start with error analysis, not infrastructure. That means reading the outputs, finding what went wrong and writing the case, before choosing any tool. The tools can wait for a later week. The cases can start with the failures we already remember. So before we write the next feature for the shipment agent, we write its first five cases from real failures, and the set is under way.'
+  cues:
+  - text: That leaves the question of timing, and teams tend to get it wrong.
+    beat: The Build later card appears
+  - text: They say a test set needs hundreds of cases and a proper tool,
+    beat: The Wait for hundreds tile appears
+  - text: so it waits until after launch.
+    beat: The tile holds
+  - text: Anthropic observes that teams procrastinate in just this way,
+    beat: A Hard to rebuild tile appears with a warning badge
+  - text: and that evals become much harder to reverse-engineer after launch,
+    beat: The warning badge holds
+  - text: when nobody remembers what the agent was meant to do.
+    beat: A Nobody remembers why tile appears
+  - text: Early on, the failures are fresh.
+    beat: The Build now card and head appear
+  - text: We remember the order that went wrong, and why.
+    beat: The Fresh failures tile appears
+  - text: 'A fresh failure comes with its context:'
+    beat: The tile glows
+  - text: the order, the carrier data, what the customer expected.
+    beat: The tile holds
+  - text: A case written while that is clear stays clear
+    beat: The Twenty from failures tile appears
+  - text: for whoever runs it next.
+    beat: Its green tick lands
+  - text: 'Hamel Husain gives the starting advice in one line:'
+    beat: The Hamel Husain quote tile appears
+  - text: start with error analysis, not infrastructure.
+    beat: The quote holds
+  - text: That means reading the outputs, finding what went wrong
+    beat: The Build now card outlines in blue
+  - text: and writing the case, before choosing any tool.
+    beat: The Build later card dims
+  - text: The tools can wait for a later week.
+    beat: The tile holds
+  - text: The cases can start with the failures we already remember.
+    beat: The right card holds
+  - text: So before we write the next feature for the shipment agent,
+    beat: Five case docs appear under First five cases
+  - text: we write its first five cases from real failures,
+    beat: The docs fill one by one
+  - text: and the set is under way.
+    beat: All five docs lit
+  sources:
+  - claim: Anthropic observes that teams procrastinate, thinking they need hundreds of tasks, and that evals become much harder to reverse-engineer after launch
+    refs:
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    date: 2026-12-15
+  - claim: Hamel Husain, "Start with error analysis, not infrastructure."
+    refs:
+    - research-brief-gemini
+    url: https://hamel.dev/blog/posts/evals-faq/
+    date: 2026-12-15
+  - claim: The first five cases from real failures before the next feature is stated as practice
+    refs:
+    - research-brief-claude
+- layout: summary
+  title: What we established
+  tagline: Criteria first, then cases, then features
+  idea: Five points light one per line in the order taught, with the shipment agent's cases as a small anchor, then all light together
+  labels:
+  - Yes or no
+  - One requirement
+  - First pass
+  - Twenty cases
+  - Three parts
+  bullets:
+  - Criteria are yes-or-no, checked in a minute
+  - One requirement per line, mistakes ruled out
+  - Self-check is a first pass
+  - Twenty real cases before features
+  - Case holds input, expected, check
+  narration: So what began as three tries now gives us something to run again and again. The criteria are lines with a yes or a no at the end, each checked in a minute, one requirement to a line, with the mistakes we have already seen ruled out by name. The agent's own check counts as a first pass, and a fresh grader or a person does the audit. Twenty cases drawn from real failures come before the first feature, and each case holds an input, an expected result and a check. The smallest step is to write the first five cases from real failures before the next feature. Once those exist, every run needs saving so we can read a failed case afterwards, which is where the next segment starts.
+  cues:
+  - text: So what began as three tries now gives us
+    beat: The shipment bot and a stack of cases appear as the anchor
+  - text: something to run again and again.
+    beat: The anchor holds
+  - text: The criteria are lines with a yes or a no at the end,
+    beat: Tile 1 Criteria are yes-or-no lights
+  - text: each checked in a minute, one requirement to a line,
+    beat: Tile 2 One requirement per line lights
+  - text: with the mistakes we have already seen ruled out by name.
+    beat: Tile 2 holds
+  - text: The agent's own check counts as a first pass,
+    beat: Tile 3 Self-check is a first pass lights
+  - text: and a fresh grader or a person does the audit.
+    beat: Tile 3 holds
+  - text: Twenty cases drawn from real failures come before the first feature,
+    beat: Tile 4 Twenty real cases lights
+  - text: and each case holds an input, an expected result and a check.
+    beat: Tile 5 Case holds input, expected, check lights
+  - text: The smallest step is to write the first five cases
+    beat: All five tiles stay lit
+  - text: from real failures before the next feature.
+    beat: The anchor outlines in blue
+  - text: Once those exist, every run needs saving
+    beat: All tiles and the anchor glow together
+  - text: so we can read a failed case afterwards,
+    beat: The glow holds
+  - text: which is where the next segment starts.
+    beat: The picture rests
+  sources:
+  - claim: Recap of the points taught in this segment, with the cases and criteria as stated earlier
+    refs:
+    - research-brief-claude

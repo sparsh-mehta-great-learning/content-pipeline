@@ -1,0 +1,11 @@
+INTRO: The Agent Loop
+Format: speaker full screen, talking to camera. About 30 seconds (86 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A finance lead asks a chat assistant about the travel policy and gets a dinner limit under clause four point three. There is no such clause, and the figure is already in an expense note.
+3. The easy way through: A model that can look things up would have caught it. An agent asks for a lookup, our code runs it, and the result goes back in. We trace one run of that loop on a single order.
+
+SCRIPT (as spoken)
+Hi everyone. A finance lead asks a chat assistant about the travel policy, and gets a dinner limit under clause four point three. It sounds sure of itself. There is no clause four point three, and the figure is already in an expense note. A model that can look things up would have caught that. An agent does exactly that: it asks for a lookup, our code runs it, and the result goes back in. We'll trace one run of that loop, on a single order.

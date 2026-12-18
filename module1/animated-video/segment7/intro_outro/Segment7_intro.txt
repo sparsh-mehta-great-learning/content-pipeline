@@ -1,0 +1,11 @@
+INTRO: Instructions and Examples
+Format: speaker full screen, talking to camera. About 30 seconds (81 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A freight team gives its shipment agent one line: you are a helpful assistant. Asked where a pallet is, it answers with four paragraphs, then two words, then a note on customs law.
+3. The easy way through: A short prompt hands the guessing to the model. We grow that single line into a system prompt with a role, rules with reasons, and a few examples.
+
+SCRIPT (as spoken)
+Hi everyone. A freight team gives its shipment agent one line of instruction: you are a helpful assistant. A customer asks where a pallet is. The first reply runs to four paragraphs, the second says in transit and nothing else, and the third explains customs law. Each one is a fair guess. A short prompt hands the guessing to the model. We'll grow that single line into a system prompt with a role, rules with their reasons, and a few examples.

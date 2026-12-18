@@ -1,0 +1,39 @@
+points:
+- head: Task or goal
+  body: A task has steps we can write, and a goal needs a stop.
+- head: Instruction, reasons, checks
+  body: Every prompt runs instruction first, reasons second, checks last.
+- head: TCR, then GCS
+  body: TCR names the output exactly, and GCS adds the stop and hand back.
+- head: A file with reasons
+  body: Each change is saved with its reason, and every test runs again.
+known: The Friday edit
+unknown: Any prompt we ship
+cues:
+- text: A task has steps we could write, and a goal needs a stop.
+  show: p1
+- text: Every prompt puts the instruction first, then reasons, then checks.
+  show: p2
+- text: TCR names the output, and GCS adds the stop and the hand back.
+  show: p3
+- text: The prompt lives in a versioned file, with a reason for each change,
+  show: p4
+- text: and every test case runs again after every edit.
+- text: The Friday edit showed how it plays out,
+  show: known
+- text: and so will any prompt we put in front of customers.
+  show: unknown
+- text: Monday's test run now points at the line that broke it.
+  show: output
+module: Foundations and Prompting for Agents
+segment: 8
+video_title: Prompts as Code
+pronounce:
+  G/T C S: G T C S
+  TCR: T C R
+  GCS: G C S
+  OpenAI: open A I
+  OpenAI's: open A I's
+  US: U S
+  UK: U K
+  prompts/shipment_agent.md: prompts slash shipment agent dot M D

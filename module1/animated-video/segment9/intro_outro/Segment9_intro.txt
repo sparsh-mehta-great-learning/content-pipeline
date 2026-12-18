@@ -1,0 +1,11 @@
+INTRO: Tiers and Prices
+Format: speaker full screen, talking to camera. About 30 seconds (81 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A support lead sends ten thousand tickets a month to a frontier model at its highest effort, just to sort each one into billing or shipping. Nobody notices until the bill arrives.
+3. The easy way through: Choosing a model is a pricing decision we can make on purpose. We price that ticket sorter on three tiers and find where a smaller model is enough.
+
+SCRIPT (as spoken)
+Hello again. A support lead sends ten thousand tickets a month to a frontier model at its highest effort, and all it does is sort each one into billing or shipping. That's like paying a senior trial attorney to sort the office mail. The sorting works, so nobody notices until the bill arrives. Choosing a model is a pricing decision, and we can make it on purpose. Pricing that ticket sorter on three tiers shows where a smaller model is enough.
