@@ -14,10 +14,10 @@ stages:
         web_search: true
         max_searches: 20
       - name: openai
-        model: gpt-6.2-sol  # via the OPENAI_BASE_URL gateway in .env
+        model: gpt-5.4      # via the OPENAI_BASE_URL gateway in .env (the gateway refuses gpt-6.x and gpt-5.5)
         web_search: true
       - name: gemini
-        model: SET-ME       # pin the Gemini model ID
+        model: gemini-3.5-flash
         web_search: true
     max_output_tokens: 64000   # includes thinking; streamed, so a high limit is safe
 

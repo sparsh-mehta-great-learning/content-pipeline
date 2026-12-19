@@ -19,6 +19,8 @@ class OpenAIProvider(Provider):
         kwargs = {"model": self.model, "instructions": system, "input": user}
         if self.settings.get("web_search", True):
             kwargs["tools"] = [{"type": "web_search"}]
+        if self.settings.get("max_output_tokens"):
+            kwargs["max_output_tokens"] = int(self.settings["max_output_tokens"])
         t0 = time.monotonic()
         resp = client.responses.create(**kwargs)
         usage = getattr(resp, "usage", None)

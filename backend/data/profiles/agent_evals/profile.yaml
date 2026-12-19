@@ -1,0 +1,40 @@
+# Agent Evals (mixed audience: product, engineering, QA, analytics). Paths are relative to the repository root.
+# Source: Agent Evals Mastersheet.xlsx, tab "Agent Evals Master". The sheet has one row per topic (one video each),
+# not one row per unit, so `engine/intake.py sheet` does not apply: module-inputs.md is written from the sheet by hand.
+
+program: Agent Evals
+unit: Module
+
+inputs:
+  required: [Module, Module name, Learning outcomes, Conceptual topics]
+  deferred: []
+
+audience: >
+  People who build, ship or own AI agents: product managers, engineers, QA, analytics and evaluation leads, and
+  domain reviewers. Some code and some do not. They have used LLM chat tools and know an agent is a model that
+  can call tools, but they have not designed a systematic evaluation of one.
+
+prerequisites: >
+  They know what an LLM is and what an AI agent is (a chatbot that can call tools), they can read tables and
+  percentages, and they have used an LLM tool such as Claude or ChatGPT.
+
+module_close_readers:
+  - a product manager or owner can decide
+  - an engineer or evaluation lead can, in the build
+  - a QA or domain reviewer can, when reading traces
+
+limits:
+  wpm: 170
+  segment_minutes: [0, 12]     # a ceiling only; the sheet sets each topic's own limit (8, 10, 10, 10, 10, 12)
+  content_scene_seconds: [0, 90]
+  short_scene_seconds: {agenda: [0, 60], summary: [0, 60], landing: [0, 60], list: [0, 60], close: [0, 60]}
+  content_scenes_max: 6
+
+voice:
+  edge_voice: en-US-AndrewMultilingualNeural
+  edge_rate: "+0%"
+
+rule_packs: [course_label]
+writing_additions: writing.md
+research_prompt: research-prompt.md
+intro_outro: false

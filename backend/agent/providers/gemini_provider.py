@@ -22,7 +22,8 @@ class GeminiProvider(Provider):
         t0 = time.monotonic()
         resp = client.models.generate_content(
             model=self.model, contents=user,
-            config=types.GenerateContentConfig(system_instruction=system, tools=tools))
+            config=types.GenerateContentConfig(system_instruction=system, tools=tools,
+                                               max_output_tokens=self.settings.get("max_output_tokens")))
         usage = getattr(resp, "usage_metadata", None)
         run.log("llm", {"stage": "research", "label": "gemini", "model": self.model,
                         "input_tokens": getattr(usage, "prompt_token_count", None),
