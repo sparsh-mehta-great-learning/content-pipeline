@@ -14,6 +14,7 @@
 
   const enc = encodeURIComponent;
   window.API = {
+    brand: () => call('GET', '/brand'),
     profiles: () => call('GET', '/profiles'),
     config: () => call('GET', '/config'),
     template: () => call('GET', '/templates/module-inputs'),

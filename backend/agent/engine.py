@@ -8,7 +8,7 @@ import time
 
 from . import config
 
-ALLOWED = {"build_scenes.py", "check_animate.py", "verify.py", "monologue.py", "intake.py", "profile.py",
+ALLOWED = {"build_scenes.py", "check_animate.py", "verify.py", "monologue.py", "intake.py", "program_profile.py",
            "generate_scene_video.py"}
 
 

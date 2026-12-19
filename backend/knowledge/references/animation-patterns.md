@@ -1,7 +1,7 @@
 # Animation patterns and lessons (read before writing `scenes.js`)
 
 Distilled from building a 9-scene, 42-line explainer (Agentic RAG, worked example end to end). The worked example's
-animation is `assets/examples/agentic-rag/scenes.js` (its `script.json` is also the subtitle checker's test fixture):
+animation is `knowledge/examples/agentic-rag/scenes.js` (its `script.json` is also the subtitle checker's test fixture):
 copy its structure, not its content.
 
 ## 1. Inputs that must be settled before writing a line
@@ -19,7 +19,7 @@ paperwork, spelling (maths/math), and the *numbers*, which must be recomputed (s
 
 * Content area is `GL.AREA`: x 84-1836, y 190-1020. **Measure the whole bounding box**, including strokes, drop
   shadows' visible edge, badges that sit on a corner, and moving dots (a dot of radius 14 on a path at x=1828 pokes out).
-  `scripts/verify.py check` reports these.
+  `backend/engine/verify.py check` reports these.
 * The title block is top-left and the Great Learning logo is top-right (x > ~1640, y < ~130). A 60 px bold title fits
   in about 38 characters; the tagline (28 px) in about 65.
 * Text sizes: labels 26-40 px, small captions never under 22 px (they are unreadable in a 1080p video).
@@ -76,10 +76,10 @@ paperwork, spelling (maths/math), and the *numbers*, which must be recomputed (s
 
 1. Settle audience, example and region (section 1). Verify the example's numbers (section 4).
 2. Draft scenes and the connector between each pair; write lines to the principles; keep a per-line "visual seconds".
-3. Write the narration and `cues` in the segment's yaml; `scripts/build_scenes.py` generates `script.json` and computes
-   `dur` (floor: words / 2.4 + 0.3 s; set `dur` on a cue only when a visual needs longer). Run `scripts/check_animate.py
-   --review` (it runs `scripts/check_script.py`); fix every ERROR and WARN.
-4. Build `scenes.js` from the helper kit in `assets/project_template/scenes.js` (`tile pill docCard icon* dbIcon ap drawIn`).
+3. Write the narration and `cues` in the segment's yaml; `backend/engine/build_scenes.py` generates `script.json` and computes
+   `dur` (floor: words / 2.4 + 0.3 s; set `dur` on a cue only when a visual needs longer). Run `backend/engine/check_animate.py
+   --review` (it runs `backend/engine/check_script.py`); fix every ERROR and WARN.
+4. Build `scenes.js` from the helper kit in `knowledge/examples/project_template/scenes.js` (`tile pill docCard icon* dbIcon ap drawIn`).
 5. Loop: `build_preview.py` -> `verify.py check` (must be clean) -> `verify.py sheets` and **look at every sheet** ->
    `verify.py at ... scene:line:offset` for mid-motion frames of anything that moves, swaps or cross-fades.
 6. Before handing over, for one complex scene run `render_mp4.py` on a one-scene copy to prove the real exporter handles your elements

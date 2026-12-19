@@ -13,6 +13,7 @@ Layout of a run folder:
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
 import time
@@ -67,7 +68,7 @@ class Run:
             m = self.manifest()
             m.update(fields)
             m["updated_at"] = _now()
-            self.manifest_path.write_text(json.dumps(m, indent=2, ensure_ascii=False), encoding="utf-8")
+            _write_atomic(self.manifest_path, json.dumps(m, indent=2, ensure_ascii=False))
             return m
 
     # ---- history
@@ -85,16 +86,25 @@ class Run:
                 f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
 
     def events(self, since: int = 0) -> list[dict]:
+        """Events from index `since` on. Read under the same lock the writers use, so no line is half written."""
         p = self.path / "logs" / "events.jsonl"
-        if not p.is_file():
-            return []
-        lines = p.read_text(encoding="utf-8").splitlines()
-        return [json.loads(x) for x in lines[since:]]
+        with _lock:
+            if not p.is_file():
+                return []
+            lines = p.read_text(encoding="utf-8").splitlines()
+        return [json.loads(x) for x in lines[since:] if x.strip()]
 
     def segments(self) -> list[int]:
         plans = self.out / "plan" / "segment_plans"
         nums = [int(m.group(1)) for p in plans.glob("segment*.md") if (m := re.match(r"segment(\d+)\.md$", p.name))]
         return sorted(nums)
+
+
+def _write_atomic(path: Path, text: str) -> None:
+    """Write to a temporary file, then rename over the target: a crash never leaves half a manifest."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def create(profile: str, unit_name: str, module_inputs: str, links: list[str] | None = None,
@@ -108,12 +118,12 @@ def create(profile: str, unit_name: str, module_inputs: str, links: list[str] | 
     inp = run.dir("input")
     (inp / "module-inputs.md").write_text(module_inputs, encoding="utf-8")
     (inp / "links.json").write_text(json.dumps(links or [], indent=2), encoding="utf-8")
-    run.manifest_path.write_text(json.dumps({
+    _write_atomic(run.manifest_path, json.dumps({
         "id": run.id, "profile": profile, "unit_name": unit_name,
         "voice": voice or {"engine": config.voice_settings().get("default_engine", "edge")},
         "status": "queued", "stage": STAGES[0], "gate_notes": {}, "errors": [],
         "created_at": _now(), "updated_at": _now(),
-    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    }, indent=2, ensure_ascii=False))
     run.event("created", profile=profile, unit_name=unit_name, links=len(links or []))
     return run
 
@@ -138,6 +148,3 @@ def list_runs(runs_dir: Path | None = None) -> list[dict]:
             continue
     return out
 
-
-def timer() -> float:
-    return time.monotonic()

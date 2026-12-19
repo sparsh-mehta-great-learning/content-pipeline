@@ -10,7 +10,7 @@ intake.py: the one input every run starts from, {unit}/module-inputs.md.
 
 The profile maps each section heading of module-inputs.md to one sheet column, so any program whose sheet has a row
 per unit works without code. A program with no sheet writes module-inputs.md by hand from
-assets/module-inputs-template.md; `check` reads both the same way. Needs openpyxl for `sheet`.
+knowledge/templates/module-inputs-template.md; `check` reads both the same way. Needs openpyxl for `sheet`.
 """
 import argparse
 import json
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from profile import ProfileError, load  # noqa: E402
+from program_profile import ProfileError, load  # noqa: E402
 
 
 def cell_text(v):
@@ -42,14 +42,21 @@ def read_row(prof, root, unit):
     sh = prof["sheet"]
     if not sh:
         sys.exit(f"profile '{prof['name']}' has no master sheet: write module-inputs.md by hand from "
-                 f"assets/module-inputs-template.md")
+                 f"backend/knowledge/templates/module-inputs-template.md")
     path = (Path(root) / sh["path"]).resolve()
     if not path.is_file():
         sys.exit(f"master sheet not found: {path}")
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-    ws = wb[sh["tab"]] if sh.get("tab") else wb.worksheets[0]
-    rows = list(ws.iter_rows(values_only=True))
+    try:                                   # read-only workbooks hold the file open until closed (Windows locks it)
+        if sh.get("tab") and sh["tab"] not in wb.sheetnames:
+            sys.exit(f"tab '{sh['tab']}' not found in {path.name}. Tabs: {', '.join(wb.sheetnames)}")
+        ws = wb[sh["tab"]] if sh.get("tab") else wb.worksheets[0]
+        rows = list(ws.iter_rows(values_only=True))
+    finally:
+        wb.close()
     hdr_i = int(sh.get("header_row", 1)) - 1
+    if not 0 <= hdr_i < len(rows):
+        sys.exit(f"header_row {hdr_i + 1} is outside '{ws.title}', which has {len(rows)} rows")
     header = [norm(h) for h in rows[hdr_i]]
 
     def col(name):

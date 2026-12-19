@@ -9,7 +9,7 @@
   // EMB = the voice was made at build time (Edge TTS) and travels inside the page (window.__VOICE__). Its lines are
   // cut from one continuous reading per scene; after each line comes the pause edge_voice.py chose for it (`gaps`: longer
   // at a sentence end), so the listener has time to read the line and watch what it built. A cue's own `gap` (set by
-  // module-animator/pipelines/generate_scene_video.py for its silent render) wins; otherwise GAP.
+  // backend/engine/generate_scene_video.py for its silent render) wins; otherwise GAP.
   const EMB = !!(window.__VOICE__ && window.__VOICE__.scenes);
   const PAD_BEFORE = 0.5, PAD_AFTER = 1.0, GAP = 0.3, WPS = 2.4, MAXCH = 70, FPS = 60;
   const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -148,7 +148,8 @@
   /* ---------------- playback loop ---------------- */
   function tick(ts) {
     if (playing) {
-      const dt = lastTs ? (ts - lastTs) / 1000 : 0;
+      // a frame gap over a second means the tab was hidden (no frames ran): carry on from where it stopped
+      const gap = lastTs ? (ts - lastTs) / 1000 : 0, dt = gap > 1 ? 0 : gap;
       render(t + dt * rate);
       if (t >= total) setPlaying(false);
       syncAudio();
@@ -223,7 +224,8 @@
     script.scenes.forEach((s, si) => {
       const card = document.createElement('div'); card.className = 'scene'; card.dataset.id = s.id;
       const h4 = document.createElement('h4');
-      h4.innerHTML = `<span>Scene ${si + 1} &middot; ${s.id}</span>`;
+      const idSpan = document.createElement('span'); idSpan.textContent = `Scene ${si + 1} \u00b7 ${s.id}`;   // text, never markup
+      h4.appendChild(idSpan);
       const lab = document.createElement('label'); lab.append('Scene speed ');
       const ss = speedSelect(s.speed, null); lab.appendChild(ss); h4.appendChild(lab);
       ss.onchange = () => { s.speed = Number(ss.value); if (s.speed === 1) delete s.speed; layout(); render(t); scheduleSave(); };
@@ -289,7 +291,7 @@
   $('subText').addEventListener('input', e => {
     if (!subCue) return;
     subCue.q.text = e.target.textContent.replace(/\n/g, ' ');
-    const inp = document.querySelector(`input[data-cue="${subCue.q.id}"]`); if (inp) inp.value = subCue.q.text;
+    const inp = document.querySelector(`input[data-cue="${CSS.escape(String(subCue.q.id))}"]`); if (inp) inp.value = subCue.q.text;
     layout(); refreshAllMeta(); scheduleSave();
   });
 
@@ -301,7 +303,7 @@
     el.addEventListener('input', () => {
       const s = SC.find(x => x.s.id === curSceneId); if (!s) return;
       s.s[key] = el.textContent;
-      const card = document.querySelector(`.scene[data-id="${curSceneId}"]`);
+      const card = document.querySelector(`.scene[data-id="${CSS.escape(String(curSceneId))}"]`);
       const inp = card && card.querySelectorAll('input.txt')[key === 'title' ? 0 : 1]; if (inp) inp.value = el.textContent;
       scheduleSave();
     });
@@ -329,7 +331,7 @@
         log.textContent = j.log.join('\n'); log.scrollTop = log.scrollHeight;
         if (j.state === 'done' || j.state === 'error') {
           await loadScript();
-          const links = $('links'); links.innerHTML = '';
+          const links = $('links'); clearLinks();
           (j.result && j.result.files || []).forEach(f => { const a = document.createElement('a'); a.href = '/p/' + f; a.target = '_blank'; a.textContent = 'Open ' + f.split('/').pop(); links.appendChild(a); });
           if (j.state === 'error') log.textContent += '\nFAILED';
           break;
@@ -348,6 +350,12 @@
   const slug = () => (script.title || 'video').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'video';
   // The finished video is always offered on the page, not only through an automatic download (browsers can block or hide
   // those, which left people with nothing but the .wav and .srt links). Blue button + a preview that plays picture AND sound.
+  // Empty the results box and free the blobs behind its links: an export's MP4 can be hundreds of MB.
+  function clearLinks() {
+    const box = $('links');
+    box.querySelectorAll('a[href^="blob:"], video[src^="blob:"]').forEach(el => URL.revokeObjectURL(el.href || el.src));
+    box.innerHTML = '';
+  }
   function showResult(main, extras, check) {
     const box = $('links');
     const url = URL.createObjectURL(main.blob);
@@ -398,7 +406,7 @@
     loadScript();
   };
 
-  // Fonts must be embedded into each frame image. Preferred: window.__FONT_CSS__ (embedded by build_preview.py, no internet). Fallback: fetch Montserrat (needs internet), then Arial.
+  // Fonts must be embedded into each frame image. Preferred: window.__FONT_CSS__ (the brand font, embedded by build_preview.py, no internet). Fallback: fetch Montserrat (needs internet), then Arial.
   let fontCss;
   async function loadFontCss() {
     if (fontCss !== undefined) return fontCss;
@@ -416,15 +424,17 @@
     return fontCss;
   }
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Title and tagline style from backend/brand/brand.yaml (window.__BRAND__); the live stage gets the same values through CSS.
+  const TT = (window.__BRAND__ || {}).title || {}, TG = (window.__BRAND__ || {}).tagline || {};
   function frameSvg(sc, css) {
     const ser = new XMLSerializer();
     const body = Array.from(svgRoot.childNodes).filter(n => !(n.style && n.style.display === 'none')).map(n => ser.serializeToString(n)).join('');
     const bg = bgUrl(sc.s.bg || 'bg.png');
     return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080">` +
-      `<style>${css}text{font-family:Montserrat,Arial,sans-serif}#scene *{transform-box:fill-box;transform-origin:center}</style>` +
+      `<style>${css}text{font-family:${GL.FONT}}#scene *{transform-box:fill-box;transform-origin:center}</style>` +
       `<rect width="1920" height="1080" fill="#fff"/><image href="${bg}" width="1920" height="1080"/>` +
-      `<text x="84" y="85" dominant-baseline="central" font-size="60" font-weight="700" fill="#0E39A9">${esc(sc.s.title || '')}</text>` +
-      `<text x="86" y="143" dominant-baseline="central" font-size="28" font-weight="500" fill="#7A8499">${esc(sc.s.tagline || '')}</text>` +
+      `<text x="84" y="85" dominant-baseline="central" font-size="${TT.size || 60}" font-weight="${TT.weight || 700}" fill="${TT.color || GL.C.navy}">${esc(sc.s.title || '')}</text>` +
+      `<text x="86" y="143" dominant-baseline="central" font-size="${TG.size || 28}" font-weight="${TG.weight || 500}" fill="${TG.color || GL.C.grey}">${esc(sc.s.tagline || '')}</text>` +
       `<g id="scene">${body}</g></svg>`;
   }
   // Remove characters that are illegal in XML (they make the whole frame image fail to load).
@@ -458,7 +468,7 @@
     const W = 1920, H = 1080, fps = 60, frames = Math.ceil(total * fps);
     say('Preparing fonts...');
     const css = await loadFontCss();
-    const note = css ? '' : '(Could not fetch Montserrat: using a fallback font. Connect to the internet for exact fonts.)\n';
+    const note = css ? '' : '(Could not load the brand font: using a fallback font. Rebuild the video so the font is embedded.)\n';
     let cfg = null;
     for (const codec of ['avc1.64002A', 'avc1.640028', 'avc1.4D402A', 'avc1.42002A']) {
       const c = { codec, width: W, height: H, framerate: fps, bitrate: 14e6, avc: { format: 'avc' }, latencyMode: 'quality' };
@@ -502,7 +512,7 @@
       const blob = MP4.mux({ width: v.W, height: v.H, fps: v.fps, description: v.description, samples: v.samples });
       download(blob, slug() + '.mp4');
       log.textContent = `Done in ${Math.round((performance.now() - v.t0) / 1000)}s: ${slug()}.mp4 (${(blob.size / 1e6).toFixed(1)} MB, 60 fps, no audio, no subtitles). Use "Download SRT" for the subtitles.\nIf your browser did not save it, use the blue button below.`;
-      $('links').innerHTML = '';
+      clearLinks();
       showResult({ blob, name: slug() + '.mp4', label: 'video (silent)', preview: true }, []);
     } catch (e) { log.textContent += '\nFAILED: ' + (e.message || e); }
     setBusy(false); render(0);
@@ -594,7 +604,7 @@
       if (k >= 0) { log.textContent = `Scene ${si + 1}, line ${k + 1} is empty. Fill it in or delete it first.`; return; }
     }
     setPlaying(false); setBusy(true);
-    $('links').innerHTML = '';
+    clearLinks();
     const head = [], warnings = [];
     let live = '';   // one changing status line under the log (model download, "speaking line 2 of 5")
     const draw = () => { log.textContent = head.join('\n') + (live ? '\n' + live : ''); log.scrollTop = log.scrollHeight; };
@@ -658,7 +668,7 @@
         push(audio.codec === 'aac' ? 'Audio: AAC 192 kbps, 44.1 kHz.'
           : 'Audio: Opus. This browser cannot encode AAC (Chrome or Edge on Windows or macOS can); the video plays in Chrome, Edge, Firefox and VLC, but not in QuickTime, Windows Movies & TV or PowerPoint.');
         if (check) push(check);
-        $('links').innerHTML = '';
+        clearLinks();
         showResult({ blob, name: base + '.mp4', label: 'video with voice-over', preview: true },
           [{ blob: srtBlob, name: base + '.srt', label: 'Subtitles (.srt) matching this video' },
            { blob: wav, name: base + '_voiceover.wav', label: 'Voice track only (.wav), not the video' }], check);
@@ -666,7 +676,7 @@
         download(blob, base + '_NO_AUDIO.mp4');
         push('This browser cannot encode audio, so the picture and the voice are two files. Join them with ffmpeg:\n  ffmpeg -i ' + base + '_NO_AUDIO.mp4 -i ' + base + '_voiceover.wav -c:v copy -c:a aac -shortest ' + base + '.mp4\n' +
           'or open this page in Chrome or Edge on Windows or macOS to get one file.');
-        $('links').innerHTML = '';
+        clearLinks();
         showResult({ blob, name: base + '_NO_AUDIO.mp4', label: 'picture (NO sound)', preview: false },
           [{ blob: wav, name: base + '_voiceover.wav', label: 'Voice track (.wav): the sound for the picture' },
            { blob: srtBlob, name: base + '.srt', label: 'Subtitles (.srt) matching this video' }], '');

@@ -3,7 +3,7 @@ a profile switches on with `rule_packs` (PACKS below). Taken from ainp-module's 
 """
 import re
 
-from textrules import EYE_OPENER  # noqa: E402
+from textrules import EYE_OPENER, straight  # noqa: E402
 
 # The learner has the video and nothing else (writing.md, "Narration: what the listener has").
 SPEECH_VERB = r"(says|said|say|has|have|had|gives|gave|dates|puts|put|reads|states|stated|reports|reported|found|finds|calls|called|could not|cannot|can't|couldn't|marks|notes|noted)"
@@ -81,7 +81,7 @@ PACKS = {
 
 def scan_packs(text, packs):
     """Every hit of the named rule packs in a block of text: list of (kind and rule, matched text)."""
-    low, hits = text.lower(), []
+    low, hits = straight(text).lower(), []
     for name in packs:
         group, kind = PACKS[name]
         for pat, rule in group:
@@ -171,6 +171,7 @@ SENTENCE = re.compile(r"[^.!?]+[.!?]+")
 
 def scan_craft(nar):
     """Per-scene craft findings: list of (level, text). `level` is "error" or "warn"."""
+    nar = straight(nar)
     out, low = [], nar.lower()
     outside = QUOTED.sub(" ", nar)
     for m in FIRST_SINGULAR.finditer(outside):
@@ -206,7 +207,7 @@ def scan_craft(nar):
 
 def segment_craft(nars, lays):
     """Whole-segment craft findings (warnings): marker overuse, and a segment with almost no self-posed questions."""
-    out, text = [], " ".join(nars).lower()
+    out, text = [], straight(" ".join(nars)).lower()
     for pat, (name, cap) in MARKER_CAPS.items():
         n = len(re.findall(pat, text))
         if n > cap:

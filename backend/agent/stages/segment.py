@@ -12,11 +12,14 @@ from __future__ import annotations
 
 import base64
 import json
+import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from .. import config, prompts
 from ..engine import run_engine
+from ..llm import LLMRefusal
+from .sources import StageError
 
 MAX_TOOL_OUTPUT = 20_000
 MAX_READ = 200_000
@@ -199,6 +202,10 @@ class SegmentAgent:
                 except ToolError as e:
                     results.append({"type": "tool_result", "tool_use_id": u.id, "content": str(e), "is_error": True})
                     ok = False
+                except Exception as e:   # a tool that broke (disk, encoding...): tell the agent, keep the loop alive
+                    results.append({"type": "tool_result", "tool_use_id": u.id, "is_error": True,
+                                    "content": f"the tool failed: {type(e).__name__}: {e}"[:2000]})
+                    ok = False
                 self.run.log("tools", {"tool": u.name, "segment": self.n, "ok": ok,
                                        "args": {k: (v if k != "content" else f"<{len(v)} chars>") for k, v in
                                                 (u.input or {}).items()} if isinstance(u.input, dict) else None})
@@ -229,30 +236,40 @@ def acceptance(run_, n: int) -> dict:
 
 
 def run(run_, ctx) -> None:
+    """Build the segments that still need it. A segment whose agent crashes is recorded as needs_attention and the
+    others carry on; a retry of this stage rebuilds only segments that have not passed (or the gate 2 rework)."""
     m = run_.manifest()
     rework = {int(k): v for k, v in (m.get("rework") or {}).items()}
-    numbers = sorted(rework) if rework else run_.segments()
-    if not numbers:
-        from .sources import StageError
-        raise StageError("no segment plans to build")
     status = dict(m.get("segment_status") or {})
+    if rework:
+        numbers = sorted(rework)
+    else:
+        numbers = [n for n in run_.segments() if (status.get(str(n)) or {}).get("status") != "passed"]
+        if not numbers and run_.segments():
+            return                                    # every segment already passed (a resumed run)
+    if not numbers:
+        raise StageError("no segment plans to build")
     concurrency = int(config.stage("segment").get("concurrency", 4))
     build = getattr(ctx, "segment_agent", None) or (lambda r, n, notes: SegmentAgent(r, n, ctx, notes).run_loop())
 
     def one(n):
         run_.event("segment_started", segment=n)
-        report = build(run_, n, rework.get(n, ""))
+        try:
+            report = build(run_, n, rework.get(n, ""))
+        except LLMRefusal:
+            raise                                     # policy decline: stop the stage, a human must look
+        except Exception as e:
+            err = f"{type(e).__name__}: {e}"[:500]
+            run_.log("errors", {"stage": "segments", "segment": n, "error": err, "traceback": traceback.format_exc()[-6000:]})
+            run_.event("segment_failed", segment=n, error=err)
+            return n, {"status": "needs_attention", "reason": f"the agent stopped: {err}", "errors": [err]}
         result = acceptance(run_, n)
         result["report"] = (report or "")[:2000]
         return n, result
 
     with ThreadPoolExecutor(max_workers=max(1, min(concurrency, len(numbers)))) as pool:
         for f in as_completed([pool.submit(one, n) for n in numbers]):
-            try:
-                n, result = f.result()
-            except Exception as e:
-                run_.event("segment_failed", error=f"{type(e).__name__}: {e}"[:500])
-                raise
+            n, result = f.result()
             status[str(n)] = result
             run_.update(segment_status=status)
             run_.event("segment_done", segment=n, status=result["status"])

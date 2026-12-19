@@ -395,7 +395,7 @@
    *           code comes from jsDelivr and the model (about 90 MB, 8-bit) from Hugging Face the first time; the browser
    *           caches it afterwards. Nothing is sent anywhere: the text is spoken on this computer.
    *   edge    Microsoft Edge neural voices through the free `edge-tts` package. Microsoft's service refuses connections from
-   *           a web page (it needs headers a page may not set), so scripts/edge_tts_helper.py runs edge-tts on this computer
+   *           a web page (it needs headers a page may not set), so backend/engine/edge_tts_helper.py runs edge-tts on this computer
    *           and the page asks it on 127.0.0.1. Needs internet access to Microsoft's speech service.
    * Free engines speak ONE LINE PER REQUEST, so the line boundaries are exact: no pause detection (splitLines) is needed.
    * After that the pipeline is the same as for the API voice: 44.1 kHz, the scene to -16 LUFS, the voice decides the timing. */

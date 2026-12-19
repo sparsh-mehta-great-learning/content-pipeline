@@ -21,13 +21,13 @@ profile (profiles/<name>/profile.yaml, `limits`); the numbers below are the defa
           or segment is fine when it is taught fully
    (The slide pipeline's "no digit in the first eight words" rule existed for audio alignment; the animated pipeline
    needs no alignment, so it is not checked.)
-3. Subtitles (scripts/check_script.py over scenes/script.json): line length, timing, straight quotes,
+3. Subtitles (backend/engine/check_script.py over scenes/script.json): line length, timing, straight quotes,
    dashes, contrast, filler, logic flow of answers and questions. Its ERRORs are errors here. Its connector-variety
    WARNs stay warnings: narration opens scenes per references/writing.md, "Narration: openers".
 4. The build: script.json in step with the yaml (rerun build_scenes.py if not), every line has a beat, scenes.js
    defines every scene and no stub is left, Segment{N}_video.html newer than scenes.js and script.json.
 
-The visual checks (overlaps, bounds, scene errors at runtime) are scripts/verify.py; run them too.
+The visual checks (overlaps, bounds, scene errors at runtime) are backend/engine/verify.py; run them too.
 """
 import json
 import re
@@ -40,7 +40,7 @@ sys.path.insert(0, str(HERE))
 import build_scenes as B  # noqa: E402
 from narrationrules import (ARC, GENERIC_SOURCE, HANDS_ON, PRODUCTION, SEGMENT_NUMBER, label_opener,  # noqa: E402
                             scan_craft, scan_packs, segment_craft, snippet)
-from textrules import CONTRASTIVE, EVALUATIVE, scan_deixis, scan_self_correction, voice_counts  # noqa: E402
+from textrules import CONTRASTIVE, EVALUATIVE, scan_deixis, scan_self_correction, straight, voice_counts  # noqa: E402
 
 SHORT = ("agenda", "summary", "landing", "list", "close")
 CLOSES = ("close", "three_column")      # three_column: the module close of a segment converted from slides
@@ -82,7 +82,7 @@ def narration_checks(spec, errors, warnings):
     no_we = 0
     nars = [s["narration"] for s in spec["slides"]]
     for i, nar in enumerate(nars, 1):
-        low = nar.lower()
+        low = straight(nar).lower()          # "isn’t" is checked like "isn't"
         if "—" in nar:
             errors.append(f"scene {i} narration: em dash")
         if "–" in nar:
@@ -164,8 +164,12 @@ def subtitle_checks(proj, errors, warnings, review):
             warnings.append("subtitles: " + msg)
         elif review:
             sheet.append(line)
-    if r.returncode not in (0, 1):
-        errors.append(f"check_script.py failed: {r.stderr.strip()[-400:]}")
+    # check_script exits 1 when it found errors. Python also exits 1 on a crash or a SystemExit("message"), so
+    # exit 1 with no ERROR line means the check did not run, and must not pass silently.
+    found = any(line.startswith("ERROR ") for line in r.stdout.splitlines())
+    if r.returncode not in (0, 1) or (r.returncode == 1 and not found):
+        why = (r.stderr.strip() or r.stdout.strip())[-400:]
+        errors.append(f"check_script.py did not run (exit {r.returncode}): {why}")
     return sheet
 
 
@@ -178,7 +182,7 @@ def intro_outro_checks(spec, folder, proj, script, errors):
             errors.append(f"{f.name} exists but the video has no {what}: rerun build_scenes.py")
         elif not f.is_file() and spec["_profile"].get("intro_outro"):
             errors.append(f"intro_outro/{f.name} missing: the profile puts the {what} in the video "
-                          f"({'assets/intro-template.txt' if sid == 'intro' else 'assets/outro-example.yaml'}; references/intro-outro.md)")
+                          f"({'knowledge/templates/intro-template.txt' if sid == 'intro' else 'knowledge/templates/outro-example.yaml'}; references/intro-outro.md)")
     if ids and "intro" in ids and ids[0] != "intro":
         errors.append("the intro must be the first scene")
     if ids and "outro" in ids and ids[-1] != "outro":

@@ -1,6 +1,6 @@
 # Segment plan: {UNIT NAME}
 
-> Module-level plan. The segment blocks live in `segment_plans/segment{M}.md` (from `assets/segment-plan-template.md`); this file never holds them.
+> Module-level plan. The segment blocks live in `segment_plans/segment{M}.md` (from `knowledge/templates/segment-plan-template.md`); this file never holds them.
 
 Profile: `{profile}`. Unit folder: `{unit}`, {unit label} {N}. Inputs: `{unit}/module-inputs.md`. Briefs read: {list the files the profile's research_glob found, plus seed material}. Reconciliation: `{unit}/{output_folder}/plan/reconciliation.md`.
 Audience: {the profile's audience}.

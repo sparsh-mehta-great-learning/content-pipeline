@@ -1,0 +1,66 @@
+# The look of every video: colours, font, logo, footer and the slide frame.
+#
+# To rebrand: edit the values below (and replace logo.png or the font files if needed), then check the result with
+#     py -3 backend/engine/brand.py preview        (writes backend/brand/_preview.png: the slide every scene sits on)
+# and rebuild a video. Nothing else in the repository needs to change. More help: backend/brand/README.md.
+#
+# Colours are hex ("#RRGGBB"). Anywhere below that asks for a colour, you may also give the name of one of these.
+
+colors:
+  # The names are fixed (animations use them as h.C.navy, h.C.blue, ...): change the hex values, not the names.
+  navy:  "#0E39A9"   # primary: slide titles, key shapes, numbers
+  blue:  "#1974D2"   # accent: arrows, highlights, second series
+  ink:   "#222222"   # body text and labels
+  grey:  "#7A8499"   # taglines, secondary text
+  tint1: "#EEF4FD"   # lightest fill (card backgrounds)
+  tint2: "#D5E4F8"   # light fill, card borders
+  tint3: "#A9C6EE"   # medium fill, dotted paths
+  white: "#FFFFFF"
+  black: "#000000"
+  # Meaning colours: only where colour carries meaning (stop / go / warning).
+  red:    "#D93025"
+  green:  "#1E9E5A"
+  yellow: "#F5B800"
+
+font:
+  family: Montserrat           # the name used everywhere in the video (titles, labels, footer)
+  files:                       # one file per weight, relative to this folder (.woff2, .ttf or .otf)
+    500: fonts/montserrat-500.woff2
+    600: fonts/montserrat-600.woff2
+    700: fonts/montserrat-700.woff2
+
+title:                         # the slide title, top left
+  color: navy
+  size: 60
+  weight: 700
+tagline:                       # the line under the title
+  color: grey
+  size: 28
+  weight: 500
+
+logo:                          # set file: "" for no logo
+  file: logo.png               # relative to this folder; a PNG with a transparent background works best
+  x: 1645                      # top-left corner, in pixels on the 1920 x 1080 slide
+  y: 28
+  height: 93                   # the width follows the image's proportions
+
+footer:                        # the line along the bottom; set text: "" for none
+  text: "Proprietary content. © Great Learning. All Rights Reserved. Unauthorized use or distribution prohibited."
+  color: "#434343"
+  size: 18
+  weight: 700
+  y: 1054                      # top of the text; it is centred left to right
+
+accent_bars:                   # coloured blocks drawn on the slide; delete the list items for none
+  - {x: 1, y: 0,  width: 37, height: 74, color: navy}
+  - {x: 1, y: 74, width: 37, height: 75, color: blue}
+
+slides:                        # the backgrounds a scene can use (its "bg" in script.json)
+  bg.png:                      # every teaching scene
+    color: "#FFFFFF"           # background colour
+    image: ""                  # optional full-slide picture (1920 x 1080), relative to this folder
+    frame: true                # draw the accent bars, logo and footer on it
+  blank.png:                   # the silent intro slot (the speaker's camera goes there later)
+    color: "#FFFFFF"
+    image: ""
+    frame: false

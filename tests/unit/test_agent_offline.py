@@ -143,6 +143,47 @@ check(m["status"] == "failed" and m["errors"][0]["stage"] == "sources", "bad inp
 orch.retry(run2)
 check(run2.manifest()["status"] == "queued", "retry re-queues a failed run")
 
+# ------------------------------------------------------------------ a segment agent that crashes
+def crashing_agent(run, n, notes):
+    raise OSError("disk full")
+
+
+ctx3 = Context(claude=FakeClaude(), providers=ctx.providers, segment_agent=crashing_agent)
+ctx3.fetch = ctx.fetch
+orch3 = Orchestrator(ctx3)
+run3 = runs.create("ai_business_value", "Crash", (FX / "module-inputs.md").read_text(encoding="utf-8"))
+orch3.advance(run3)
+orch3.approve(run3, 1)
+m = orch3.advance(run3)
+st = (m.get("segment_status") or {}).get("1", {})
+check(m["status"] == "waiting_for_gate_2" and st.get("status") == "needs_attention" and "disk full" in str(st.get("errors")),
+      f"a crashed segment agent is recorded as needs_attention and the run goes on (got {m['status']}, {st})")
+
+# ------------------------------------------------------------------ LLM wrapper: provider settings, paused turns
+from types import SimpleNamespace as NS  # noqa: E402
+from backend.agent.llm import Claude  # noqa: E402
+from backend.agent.providers.anthropic_provider import AnthropicProvider  # noqa: E402
+
+seen = {}
+
+
+class RecordingClaude:
+    def text(self, run, stage, system, user, **kw):
+        seen.update(kw)
+        return "brief"
+
+
+AnthropicProvider({"name": "anthropic", "model": "claude-x", "effort": "low"}, RecordingClaude()).write_brief(None, "s", "u")
+check(seen.get("overrides", {}).get("model") == "claude-x" and seen["overrides"].get("effort") == "low",
+      "the Anthropic research brief uses the model and effort set on its provider")
+
+replies = iter([NS(stop_reason="pause_turn", content=[NS(type="text", text="Part one. ")]),
+                NS(stop_reason="end_turn", content=[NS(type="text", text="Part two.")])])
+cl = Claude(client=object())
+cl._stream = lambda *a, **k: next(replies)
+check(cl.text(None, "research", "s", "u", web_search=5) == "Part one. Part two.",
+      "text from a paused (pause_turn) web-search turn is kept, not only the last part")
+
 # ------------------------------------------------------------------ the agent's sandbox
 agent = segment_stage.SegmentAgent(run, 1, ctx)
 for path, what in [("segment/Segment1_video.html", "a generated file"), ("run/manifest.json", "the run folder"),
@@ -192,6 +233,15 @@ check(c.get(f"/api/runs/{run.id}/files", params={"path": "animated-video/plan/re
       "API serves a run file")
 check(c.post(f"/api/runs/{run.id}/feedback", json={"segment": 1, "rating": 4, "notes": "Good"}).status_code == 201,
       "API stores feedback")
+r = c.get(f"/api/runs/{run.id}/files", params={"path": "animated-video/segment1/Segment1_video.html"})
+check(r.status_code == 200 and "sandbox" in r.headers.get("content-security-policy", ""),
+      "API serves generated video pages sandboxed (they run LLM-written code)")
+check(c.post(f"/api/runs/{rid}/resume", headers={"Origin": "https://evil.example"}).status_code == 403,
+      "API refuses a POST from another origin")
+check(c.post(f"/api/runs/{run.id}/feedback", json={"notes": "ok"}, headers={"Origin": "http://testserver"}).status_code == 201,
+      "API accepts a POST from its own origin")
+b = c.get("/api/brand").json()
+check(b["colors"]["navy"].startswith("#") and b["font"], "API serves the brand colours and font")
 
 shutil.rmtree(TMP, ignore_errors=True)
 print("\n" + ("all passed" if not bad else f"{len(bad)} FAILED"))

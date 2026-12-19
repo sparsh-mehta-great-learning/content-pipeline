@@ -6,8 +6,7 @@ BACKEND = ENGINE.parent                            # backend
 ROOT = BACKEND.parent                              # repository root (.env, llm-config.yaml)
 
 PLAYER = BACKEND / "player"                        # video runtime bundled into every video
-FONTS = PLAYER / "fonts"
-BACKGROUNDS = PLAYER / "backgrounds"
+BRAND = BACKEND / "brand"                          # colours, font, logo, footer: backend/brand/brand.yaml
 
 KNOWLEDGE = BACKEND / "knowledge"
 REFERENCES = KNOWLEDGE / "references"
@@ -16,5 +15,4 @@ EXAMPLES = KNOWLEDGE / "examples"
 
 PROMPTS = BACKEND / "prompts"
 PROFILES = BACKEND / "data" / "profiles"
-PROGRAMS = BACKEND / "data" / "programs"
 RUNS = BACKEND / "runs"

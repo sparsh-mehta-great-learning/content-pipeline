@@ -20,3 +20,6 @@ _build/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# brand.py preview output
+backend/brand/_preview.png

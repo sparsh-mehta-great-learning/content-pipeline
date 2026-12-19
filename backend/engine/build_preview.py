@@ -4,12 +4,12 @@
 
 The page contains the player, the project's scenes.js and script.json, and the template background(s).
 In the browser you can edit titles / one-line subtitles / speed, then export the MP4 (with a FREE voice-over, no key:
-Kokoro in the tab or Edge through scripts/edge_tts_helper.py; or an OpenAI voice-over if you paste an API key; or video
+Kokoro in the tab or Edge through backend/engine/edge_tts_helper.py; or an OpenAI voice-over if you paste an API key; or video
 only) and the .srt. The API key is typed in the page; it is never written into the file.
-Standard library only, so it also runs in Claude's chat sandbox.
+Needs PyYAML and Pillow (the brand slides are drawn by brand.py).
 """
 import argparse
-import base64
+import html as html_lib
 import json
 import re
 import time
@@ -17,14 +17,22 @@ from pathlib import Path
 
 import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine_paths as EP  # noqa: E402
-SKILL = EP.BACKEND
+import brand  # noqa: E402
 PLAYER = EP.PLAYER
-BACKGROUNDS = EP.BACKGROUNDS
 
 
 def js_safe(text: str) -> str:
     """Keep inlined code from closing its own <script> tag."""
     return re.sub(r"</(script)", r"<\\/\1", text, flags=re.I)
+
+
+def brand_css_vars() -> str:
+    """The brand as CSS variables, for player.css (title, tagline, font, the editor's accent colours)."""
+    b = brand.browser_config()
+    c, t, g = b["colors"], b["title"], b["tagline"]
+    return (f":root{{--brand-font:'{b['font']}';--navy:{c.get('navy', '#0E39A9')};--blue:{c.get('blue', '#1974D2')};"
+            f"--title-color:{t['color']};--title-size:{t.get('size') or 60}px;--title-weight:{t.get('weight') or 700};"
+            f"--tagline-color:{g['color']};--tagline-size:{g.get('size') or 28}px;--tagline-weight:{g.get('weight') or 500};}}")
 
 
 def main():
@@ -51,20 +59,10 @@ def main():
         if f"SCENES.{i}" not in scenes_js and f'SCENES["{i}"]' not in scenes_js:
             raise SystemExit(f'scenes.js has no SCENES.{i} (script.json scene "{i}")')
 
-    bgs = {}
-    for name in {s.get("bg", "bg.png") for s in script["scenes"]}:
-        f = BACKGROUNDS / name
-        if not f.is_file():
-            raise SystemExit(f"background not found: {f}")
-        bgs[name] = "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()
-
-    # Embed Montserrat (OFL) so preview AND mp4 export work offline / behind firewalls.
-    font_css = ""
-    for w in (500, 600, 700):
-        f = EP.FONTS / f"montserrat-{w}.woff2"
-        if f.is_file():
-            font_css += (f"@font-face{{font-family:'Montserrat';font-style:normal;font-weight:{w};"
-                         f"src:url(data:font/woff2;base64,{base64.b64encode(f.read_bytes()).decode()}) format('woff2');}}")
+    # The brand (backend/brand/brand.yaml): slide backgrounds drawn as PNGs, the embedded font, the colours. Embedding the
+    # font means preview AND mp4 export work offline / behind firewalls.
+    bgs = {name: brand.slide_data_url(name) for name in {s.get("bg", "bg.png") for s in script["scenes"]}}
+    font_css = brand.font_css()
     # The Edge voice helper travels inside the page (a download link in the free-voice panel), so one file is all anyone needs.
     helper = EP.ENGINE / "edge_tts_helper.py"
     helper_src = helper.read_text(encoding="utf-8") if helper.is_file() else ""
@@ -72,21 +70,23 @@ def main():
     key = f"module-animator:{script.get('title', project.name)}:{int(time.time())}"
     boot = (f"window.__STANDALONE__=true;window.__KEY__={json.dumps(key)};"
             f"window.__SCRIPT__={json.dumps(script, ensure_ascii=False)};window.__BG__={json.dumps(bgs)};"
-            f"window.__FONT_CSS__={json.dumps(font_css)};window.__EDGE_HELPER__={json.dumps(helper_src)};"
+            f"window.__FONT_CSS__={json.dumps(font_css)};window.__BRAND__={json.dumps(brand.browser_config())};"
+            f"window.__EDGE_HELPER__={json.dumps(helper_src)};"
             # voice notes join the OpenAI instructions; the pronunciation map rewrites spoken text only.
             f"window.__VOICE_NOTES__={json.dumps(script.get('voice_notes') or [], ensure_ascii=False)};"
             f"window.__PRONOUNCE__={json.dumps(script.get('pronounce') or {}, ensure_ascii=False)};"
             f"window.__EDGE_VOICE__={json.dumps(script.get('edge_voice') or '')};")
-    # the voice made at build time (scripts/edge_voice.py) travels inside the page.
+    # the voice made at build time (edge_voice.py) travels inside the page.
     vf = project / "voice.json"
     if vf.is_file():
         boot += "window.__VOICE__=" + vf.read_text(encoding="utf-8") + ";"
 
     html = (PLAYER / "index.html").read_text(encoding="utf-8")
     css = (PLAYER / "player.css").read_text(encoding="utf-8")
-    html = html.replace('<link rel="stylesheet" href="/player/player.css">', "<style>\n" + css + "\n</style>")
-    css = font_css + css
-    html = html.replace("<title>Scene Animator</title>", f"<title>{script.get('title', project.name)} (preview)</title>")
+    html = html.replace('<link rel="stylesheet" href="/player/player.css">',
+                        "<style>\n" + css + "\n" + brand_css_vars() + "\n</style>")
+    title = html_lib.escape(str(script.get("title", project.name)))
+    html = html.replace("<title>Scene Animator</title>", f"<title>{title} (preview)</title>")
 
     def inline(tag_src, code):
         nonlocal html

@@ -11,7 +11,7 @@ the start of every subtitle line. The audio is levelled to -16 LUFS, encoded as 
 step with the animation and exports it into the MP4, with no helper, no key and no voice settings.
 
 A scene whose text has not changed is not voiced again (cache in `_build/scenes/voice-edge/`, shared with
-module-animator/pipelines/generate_scene_video.py). Needs: pip install edge-tts; ffmpeg on PATH; internet access to Microsoft's
+backend/engine/generate_scene_video.py). Needs: pip install edge-tts; ffmpeg on PATH; internet access to Microsoft's
 speech service (the scene text is sent there).
 """
 import argparse
@@ -36,10 +36,10 @@ def voice_project(folder, script, voice=None, rate=None, log=print):
     folder = Path(folder)
     proj = folder / "scenes"
     ffmpeg = G.find_tool("ffmpeg")
-    if not ffmpeg:
-        raise SystemExit("ffmpeg not found on PATH (needed to make the voice)")
     voice = voice or script.get("edge_voice") or EDGE_VOICE
     rate = rate or script.get("edge_rate") or G.EDGE_RATE
+    if G.rate_problem(rate):
+        raise SystemExit(G.rate_problem(rate))
     cache = folder / "_build" / "scenes" / "voice-edge"
     cache.mkdir(parents=True, exist_ok=True)
     spoken = G.make_spoken(script.get("pronounce") or {})

@@ -3,12 +3,12 @@
 generate_scene_video.py: the animated segment (Segment{N}_video.html) to a narrated MP4 plus SRT, with no browser to
 click through.
 
-    python module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2                 # free Edge voice, 1080p60
-    python module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --voice en-GB-RyanNeural --rate +5%
-    python module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --engine openai # OpenAI voice (paid, needs a key)
-    python module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --clean         # discard cached voice and renders
-    python module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --fake-voice    # no network: stand-in voice, for tests
-    python module-animator/pipelines/generate_scene_video.py --list-voices en-                  # Edge voices whose name starts so
+    python backend/engine/generate_scene_video.py module5/animated-video/segment2                 # free Edge voice, 1080p60
+    python backend/engine/generate_scene_video.py module5/animated-video/segment2 --voice en-GB-RyanNeural --rate +5%
+    python backend/engine/generate_scene_video.py module5/animated-video/segment2 --engine openai # OpenAI voice (paid, needs a key)
+    python backend/engine/generate_scene_video.py module5/animated-video/segment2 --clean         # discard cached voice and renders
+    python backend/engine/generate_scene_video.py module5/animated-video/segment2 --fake-voice    # no network: stand-in voice, for tests
+    python backend/engine/generate_scene_video.py --list-voices en-                  # Edge voices whose name starts so
 
 Steps
   1. One TTS call per scene. The text is each subtitle line as spoken: the spec's `pronounce` map is applied, the
@@ -24,7 +24,7 @@ Steps
   3. Each line's length in script.json becomes (next line's start - this start - 0.3 s gap), so the player's own timeline
      (0.5 s lead-in, 0.3 s between lines, 0.5 s tail) puts every line exactly where the voice says it.
   4. The page is rebuilt with those timings into _build/ and rendered headless by the page's own exporter
-     (module-animator/scripts/render_mp4.py): silent 1080p60 MP4.
+     (backend/engine/render_mp4.py): silent 1080p60 MP4.
   5. The scene audio is laid onto one track at each scene's start, normalised to -16 LUFS, and muxed (AAC 192k).
      The SRT is written from the same timings.
 
@@ -52,7 +52,7 @@ import engine_paths as EP  # noqa: E402
 REPO = EP.ROOT  # repository root (holds .env for --engine openai)
 SKILL = EP.BACKEND
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tts_common import TONE_INSTRUCTIONS, TTS_MODEL, VOICE, find_tool  # noqa: E402
+from tts_common import TONE_INSTRUCTIONS, TTS_MODEL, VOICE, find_tool, rate_problem  # noqa: E402
 
 PAD_BEFORE, PAD_AFTER, GAP = 0.5, 1.0, 0.3       # keep in sync with player/player.js
 # Voiced pacing (keep in sync with player.js pauseAfter): a breath after each subtitle line, longer at a sentence end,
@@ -304,8 +304,6 @@ def main():
     script = json.loads((proj / "script.json").read_text(encoding="utf-8-sig"))
     n = script.get("segment") or re.sub(r"\D", "", folder.name)
     ffmpeg = find_tool("ffmpeg")
-    if not ffmpeg:
-        sys.exit("ffmpeg not found on PATH")
 
     build = folder / "_build" / "scenes"
     if a.clean and build.exists():
@@ -320,8 +318,8 @@ def main():
     client = openai_client() if engine == "openai" else None
     edge_voice = a.voice or script.get("edge_voice") or EDGE_VOICE
     a.rate = a.rate or script.get("edge_rate") or EDGE_RATE
-    if not re.fullmatch(r"[+-]\d{1,2}%", a.rate):
-        sys.exit("--rate / edge_rate looks like +5% or -10%")
+    if rate_problem(a.rate):
+        sys.exit(f"--rate / edge_rate: {rate_problem(a.rate)}")
     log(f"voice: {engine}" + (f" ({edge_voice}, rate {a.rate})" if engine == "edge"
                               else f" ({TTS_MODEL}, {VOICE})" if engine == "openai" else ""))
 

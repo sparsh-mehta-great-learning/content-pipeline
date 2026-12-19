@@ -53,7 +53,7 @@ avatar PIP. `build_scenes.py` adds both whenever `segment{N}/intro_outro/` holds
 - The intro ends on the solution. Do not hand over to scene 1 with "Let's start": scene 1 already opens that way.
 - Format notes in the file: speaker full screen; delivery "relaxed and conversational, like explaining something to a
   colleague"; any pronunciation the speaker needs.
-- File: `<video>/intro_outro/Segment{N}_intro.txt`, from `assets/intro-template.txt` (STRUCTURE block with the three
+- File: `<video>/intro_outro/Segment{N}_intro.txt`, from `knowledge/templates/intro-template.txt` (STRUCTURE block with the three
   parts, then SCRIPT as spoken).
 
 ### 3. Outro: Principles written down, Known to unknown, Output
@@ -98,12 +98,12 @@ records the outro in their own voice, use the outro script text and mute this tr
 The segment's worker writes both, next to the segment, as part of the segment (the profile's `intro_outro: true` makes
 them required: `check_animate.py` fails a segment without them).
 
-1. **Write** `segment{N}/intro_outro/Segment{N}_intro.txt` (from `assets/intro-template.txt`) and
-   `segment{N}/intro_outro/outro.yaml` (from `assets/outro-example.yaml`; `module`, `segment` and `video_title` come
+1. **Write** `segment{N}/intro_outro/Segment{N}_intro.txt` (from `knowledge/templates/intro-template.txt`) and
+   `segment{N}/intro_outro/outro.yaml` (from `knowledge/templates/outro-example.yaml`; `module`, `segment` and `video_title` come
    from the segment spec and can be left out). Check the intro on its own:
 
    ```
-   python <skill>/scripts/intro_outro.py check-intro <segment>/intro_outro/Segment{N}_intro.txt
+   python backend/engine/intro_outro.py check-intro <segment>/intro_outro/Segment{N}_intro.txt
    ```
 
 2. **Build** the segment as usual. The build checks both files (an error in either stops it), puts the blank intro
@@ -111,21 +111,21 @@ them required: `check_animate.py` fails a segment without them).
    `scenes/intro_outro.js` (generated; never edit it):
 
    ```
-   python <skill>/scripts/build_scenes.py   <segment>
-   python <skill>/scripts/check_animate.py  <segment> --review
-   python <skill>/scripts/verify.py check   <segment>/Segment{N}_video.html <segment>/scenes/script.json
-   python module-animator/pipelines/generate_scene_video.py <segment>          # narrated MP4 + SRT, intro and outro included
+   python backend/engine/build_scenes.py   <segment>
+   python backend/engine/check_animate.py  <segment> --review
+   python backend/engine/verify.py check   <segment>/Segment{N}_video.html <segment>/scenes/script.json
+   python backend/engine/generate_scene_video.py <segment>          # narrated MP4 + SRT, intro and outro included
    ```
 
 3. **Look** at the intro and the outro's last frame:
-   `python <skill>/scripts/verify.py at <html> <segment>/scenes/script.json shots.png intro:0:5 outro:<last line>:3`.
+   `python backend/engine/verify.py at <html> <segment>/scenes/script.json shots.png intro:0:5 outro:<last line>:3`.
    The intro is plain white (no logo, title or footer); the outro shows every card, the check mark on the stack, and the
    gray PIP box in the bottom-right corner with nothing over it.
 4. **Approve** at gate 2 with the segment: the user reads the intro text and watches the outro inside the video.
 5. **Hand over** with the segment: `Segment{N}_video.html`, `.mp4`, `.srt`, and `intro_outro/Segment{N}_intro.txt` for
    the speaker. The subtitles start after the intro slot, because the intro is spoken on camera.
 
-A stand-alone outro video is still possible (`python <skill>/scripts/intro_outro.py outro <folder> --build`, with a
+A stand-alone outro video is still possible (`python backend/engine/intro_outro.py outro <folder> --build`, with a
 full `outro.yaml` in that folder), but the usual output is the one combined video.
 
 Accepted warning on an outro: "no top-level motif". Anything else gets fixed.

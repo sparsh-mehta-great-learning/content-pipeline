@@ -8,23 +8,43 @@ from __future__ import annotations
 import asyncio
 import json
 import mimetypes
-from pathlib import Path
+import sys
 
 import yaml
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from backend.agent import config, runs
 from backend.agent.orchestrator import GateError, Orchestrator
 
+sys.path.insert(0, str(config.ENGINE))
+import brand  # noqa: E402  (backend/engine/brand.py: backend/brand/brand.yaml)
+
 config.load_env()
 app = FastAPI(title="Video content pipeline studio", version="2.0.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:8575", "http://localhost:8575"],
-                   allow_methods=["*"], allow_headers=["*"])
 orchestrator = Orchestrator()
+
+# Generated video pages run LLM-written animation code. They are served with a CSP sandbox, so they get an opaque
+# origin: they cannot read the studio's storage or call its API as the studio. These are the permissions they keep.
+SANDBOX_CSP = "sandbox allow-scripts allow-downloads allow-popups allow-modals allow-forms"
+
+
+@app.middleware("http")
+async def same_origin_writes(request: Request, call_next):
+    """Refuse a state-changing request sent from another origin (another website, or a sandboxed video page).
+
+    A browser always sends Origin on a cross-origin POST, even a "simple" one that CORS would let through, so this
+    is what stops a page from approving a gate or starting a run behind the user's back. Tools without a browser
+    (curl, tests) send no Origin and are allowed.
+    """
+    if request.method not in ("GET", "HEAD", "OPTIONS"):
+        origin = request.headers.get("origin")
+        own = f"{request.url.scheme}://{request.headers.get('host', '')}"
+        if origin is not None and origin != own:
+            return JSONResponse({"detail": f"cross-origin request refused (origin {origin})"}, status_code=403)
+    return await call_next(request)
 
 
 # ------------------------------------------------------------------ models
@@ -87,6 +107,12 @@ def profiles():
     return out
 
 
+@app.get("/api/brand")
+def brand_settings():
+    """The colours and font from backend/brand/brand.yaml, so the studio matches the videos."""
+    return brand.browser_config()
+
+
 @app.get("/api/config")
 def llm_settings():
     """The model and voice settings, without secrets, so the studio can show what a run will use."""
@@ -147,19 +173,28 @@ def events(run_id: str, since: int = 0):
 
 
 @app.get("/api/runs/{run_id}/stream")
-async def stream(run_id: str):
-    """Server-sent events: one `data:` line per run event, then the manifest whenever it changes."""
+async def stream(run_id: str, request: Request):
+    """Server-sent events: one `run_event` per run event, then the run state whenever it changes.
+
+    Each run event carries its index as the SSE id, so when the browser reconnects (it sends Last-Event-ID) the
+    stream carries on after the last event the page has, instead of sending the whole history again.
+    """
     run = _run(run_id)
+    try:
+        start = int(request.headers.get("last-event-id") or 0)
+    except ValueError:
+        start = 0
 
     async def gen():
-        seen, last = 0, None
+        seen, last = start, None
         while True:
-            for e in run.events(seen):
+            for e in await asyncio.to_thread(run.events, seen):
                 seen += 1
-                yield f"event: run_event\ndata: {json.dumps(e)}\n\n"
-            m = run.manifest()
-            if m.get("updated_at") != last:
-                last = m.get("updated_at")
+                yield f"id: {seen}\nevent: run_event\ndata: {json.dumps(e)}\n\n"
+            m = await asyncio.to_thread(_state, run)      # the same shape as GET /runs/{id}: segments, active
+            key = (m.get("updated_at"), m.get("active"), tuple(m.get("segments") or []))
+            if key != last:
+                last = key
                 yield f"event: manifest\ndata: {json.dumps(m)}\n\n"
             await asyncio.sleep(1.0)
 
@@ -180,7 +215,10 @@ def files(run_id: str, path: str = ""):
     if not target.is_file():
         raise HTTPException(404, "no such file")
     media = mimetypes.guess_type(target.name)[0] or ("text/markdown" if target.suffix == ".md" else "application/octet-stream")
-    return FileResponse(target, media_type=media)
+    headers = {"X-Content-Type-Options": "nosniff"}
+    if media in ("text/html", "image/svg+xml"):
+        headers["Content-Security-Policy"] = SANDBOX_CSP
+    return FileResponse(target, media_type=media, headers=headers)
 
 
 @app.post("/api/runs/{run_id}/gates/{gate}/approve")

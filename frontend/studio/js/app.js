@@ -7,6 +7,9 @@
     segments: 'Segments', review: 'Review', gate_2: 'Gate 2', export: 'Export', done: 'Done' };
   const drafts = {};          // unsent notes per run, so a refresh from the live stream never wipes what was typed
   let live = null;            // the open EventSource
+  let page = 0;               // bumped on every route change; a slow load from an older page checks it and stops
+  // Generated videos run LLM-written code: show them sandboxed (no access to the studio or its API).
+  const SANDBOX = 'allow-scripts allow-downloads allow-popups allow-modals allow-forms';
 
   // ------------------------------------------------------------------ DOM helpers
   function h(tag, attrs, ...kids) {
@@ -42,6 +45,7 @@
   // ------------------------------------------------------------------ router
   function route() {
     if (live) { live.close(); live = null; }
+    page++;
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     if (parts[0] === 'new') return newRun();
     if (parts[0] === 'run' && parts[1] && parts[2] === 'files') return files(decodeURIComponent(parts[1]), decodeURIComponent(parts.slice(3).join('/')));
@@ -100,10 +104,10 @@
       h('label', { for: 'profile' }, 'Programme profile'), f.profile,
       h('label', { for: 'unit' }, 'Unit name'), f.unit,
       h('div', { class: 'spread' }, h('label', { for: 'inputs' }, 'Module inputs (module-inputs.md)'),
-        h('button', { type: 'button', class: 'small', onclick: async () => {
+        h('button', { type: 'button', class: 'small', onclick: e => guarded(e.currentTarget, async () => {
           if (f.inputs.value.trim() && !f.armed) { f.armed = true; return toast('Click again to replace what you typed with the template'); }
           f.armed = false; f.inputs.value = (await API.template()).text;
-        } }, 'Start from template')),
+        }) }, 'Start from template')),
       f.inputs,
       h('div', { class: 'hint' }, 'Learning outcomes and conceptual topics decide what is taught: one video per topic, in this order.'),
       h('label', { for: 'links' }, 'Research links (optional, one per line)'), f.links,
@@ -117,9 +121,11 @@
 
   // ------------------------------------------------------------------ run page
   async function runPage(id) {
+    const mine = page;
     app.replaceChildren(h('div', { class: 'empty' }, 'Loading run…'));
     let m;
-    try { m = await API.run(id); } catch (e) { return app.replaceChildren(h('div', { class: 'callout error' }, e.message)); }
+    try { m = await API.run(id); } catch (e) { return mine === page && app.replaceChildren(h('div', { class: 'callout error' }, e.message)); }
+    if (mine !== page) return;               // the user went elsewhere while this loaded
 
     const head = h('div'), main = h('div'), activity = h('ul', { class: 'events' }), usageBox = h('div', { class: 'kv' });
     app.replaceChildren(head, h('div', { class: 'grid' }, main,
@@ -138,6 +144,7 @@
       renderUsage(usageBox, await API.usage(id).catch(() => null));
     };
     await refresh(m);
+    if (mine !== page) return;
 
     live = API.stream(id);
     live.addEventListener('run_event', e => addEvent(activity, JSON.parse(e.data)));
@@ -170,9 +177,12 @@
     if (m.status === 'waiting_for_gate_1') return gate1(el, m, refresh);
     if (m.status === 'waiting_for_gate_2') return gate2(el, m, refresh);
     if (m.status === 'done') return doneView(el, m);
+    const stalled = (m.status === 'running' || m.status === 'queued') && m.active === false;
     const research = m.research ? h('p', { class: 'small muted' }, `Briefs: ${(m.research.briefs || []).join(', ') || 'none yet'}` +
       ((m.research.skipped || []).length ? ` · skipped: ${m.research.skipped.map(s => s.reason).join('; ')}` : '')) : null;
-    el.replaceChildren(h('div', { class: 'panel' }, h('h2', {}, m.status === 'queued' ? 'Queued' : `Working: ${STAGE_LABEL[m.stage]}`),
+    const resume = stalled ? h('button', { class: 'primary', onclick: () => guarded(resume, async () => { await API.resume(id); toast('Resumed'); refresh(); }) }, `Resume ${STAGE_LABEL[m.stage] || ''}`) : null;
+    el.replaceChildren(h('div', { class: 'panel' }, h('h2', {}, stalled ? 'Stopped' : m.status === 'queued' ? 'Queued' : `Working: ${STAGE_LABEL[m.stage]}`),
+      stalled ? h('div', { class: 'callout' }, 'Nothing is working on this run (the server was probably restarted). Resume carries on from this stage.', h('div', { style: 'margin-top:8px' }, resume)) : null,
       h('p', { class: 'muted' }, {
         sources: 'Checking the inputs and fetching the research links.',
         research: 'Three models are writing research briefs in parallel. This takes a few minutes.',
@@ -205,10 +215,14 @@
     tabs.push(['Inputs', 'input/module-inputs.md']);
 
     const view = h('div'), bar = h('div', { class: 'tabs' });
+    let shown = -1;
     const show = async (i) => {
+      shown = i;
       [...bar.children].forEach((b, j) => b.classList.toggle('active', i === j));
       view.replaceChildren(h('div', { class: 'muted' }, 'Loading…'));
-      try { view.replaceChildren(md(await API.fileText(id, tabs[i][1]))); } catch (e) { view.replaceChildren(h('div', { class: 'callout error' }, e.message)); }
+      let node;
+      try { node = md(await API.fileText(id, tabs[i][1])); } catch (e) { node = h('div', { class: 'callout error' }, e.message); }
+      if (shown === i) view.replaceChildren(node);    // a slower, older click must not overwrite the current tab
     };
     tabs.forEach(([label], i) => bar.append(h('button', { onclick: () => show(i) }, label)));
 
@@ -250,7 +264,7 @@
         (s.errors || []).length ? h('ul', { class: 'errors' }, s.errors.slice(0, 6).map(e => h('li', {}, e))) : null,
         h('div', { class: 'row small' },
           h('button', { class: 'small primary', onclick: e => {
-            playerBox.replaceChildren(h('iframe', { class: 'player', src: API.fileUrl(id, `${base}/Segment${n}_video.html`), title: `Segment ${n} video`, allow: 'autoplay' }));
+            playerBox.replaceChildren(h('iframe', { class: 'player', src: API.fileUrl(id, `${base}/Segment${n}_video.html`), title: `Segment ${n} video`, allow: 'autoplay', sandbox: SANDBOX }));
             e.target.remove();
           } }, 'Watch here'),
           h('a', { href: API.fileUrl(id, `${base}/Segment${n}_video.html`), target: '_blank' }, 'Open in new tab'),
@@ -315,7 +329,9 @@
     const notes = h('textarea', { placeholder: 'What worked, what did not. Saved with the run for evals.' });
     const send = h('button', { class: 'small', onclick: () => guarded(send, async () => {
       if (!notes.value.trim()) throw new Error('Write some feedback first');
-      await API.feedback(id, { segment: seg.value.trim() ? +seg.value : null, notes: notes.value });
+      const n = seg.value.trim();
+      if (n && !/^\d+$/.test(n)) throw new Error('The video number must be a whole number, like 2');
+      await API.feedback(id, { segment: n ? Number(n) : null, notes: notes.value });
       notes.value = ''; seg.value = ''; toast('Feedback saved');
     }) }, 'Save feedback');
     return h('div', { class: 'panel' }, h('h2', {}, 'Feedback'), seg, h('div', { style: 'height:8px' }), notes, h('div', { style: 'margin-top:8px' }, send));
@@ -337,7 +353,7 @@
           h('td', { class: 'muted small' }, f.dir ? 'folder' : `${(f.size / 1024).toFixed(1)} KB`))))) : h('p', { class: 'muted' }, 'Empty folder.'));
       }
       const url = API.fileUrl(id, path);
-      if (/\.html?$/i.test(path)) return body.replaceChildren(h('iframe', { class: 'player', src: url }), h('a', { href: url, target: '_blank' }, 'Open in new tab'));
+      if (/\.html?$/i.test(path)) return body.replaceChildren(h('iframe', { class: 'player', src: url, sandbox: SANDBOX }), h('a', { href: url, target: '_blank' }, 'Open in new tab'));
       if (/\.(png|jpe?g|gif|webp)$/i.test(path)) return body.replaceChildren(h('img', { src: url, style: 'max-width:100%' }));
       if (/\.(mp4|webm)$/i.test(path)) return body.replaceChildren(h('video', { src: url, controls: true, style: 'width:100%' }));
       if (/\.(md|txt|yaml|yml|json|jsonl|js|srt)$/i.test(path)) {
@@ -347,6 +363,12 @@
       body.replaceChildren(h('a', { href: url, download: path.split('/').pop() }, 'Download ' + path.split('/').pop()));
     } catch (e) { body.replaceChildren(h('div', { class: 'callout error' }, e.message)); }
   }
+
+  // Colours from backend/brand/brand.yaml, so the studio matches the videos. The values in studio.css are the fallback.
+  API.brand().then(b => {
+    const c = (b && b.colors) || {}, root = document.documentElement.style;
+    for (const k of ['navy', 'blue', 'ink', 'grey', 'red', 'green']) if (c[k]) root.setProperty(`--${k}`, c[k]);
+  }).catch(() => {});
 
   route();
 })();
