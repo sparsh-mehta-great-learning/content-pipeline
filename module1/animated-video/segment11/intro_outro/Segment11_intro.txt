@@ -1,0 +1,11 @@
+INTRO: Criteria and Test Sets
+Format: speaker full screen, talking to camera. About 30 seconds (79 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A team tries its shipment agent on three orders, gets three good notes, and ships a feature. A week later a note covers only one of two stacked delays, and nobody can say what changed.
+3. The easy way through: We write pass or fail criteria for that delay agent and build twenty test cases before the next feature.
+
+SCRIPT (as spoken)
+Hi everyone. A team tries its shipment agent on three orders, gets three good notes, and ships a new feature. A week later a customer writes about an order with two delays, and the note covers only one. Did the feature break it? Nobody knows, since nothing was ever measured. Three tries feel like a test, and they aren't one. Pass or fail criteria and twenty test cases, built before the next feature, would have answered it for us.

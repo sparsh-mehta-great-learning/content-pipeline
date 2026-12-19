@@ -1,0 +1,28 @@
+# Outro for Segment 5, Building the Harness. Rules: module-animator/references/intro-outro.md
+# module, segment and video_title come from the segment spec. Voice and pronunciation: the segment's own.
+points:
+- head: Code around the model
+  body: The harness sets the tools, the steps, the time and the money.
+- head: Tools follow risk
+  body: Reading sits low on risk, and sending sits high.
+- head: Cost in dollars
+  body: A turn limit alone never caps spending, so cost gets its own limit.
+- head: Checks live in code
+  body: A model can skip a note in a prompt, and a locked gate holds.
+known: The delay agent
+unknown: Any agent we deploy
+cues:
+- text: The code around the model sets its tools, steps, time and money.
+  show: p1
+- text: Tools follow risk, so reading sits low and sending sits high.
+  show: p2
+- text: Cost gets a limit in dollars, since a turn limit alone won't cap it.
+  show: p3
+- text: And every check lives in code, where the model can't talk past it.
+  show: p4
+- text: The shipment delay agent got all of these limits,
+  show: known
+- text: and so should anything else we deploy.
+  show: unknown
+- text: Before the first run, we know what it can touch and what it can spend.
+  show: output

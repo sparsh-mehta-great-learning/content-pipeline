@@ -1,0 +1,81 @@
+{
+  "title": "Foundations and Prompting for Agents: Prompts as Code: outro",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 8,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Prompts as Code",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A task has steps we could write, and a goal needs a stop.",
+          "dur": 5.8,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "Every prompt puts the instruction first, then reasons, then checks.",
+          "dur": 4.5,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "TCR names the output, and GCS adds the stop and the hand back.",
+          "dur": 5.8,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "The prompt lives in a versioned file, with a reason for each change,",
+          "dur": 5.8,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and every test case runs again after every edit.",
+          "dur": 4.1,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "The Friday edit showed how it plays out,",
+          "dur": 3.7,
+          "beat": "The known card (The Friday edit) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and so will any prompt we put in front of customers.",
+          "dur": 4.9,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any prompt we ship"
+        },
+        {
+          "id": "outroc8",
+          "text": "Monday’s test run now points at the line that broke it.",
+          "dur": 4.9,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "G/T C S": "G T C S",
+    "TCR": "T C R",
+    "GCS": "G C S",
+    "OpenAI": "open A I",
+    "OpenAI's": "open A I's",
+    "US": "U S",
+    "UK": "U K",
+    "prompts/shipment_agent.md": "prompts slash shipment agent dot M D"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

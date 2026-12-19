@@ -1,0 +1,38 @@
+points:
+- head: Tiers trade off
+  body: A tier trades capability for price and speed.
+- head: Cost per finished task
+  body: A cheap model that needs reruns and a human fix costs more.
+- head: Route the easy items
+  body: Easy items go to a small model, and hard ones go up a tier.
+- head: Our test set decides
+  body: A smaller model is enough when our own test set says so.
+known: The ticket sorter
+unknown: Any model choice
+cues:
+- text: A model tier trades capability for price and speed.
+  show: p1
+- text: We compare models on the cost of each finished task,
+  show: p2
+- text: so a cheap model that needs reruns and a human fix costs more.
+- text: Easy items go down to a small model, and hard ones go up.
+  show: p3
+- text: And a smaller model is enough when our own test set says so.
+  show: p4
+- text: We priced the ticket sorter on three tiers,
+  show: known
+- text: and the same sum works for any model choice.
+  show: unknown
+- text: We know what a month costs before the bill says so.
+  show: output
+module: Foundations and Prompting for Agents
+segment: 9
+video_title: Tiers and Prices
+pronounce:
+  Claude: clawd
+  Fable: fay bull
+  Opus: oh pus
+  Haiku: high koo
+  FrugalGPT: frugal G P T
+  GPT-4: G P T four
+  BCG: B C G

@@ -1,0 +1,11 @@
+INTRO: Knowing When to Stop
+Format: speaker full screen, talking to camera. About 30 seconds (81 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: Before we hand an afternoon of work to a junior analyst, we answer three questions: what finished looks like, how long to stay stuck, and which calls are ours. Skip one and the afternoon goes wrong.
+3. The easy way through: An agent needs the same answers, written down. We set all three exits for a review of five hundred courier shipments.
+
+SCRIPT (as spoken)
+Hi everyone. Before we hand an afternoon of work to a junior analyst, we answer three questions. What does finished look like? How long should they stay stuck before telling us? And which calls are ours to make? Skip one, and we come back to a half done file or a decision we never approved. An agent needs the same answers, written down. Our job is a review of five hundred courier shipments, and we'll write all three answers for it.

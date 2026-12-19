@@ -1,0 +1,76 @@
+{
+  "title": "Foundations and Prompting for Agents: When Tools Fail: outro",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 3,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "When Tools Fail",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "Every tool call gets a result, even when the tool itself fails.",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "An error message says what the model should do instead,",
+          "dur": 4.5,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "and an empty reply after a timeout is a false answer,",
+          "dur": 4.9,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "one the agent will repeat to a customer.",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc5",
+          "text": "Retries get a limit, and text from outside stays inside as data.",
+          "dur": 5.3,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "The order system’s timeout was our example,",
+          "dur": 3.3,
+          "beat": "The known card (The order timeout) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "yet any tool that can fail follows these rules.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any tool that fails"
+        },
+        {
+          "id": "outroc8",
+          "text": "Next time a tool breaks, the agent says so and knows what to try.",
+          "dur": 6.2,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "OWASP": "oh wasp",
+    "AT-AT": "A T A T",
+    "ID": "I D"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

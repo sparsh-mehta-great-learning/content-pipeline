@@ -1,0 +1,11 @@
+INTRO: Defining a Tool
+Format: speaker full screen, talking to camera. About 30 seconds (78 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A customer asks a support chat where their order is and gives no order number. The agent calls its lookup tool with a number it made up and describes someone else's parcel.
+3. The easy way through: The tool definition never said when to stop and ask. A tool is a name, a description and a schema, and we write all three for the order lookup.
+
+SCRIPT (as spoken)
+Hello everyone. A customer asks a support chat where their order is, and gives no order number. The agent calls its lookup tool anyway, with a number it made up, and starts describing someone else's parcel, delivery date and all. Nothing crashed. The tool definition simply never said when to stop and ask. A tool is a name, a description and a schema. We'll write all three for that order lookup, so a wrong call never gets started.

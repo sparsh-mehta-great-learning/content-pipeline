@@ -1,0 +1,11 @@
+INTRO: Building the Harness
+Format: speaker full screen, talking to camera. About 30 seconds (85 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A capable contractor starts at a logistics company with a badge for the doors her job needs, a card with a daily cap, and a list of approved vendors. An agent that handles shipment delays needs the same limits.
+3. The easy way through: Those limits are written in code around the model. We build that code for the delay agent: its tools, its steps, its time and its money.
+
+SCRIPT (as spoken)
+Hi there. A capable contractor starts at a logistics company. On her first morning she gets a badge for the doors her job needs, a card with a daily cap, and a list of approved vendors. Nobody doubts her skill. Those limits are just sensible. An agent that handles shipment delays needs the same things, written in code around the model. We'll build that code for the delay agent: which tools it may use, how many steps it takes, and how much it may spend.

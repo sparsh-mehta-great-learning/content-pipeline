@@ -1,0 +1,11 @@
+INTRO: Prompts as Code
+Format: speaker full screen, talking to camera. About 30 seconds (81 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: On Friday an operations lead adds one line to her shipment agent's prompt. On Monday three saved test cases fail, and nobody can say why, because last week's wording is gone.
+3. The easy way through: We keep the prompt in a versioned file, with a reason beside each change, and run every test case after every edit.
+
+SCRIPT (as spoken)
+Hi all. On Friday an operations lead adds one line to her shipment agent's prompt, and a customer complaint clears. On Monday three saved test cases fail. Was it that line? Nobody can say, because the prompt was edited in place and last week's wording is gone. Fixing one case and breaking another happens a lot, and it's avoidable. We'll keep that prompt in a versioned file, with a reason beside each change, and run every test case after every edit.

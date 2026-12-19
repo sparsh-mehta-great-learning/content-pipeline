@@ -1,0 +1,73 @@
+general
+1. remove the monitor headings if unnecessary or add it as a note in the blue color italics
+
+
+segment 1
+1. in what this segment covers there is a line which goes across the numbers
+2. in one run traced the dot that goes around the loop is covering the steps 
+
+segment 2
+1. what each tool can read, do and remember - the highlight box doesnt cover the full row of the text
+2. what is poka-yoke in the  where the time should go
+
+segment 3
+1. when tools fails - the highlight box over the shipping agent is not aligned
+2. what this segment covers - the boxes are not aligned
+3. three terms of what comes back - the highlight box over "order record" is not aligned
+4. every call gets a result - the highlight box over the "model" and "result" is not aligned
+5. create a content page for awasp top 10 for agents
+
+segment 4
+1. what this segment covers - the first point box content is not centered
+2. three terms we will use - the highlight box on the urgent isnt aligned to the urgent box
+3. asking in words or a locked form - the icons of cross, exclamation looks scattered and not aligned
+4. asking in words or a locked form - the structured output box elements are not aligned properly
+5. a schema in code - 1 to 4 is striked through
+6. a schema in code - the loop that runs at the end of this slide comes to be 3 circles interlooped is this required
+7. what it removes, what stays ours - the schema in the second block is striked by the arrow once the text moves
+8. a reply router cannot reuse - the dotted line is hanging by itself from the middle at the last
+9. the same pattern at volume - the dotted line strike throughs the content
+10. format after the thinking - the blocks are overlapping the reason and format block
+
+segment 5
+1. what this segment covers - the first point box content is not centered
+2. the harness - steps and dollars text is outside the box
+3. a limit needs it units - in the cost limit block(0.5$ one) the boxes are overlapping eachother
+4. checks on the way in and out - the input and output boxes should be at the end of the dotted lines right
+5. how deep a check goes - in model based checks block the text and highlight box arent aligned and centered
+6. what we established - the circle on the agent should be a lil smaller
+
+segment 6
+1.  in what this segment covers there is a line which goes across the numbers
+2. how a run gives up - the "limit reset" text box is overlapping with the "process shipments" heading and a red line is overlapping text "run"
+3. too many approvals, too few - the highlight box in the middle isnt aligned
+4. what we established - remove the circle over the agent
+
+segment 7
+1. instructions with reasons - the red underline under the marksown is off
+2. the agent follows the word - the underline under change is not aligned
+3. the agent follows the word - the reviewer modal is not centered and is overlapping other elements
+4. examples for the edges - the dotted line is crossing though the text 
+5. a stable front costs less - the dotted line box is not aligned
+
+
+segment 8
+1. task against goal - the highlight box in the task box is not aligned to the content
+2. prompts as application code - the paper icon is covering the text when its moving 
+3. when a task becomes goal - the dotted lines circle is covering the text
+
+segment 9 
+1. price per finished task - the dotted line is unnecessary here and is passing across the text box & the highlight box in output models is also big and not fitting and the content isnt centered
+2.  what we established - the numbering and the text box are not aligned with each other
+3. outputs costs more - the hidden thinking block is overlapping the content
+
+
+segment 10
+1. what we established - make the daily summary box a little away from the points highlight box
+
+segment 12
+1. match the failure to fix - the new conversations is greyed out 
+
+
+
+

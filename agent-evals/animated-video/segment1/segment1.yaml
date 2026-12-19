@@ -1,0 +1,654 @@
+profile: agent_evals
+module: Agent Evaluations
+segment: 1
+title: What agent evaluation means and why it matters
+topic: "What agent evaluation means and why it matters: what an agent is; what an evaluation is; why it matters; what evals give a team"
+description: What an agent and an eval are, why a demo that works is not evidence, and what evals give a team before and after launch.
+learning_outcomes:
+  - "Say what an agent is and what an agent evaluation is, in one sentence each (supported)"
+  - "Explain why a demo that works is not proof that an agent is ready (supported)"
+  - "Name three things a team gets from evals: a launch decision, a fair way to compare changes, and a way to explain choices (supported)"
+  - "Describe an eval as something a team keeps doing, not a one-time test (supported)"
+voice_notes:
+  - Conversational pace, a host thinking aloud with a class. Plain sentences, no rush.
+  - '"Eval" is read "ee VAL", the first two syllables of evaluation. "AI" is read as the letters A I. There are no other proper nouns.'
+  - No figures or dates are spoken; the only count, "five demo runs", is read as words.
+slides:
+  - layout: cover
+    title: Agent Evaluations
+    tagline: Five good demo runs, then a booking on a closed day
+    idea: Five demo-run cards get green ticks; a week calendar arrives, a booking chip travels from the agent to the day marked Closed, which turns red; the question holds
+    labels: [Booking agent, Five demo runs, Week one, Clinic closed, Made-up example]
+    narration: >
+      Consider a small clinic that lets an AI agent book its appointments,
+      a made-up case, but a familiar one.
+      Before launch, the team tries it five times.
+      Each time a patient asks for a slot,
+      and each time the agent finds one, books it and sends a confirmation.
+      Five demo runs, five clean results, so the team switches it on.
+      In its first week of real use, a patient asks for an appointment,
+      and the agent books one without a pause.
+      But the clinic is closed that day!
+      The patient travels in and finds the door locked.
+      That costs the patient a morning,
+      costs the clinic a slot it could have filled,
+      and costs both of them some trust.
+      Nobody on the team saw it coming,
+      since every run they watched went well.
+      It worked when we tried it.
+      So what went wrong,
+      and what would have told the team before a patient found out?
+    cues:
+      - text: "Consider a small clinic that lets an AI agent book its appointments,"
+        beat: The booking agent appears at the left; the video title What agent evaluation means and why it matters appears large beside it under a small module pill
+      - text: "a made-up case, but a familiar one."
+        beat: The grey caption Made-up example appears at the bottom and stays
+      - text: "Before launch, the team tries it five times."
+        beat: The video title fades out; five empty demo-run cards appear in a row across the top
+      - text: "Each time a patient asks for a slot,"
+        beat: A request document fills each card in turn
+      - text: "and each time the agent finds one, books it and sends a confirmation."
+        beat: A green tick lands on each card, one after another
+      - text: "Five demo runs, five clean results, so the team switches it on."
+        beat: The label Five demo runs appears under the row and the agent pulses once
+      - text: "In its first week of real use, a patient asks for an appointment,"
+        beat: A week calendar rises in with the label Week one; Thursday is marked Closed in grey
+      - text: "and the agent books one without a pause."
+        beat: A Booking chip travels a dotted path from the agent and lands on Thursday
+      - text: "But the clinic is closed that day!"
+        beat: Thursday turns red, a stop badge lands and the label Clinic closed appears
+      - text: "The patient travels in and finds the door locked."
+        beat: A patient and a locked door appear at the right; the door gets a stop badge
+      - text: "That costs the patient a morning,"
+        beat: The pill A morning appears under the patient
+      - text: "costs the clinic a slot it could have filled,"
+        beat: The pill A slot appears beside it
+      - text: "and costs both of them some trust."
+        beat: The pill Some trust appears
+      - text: "Nobody on the team saw it coming,"
+        beat: A blue outline draws round the five demo runs
+      - text: "since every run they watched went well."
+        beat: The five green ticks pulse once
+      - text: "It worked when we tried it."
+        beat: A dotted line joins the demo runs to the red Thursday
+      - text: "So what went wrong,"
+        beat: The question tile What would have warned the team? fades in at the bottom
+      - text: "and what would have told the team before a patient found out?"
+        beat: The question tile holds and the red Thursday pulses
+    sources:
+      - claim: "Made-up case: a clinic booking agent works in five demo runs, then in its first week of real use books a patient on a day the clinic is closed (example \"A clinic booking agent works in five demo runs\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "The video opens on the failed launch before any definition (script note \"Open with the failed launch story\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "\"It worked when we tried it\" is not evidence (passage \"Agents act in the world, so a mistake can cost\", which ends \"'it worked when I tried it' is not evidence\")"
+        refs: [research-brief-agent-evals-doc]
+
+  - layout: agenda
+    title: What this video covers
+    tagline: Four steps, from the words we need to the work that continues
+    idea: Four numbered chips appear as each item is spoken; item 1 carries its four terms as pills
+    labels: [Define terms, Demo proves little, What evals give, Keep evals running]
+    bullets:
+      - Define agent, eval, task and launch gate
+      - See why a working demo proves little
+      - Name what evals give a team
+      - Keep evals running after launch
+    narration: >
+      That question has an answer, and we'll reach it in four steps.
+      First we define four words the rest depends on:
+      agent, eval, task and launch gate.
+      Then we look at why a demo that works proves so little,
+      with the help of a shop agent and a refund.
+      After that we name what evals give a team before launch.
+      And last, we see why the testing goes on once the agent is live,
+      which is where the clinic's closed day comes back.
+    cues:
+      - text: "That question has an answer, and we'll reach it in four steps."
+        beat: Four numbered chips appear, empty, one under another
+      - text: "First we define four words the rest depends on:"
+        beat: The text of chip 1 appears
+      - text: "agent, eval, task and launch gate."
+        beat: The pills agent, eval, task and launch gate appear under chip 1, one by one
+      - text: "Then we look at why a demo that works proves so little,"
+        beat: The text of chip 2 appears
+      - text: "with the help of a shop agent and a refund."
+        beat: Chip 2 takes a blue outline
+      - text: "After that we name what evals give a team before launch."
+        beat: The text of chip 3 appears
+      - text: "And last, we see why the testing goes on once the agent is live,"
+        beat: The text of chip 4 appears
+      - text: "which is where the clinic's closed day comes back."
+        beat: All four chips light together
+
+  - layout: list
+    title: What we will be able to do
+    tagline: By the end of this video, we will be able to
+    idea: Four short lines appear one per voice line beside a small booking agent
+    labels: [Say what an agent and an eval are, Explain why a demo is not proof, Name three things evals give a team, Treat evals as ongoing work]
+    bullets:
+      - Say what an agent and an eval are
+      - Explain why a demo is not proof
+      - Name three things evals give a team
+      - Treat evals as ongoing work
+    narration: >
+      And by the time it does, we should be able to do four things.
+      We can say what an agent is and what an eval is, in one sentence each.
+      We can explain why a demo that works
+      is no proof that an agent is ready.
+      We can name three things evals give a team.
+      And we can describe an eval as work a team keeps doing,
+      long after the first test.
+    cues:
+      - text: "And by the time it does, we should be able to do four things."
+        beat: A small booking agent appears at the right and a thin line draws down the left
+      - text: "We can say what an agent is and what an eval is, in one sentence each."
+        beat: Line 1 appears
+      - text: "We can explain why a demo that works"
+        beat: Line 2 appears
+      - text: "is no proof that an agent is ready."
+        beat: Line 2 takes a blue outline
+      - text: "We can name three things evals give a team."
+        beat: Line 3 appears
+      - text: "And we can describe an eval as work a team keeps doing,"
+        beat: Line 4 appears
+      - text: "long after the first test."
+        beat: All four lines light together
+    sources:
+      - claim: The four outcomes of this video (section "Say what an agent is and what an agent evaluation is")
+        refs: [research-brief-agent-evals-doc]
+
+  - layout: definition
+    title: What an agent is
+    tagline: A model, some tools, and a loop until the task is done
+    idea: The booking agent sits centre with a calendar and a patient database as tools; a marker runs out to each tool and back, a confirmation returns to the patient; then the term and its definition appear
+    labels: [Model, Calendar, Patient database, Tools, Loop, Task done, Agent]
+    narration: >
+      The first of those, what an agent is,
+      is easiest to see in the clinic's booking agent itself.
+      Picture a patient asking it for a check-up next Tuesday morning.
+      At its centre sits a language model, the kind behind any chat tool,
+      and the model decides what to do first.
+      Does it already know which slots are free?
+      It has to look, so it checks the calendar,
+      which is the first of its tools.
+      It reads what comes back and decides the next step itself,
+      which is to book the free slot.
+      Then it writes the booking into the patient database, its second tool,
+      and checks that the booking saved.
+      Only then does it send a confirmation and stop,
+      with the task done.
+      So the request went round the same loop several times,
+      and each pass picked one tool.
+      That is what we call an agent.
+      An agent is a language model
+      that uses tools in a loop until a task is done.
+      A model, some tools and a loop,
+      and the loop is where it decides for itself.
+    cues:
+      - text: "The first of those, what an agent is,"
+        beat: The booking agent appears in the middle
+      - text: "is easiest to see in the clinic's booking agent itself."
+        beat: A soft blue ring glows round the agent
+      - text: "Picture a patient asking it for a check-up next Tuesday morning."
+        beat: A patient appears at the left with the request tile Check-up, Tuesday morning
+      - text: "At its centre sits a language model, the kind behind any chat tool,"
+        beat: The label Model appears under the agent
+      - text: "and the model decides what to do first."
+        beat: A question mark bubble appears over the agent
+      - text: "Does it already know which slots are free?"
+        beat: The Calendar tool appears at the upper right
+      - text: "It has to look, so it checks the calendar,"
+        beat: A marker travels from the agent to the calendar and back
+      - text: "which is the first of its tools."
+        beat: The label Tools appears between the tool cards
+      - text: "It reads what comes back and decides the next step itself,"
+        beat: One free slot in the calendar lights blue and the question mark fades
+      - text: "which is to book the free slot."
+        beat: The free slot fills navy as the booking is made
+      - text: "Then it writes the booking into the patient database, its second tool,"
+        beat: The Patient database appears at the lower right and the marker runs to it and back
+      - text: "and checks that the booking saved."
+        beat: A green tick lands on the database
+      - text: "Only then does it send a confirmation and stop,"
+        beat: A confirmation document travels from the agent to the patient
+      - text: "with the task done."
+        beat: The badge Task done appears under the agent
+      - text: "So the request went round the same loop several times,"
+        beat: The two loop paths turn solid blue and the label Loop appears
+      - text: "and each pass picked one tool."
+        beat: The marker circles once more through the calendar, then the database
+      - text: "That is what we call an agent."
+        beat: The term Agent appears as a large pill at the bottom
+      - text: "An agent is a language model"
+        beat: The definition sentence fades in under the term
+      - text: "that uses tools in a loop until a task is done."
+        beat: The labels Model, Tools and Loop brighten together
+      - text: "A model, some tools and a loop,"
+        beat: Model, Tools and Loop pulse in turn
+      - text: "and the loop is where it decides for itself."
+        beat: The marker circles the loop once more and the picture holds
+    sources:
+      - claim: "Agent: a language model that uses tools in a loop until a task is done; it decides the next step itself (passage \"An agent is a language model that uses tools\"; term table \"Agent\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "Made-up case: the clinic booking agent checks a calendar and writes to a patient database (tools from \"such as a calendar or a database\"; note \"Keep 'agent' simple: a model, some tools and a loop\")"
+        refs: [research-brief-agent-evals-doc]
+
+  - layout: comparison
+    title: An agent or a chatbot
+    tagline: Four questions tell an agent from a chatbot that only answers
+    idea: A grid of four questions with a Chatbot column and an Agent column; each row fills chatbot first, then agent; the last row lights in both columns
+    labels: [Chatbot, Agent, Acts in other systems, Works in several steps, Changes something real, What a test checks]
+    narration: >
+      A chatbot can look a lot like that agent,
+      so it helps to have a way to tell them apart.
+      Picture the clinic's website chatbot,
+      which answers questions about opening hours.
+      Does it act in other systems?
+      Usually it only replies, and the reply is the whole job.
+      The booking agent does act in other systems,
+      since it writes into the calendar and the database.
+      A chatbot usually gives one reply to one message,
+      while the agent works in several steps and picks each next one.
+      When a chatbot gets something wrong, it rarely changes anything real.
+      When the agent gets something wrong,
+      a booking exists that nobody wanted.
+      And that settles the last question, which is what a test must check.
+      For a chatbot, checking the answer is usually enough.
+      For an agent, a test checks the answer
+      and what really changed in the calendar.
+    cues:
+      - text: "A chatbot can look a lot like that agent,"
+        beat: Two column heads appear, Chatbot with a chat bubble and Agent with the bot
+      - text: "so it helps to have a way to tell them apart."
+        beat: Four question labels appear down the left, dim
+      - text: "Picture the clinic's website chatbot,"
+        beat: The Chatbot column head lights
+      - text: "which answers questions about opening hours."
+        beat: The small grey label opening hours appears under Chatbot
+      - text: "Does it act in other systems?"
+        beat: The first question, Acts in other systems, turns navy
+      - text: "Usually it only replies, and the reply is the whole job."
+        beat: The chatbot cell Usually no appears
+      - text: "The booking agent does act in other systems,"
+        beat: The agent cell Yes appears
+      - text: "since it writes into the calendar and the database."
+        beat: A green tick lands on the agent cell
+      - text: "A chatbot usually gives one reply to one message,"
+        beat: The second question turns navy and the chatbot cell One reply appears
+      - text: "while the agent works in several steps and picks each next one."
+        beat: The agent cell Picks each step appears
+      - text: "When a chatbot gets something wrong, it rarely changes anything real."
+        beat: The third question turns navy and the chatbot cell Rarely appears
+      - text: "When the agent gets something wrong,"
+        beat: The agent cell Yes appears
+      - text: "a booking exists that nobody wanted."
+        beat: A yellow warning badge lands on that agent cell
+      - text: "And that settles the last question, which is what a test must check."
+        beat: The fourth question, What a test checks, turns navy
+      - text: "For a chatbot, checking the answer is usually enough."
+        beat: The chatbot cell The answer appears
+      - text: "For an agent, a test checks the answer"
+        beat: The agent cell Answer and what changed appears
+      - text: "and what really changed in the calendar."
+        beat: Both cells of the last row take a blue outline
+    sources:
+      - claim: "Agent or chatbot: acts in other systems (usually no / yes); works in several steps (usually one reply / yes, picks each next step); a mistake changes something real (rarely / yes); what a test must check (the answer / the answer and what really changed) (table \"Agent or chatbot?\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "Learners should be able to tell an agent from a chatbot that only answers questions (passage \"An agent is a language model that uses tools\")"
+        refs: [research-brief-agent-evals-doc]
+
+  - layout: definition
+    title: What an eval is
+    tagline: Realistic tasks, a rule for good, and a score
+    idea: A car drives a short road past checkpoints that tick; then one large frame labelled Eval fills with three parts, task cards, a ruled card, a score dial, and the definition
+    labels: [Driving test, Eval, Realistic tasks, Task, Rule for good, Score]
+    narration: >
+      So how would the clinic team know the agent is ready,
+      before a patient tells them?
+      They need an evaluation, or eval for short.
+      A driving test is a good model.
+      It puts the learner in a real car on a real road,
+      and the examiner judges the driving itself.
+      An eval works the same way, and it has three parts.
+      The first is a set of realistic tasks,
+      the requests real patients send,
+      and those are what the agent will face.
+      Each one is a task, which means a request plus what counts as success.
+      Book a check-up on an open day is a task,
+      and success is a saved booking the clinic can keep.
+      The second part is a written rule for what counts as good,
+      so two people judging the same run agree.
+      The third is a score, so the team can see whether a change moved it.
+      We'd judge a new employee the same way, on weeks of real work,
+      since one good interview tells us little.
+      So an eval is a repeatable test with realistic tasks,
+      a rule for good, and a score.
+    cues:
+      - text: "So how would the clinic team know the agent is ready,"
+        beat: The booking agent appears at the left with a question mark
+      - text: "before a patient tells them?"
+        beat: A small patient appears beside the agent
+      - text: "They need an evaluation, or eval for short."
+        beat: The pill Eval appears under the agent
+      - text: "A driving test is a good model."
+        beat: A road draws across the scene with three checkpoints and the label Driving test
+      - text: "It puts the learner in a real car on a real road,"
+        beat: A car appears at the start of the road
+      - text: "and the examiner judges the driving itself."
+        beat: The car drives the road and each checkpoint ticks green as it passes
+      - text: "An eval works the same way, and it has three parts."
+        beat: The road fades out; a large frame labelled Eval appears with three empty slots
+      - text: "The first is a set of realistic tasks,"
+        beat: A stack of task cards appears in the first slot
+      - text: "the requests real patients send,"
+        beat: The label Realistic tasks appears under the stack
+      - text: "and those are what the agent will face."
+        beat: The stack fans out slightly
+      - text: "Each one is a task, which means a request plus what counts as success."
+        beat: The front card shows two rows, Request and Success, and the pill Task appears
+      - text: "Book a check-up on an open day is a task,"
+        beat: The Request row fills with Check-up, open day
+      - text: "and success is a saved booking the clinic can keep."
+        beat: The Success row fills with Saved booking and a green tick
+      - text: "The second part is a written rule for what counts as good,"
+        beat: A ruled card with a green pass line appears in the second slot, labelled Rule for good
+      - text: "so two people judging the same run agree."
+        beat: Two small people appear under the card, each with a green tick
+      - text: "The third is a score, so the team can see whether a change moved it."
+        beat: A score dial appears in the third slot, labelled Score, and its needle swings up
+      - text: "We'd judge a new employee the same way, on weeks of real work,"
+        beat: The three parts brighten in turn
+      - text: "since one good interview tells us little."
+        beat: The needle settles and the frame outline brightens
+      - text: "So an eval is a repeatable test with realistic tasks,"
+        beat: The definition sentence fades in under the frame
+      - text: "a rule for good, and a score."
+        beat: The three part labels pulse together and the picture holds
+    sources:
+      - claim: "Eval: a repeatable test with realistic tasks, a rule for good, and a score (term table \"Evaluation (eval)\"; passage \"An eval is a repeatable test\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "Task: one test case, a request plus what counts as success (term table \"Task\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "A driving test checks real driving, not what the learner says about driving (example \"A driving test checks real driving\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "Judge a new employee on real work, not on one good interview (passage \"An eval is a repeatable test\", which continues \"Think of judging a new employee\")"
+        refs: [research-brief-agent-evals-doc]
+
+  - layout: comparison
+    title: What it said and what happened
+    tagline: The agent's message is a claim, and the record settles it
+    idea: A shop agent's bubble Refund sent gets a green tick; the payments record opens with an empty refund line that turns red; the tick turns grey; then the patient, the clinic and the team each meet the closed day
+    labels: [Agent says, What changed, Refund sent, No refund made, Patient, Clinic, Team, Made-up example]
+    narration: >
+      Why does an agent need all that, when a quick demo looks fine?
+      Picture a different agent,
+      one that handles returns for an online shop.
+      A customer asks for a refund,
+      and the agent replies that it has sent the refund.
+      The message is polite and confident, and in a demo,
+      that reply is all anyone sees.
+      So the run looks like a pass.
+      But the payments record shows no refund at all!
+      The customer waits, then writes in angry,
+      and the shop pays for the mistake in money, time and trust.
+      The agent's message was a claim about the world,
+      and only the record could confirm it.
+      That's why a working demo proves so little.
+      A demo shows what the agent said, on the runs we happened to pick.
+      An eval checks what changed, on tasks written down in advance.
+      Back at the clinic, the same kind of mistake raises a question.
+      Whose benefit is at stake, the patient, the clinic,
+      or the team that runs the agent?
+      Usually all three,
+      and a booking on a closed day costs each of them something.
+    cues:
+      - text: "Why does an agent need all that, when a quick demo looks fine?"
+        beat: Two cards appear, headed Agent says and What changed; the second stays dim
+      - text: "Picture a different agent,"
+        beat: A shop agent appears in the first card
+      - text: "one that handles returns for an online shop."
+        beat: The label Shop agent appears under it
+      - text: "A customer asks for a refund,"
+        beat: A customer appears beside the agent
+      - text: "and the agent replies that it has sent the refund."
+        beat: The speech bubble Refund sent opens from the agent
+      - text: "The message is polite and confident, and in a demo,"
+        beat: The bubble takes a soft blue glow
+      - text: "that reply is all anyone sees."
+        beat: The glow brightens while the second card stays dim
+      - text: "So the run looks like a pass."
+        beat: A green tick lands on the bubble
+      - text: "But the payments record shows no refund at all!"
+        beat: The second card lights; the payments record shows its rows and the refund row stands empty in red with the label No refund made
+      - text: "The customer waits, then writes in angry,"
+        beat: A yellow warning badge lands on the customer
+      - text: "and the shop pays for the mistake in money, time and trust."
+        beat: Three small pills appear under the cards, Money, Time and Trust
+      - text: "The agent's message was a claim about the world,"
+        beat: The green tick on the bubble fades to grey
+      - text: "and only the record could confirm it."
+        beat: A thin line joins the bubble to the empty refund row, which pulses red
+      - text: "That's why a working demo proves so little."
+        beat: The three pills fade and the first card dims
+      - text: "A demo shows what the agent said, on the runs we happened to pick."
+        beat: The head Agent says lights blue
+      - text: "An eval checks what changed, on tasks written down in advance."
+        beat: The What changed card takes a blue outline
+      - text: "Back at the clinic, the same kind of mistake raises a question."
+        beat: The shop picture fades out; the red Closed day chip appears in the middle
+      - text: "Whose benefit is at stake, the patient, the clinic,"
+        beat: A patient appears on the left and the clinic on the right, each with a dotted line to the chip
+      - text: "or the team that runs the agent?"
+        beat: The team appears at the bottom with its own dotted line
+      - text: "Usually all three,"
+        beat: All three dotted lines turn solid
+      - text: "and a booking on a closed day costs each of them something."
+        beat: A small red stop badge lands beside each of the three
+    sources:
+      - claim: "Made-up case: a shop agent says 'refund sent' when no refund was made (example \"A shop agent says 'refund sent'\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "Agents act in the world, so a mistake can cost money, time or trust (passage \"Agents act in the world, so a mistake can cost\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "What a test must check for an agent: the answer and what really changed (table \"Agent or chatbot?\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "Say whose benefit is at stake: the patient, the clinic, or the team that runs the agent (script note \"Say whose benefit is at stake\")"
+        refs: [research-brief-agent-evals-doc]
+
+  - layout: process
+    title: What evals give a team
+    tagline: A launch decision, a fair comparison, and a record
+    idea: One eval box at the top; three dotted paths carry a marker to three columns in turn, a score bar that must clear a launch gate before a barrier lifts, versions A and B scored on the same tasks, and a record a manager reads
+    labels: [Eval run, Launch decision, Launch gate, Fair comparison, Version A, Version B, Record]
+    narration: >
+      Once the clinic team has an eval,
+      the closed-day problem becomes something they can catch,
+      and the eval gives them three things.
+      The first is a clear answer on whether to launch.
+      The team sets a launch gate,
+      which is a level of results they must reach
+      before they release a change.
+      Say the gate asks for every closed-day task handled correctly.
+      The agent runs the eval,
+      and it ships only when its score clears the gate.
+      The second is a fair way to compare two versions.
+      When someone rewrites the agent's instructions,
+      version A and version B run the same tasks under the same rule.
+      So the better score means better work,
+      and the luck of a demo drops out.
+      The third is a record.
+      When a manager asks why the team held the launch for a week,
+      the team can show the tasks, the rule and the scores.
+      Who decides to ship, then?
+      The people who set the gate, and now they can explain their choice.
+    cues:
+      - text: "Once the clinic team has an eval,"
+        beat: The box Eval run appears at the top with the small agent inside
+      - text: "the closed-day problem becomes something they can catch,"
+        beat: A Closed day task chip drops into the box
+      - text: "and the eval gives them three things."
+        beat: Three dotted paths fan out from the box to three empty columns
+      - text: "The first is a clear answer on whether to launch."
+        beat: A marker runs the first path and the column head Launch decision appears
+      - text: "The team sets a launch gate,"
+        beat: A closed barrier appears with a stop badge
+      - text: "which is a level of results they must reach"
+        beat: A score track appears with a dashed level line labelled Launch gate
+      - text: "before they release a change."
+        beat: The dashed line pulses beside the closed barrier
+      - text: "Say the gate asks for every closed-day task handled correctly."
+        beat: The dashed level line rises near the top of the track
+      - text: "The agent runs the eval,"
+        beat: The score bar grows towards the line
+      - text: "and it ships only when its score clears the gate."
+        beat: The bar crosses the line, the barrier arm lifts and the stop badge becomes a green tick
+      - text: "The second is a fair way to compare two versions."
+        beat: The marker runs the second path and the column head Fair comparison appears
+      - text: "When someone rewrites the agent's instructions,"
+        beat: Two cards appear, Version A and Version B
+      - text: "version A and version B run the same tasks under the same rule."
+        beat: The same three task chips appear under both versions
+      - text: "So the better score means better work,"
+        beat: Two score bars grow, B higher than A, and B gets a green tick
+      - text: "and the luck of a demo drops out."
+        beat: A thin line joins the tops of the two bars
+      - text: "The third is a record."
+        beat: The marker runs the third path and the column head Record appears with a document
+      - text: "When a manager asks why the team held the launch for a week,"
+        beat: A manager appears beside the document
+      - text: "the team can show the tasks, the rule and the scores."
+        beat: The rows Tasks, Rule and Scores light on the document one by one
+      - text: "Who decides to ship, then?"
+        beat: All three columns light and the Eval run box pulses
+      - text: "The people who set the gate, and now they can explain their choice."
+        beat: The launch column takes a blue outline and a dotted line links it to the record
+    sources:
+      - claim: "Evals give a clear answer on whether to launch, a fair way to compare two versions, and a record to explain a decision to others (passage \"A clear answer on whether to launch\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "Launch gate: a level of results a team must reach before it releases a change (term table \"Launch gate\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "Without an eval, a team cannot tell whether a change helped or hurt (passage \"Agents act in the world, so a mistake can cost\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "Made-up case: a gate that asks for every closed-day task handled correctly, and a launch held for a week"
+        refs: [research-brief-agent-evals-doc]
+
+  - layout: process
+    title: Evals keep running after launch
+    tagline: Real use brings cases nobody planned for
+    idea: Four stations on a dotted loop, Eval, Launch, Real use, New task; at Real use the closed-day booking appears, becomes a new task card and joins the task set in the middle; a marker circles the loop
+    labels: [Eval, Launch, Real use, New task, Task set, Closed day]
+    narration: >
+      Now picture the agent clearing its gate and going live.
+      Can the team stop testing at that point?
+      For a day, perhaps,
+      since real use soon brings cases nobody planned for.
+      Remember the closed day from the start.
+      No one on the clinic team thought to write that task,
+      so no demo and no early eval could catch it.
+      Once it happens in real use, though,
+      the team can turn it into a new task.
+      A patient asks for a day the clinic is closed,
+      and success means the agent offers the next open day.
+      That task joins the set, and the next run of the eval includes it.
+      So the work runs in a loop.
+      We evaluate, we launch, we watch real use,
+      and every surprise becomes a new task for the next round.
+      An eval is something a team keeps doing,
+      for as long as the agent keeps working.
+    cues:
+      - text: "Now picture the agent clearing its gate and going live."
+        beat: The stations Eval and Launch appear and the arc between them draws with a marker
+      - text: "Can the team stop testing at that point?"
+        beat: A question mark appears beside Launch
+      - text: "For a day, perhaps,"
+        beat: The arc to the station Real use draws and Real use appears
+      - text: "since real use soon brings cases nobody planned for."
+        beat: Three dashed, empty case cards pop up beside Real use
+      - text: "Remember the closed day from the start."
+        beat: One dashed card becomes the red chip Closed day
+      - text: "No one on the clinic team thought to write that task,"
+        beat: The Task set stack appears in the middle of the loop with an empty dashed slot
+      - text: "so no demo and no early eval could catch it."
+        beat: The empty slot pulses
+      - text: "Once it happens in real use, though,"
+        beat: The arc to the station New task draws and New task appears
+      - text: "the team can turn it into a new task."
+        beat: The red chip fades and a blue task card appears at the right
+      - text: "A patient asks for a day the clinic is closed,"
+        beat: The Request row of the card fills with Closed-day request
+      - text: "and success means the agent offers the next open day."
+        beat: The Success row fills with Next open day and a green tick
+      - text: "That task joins the set, and the next run of the eval includes it."
+        beat: The card fades from the right and reappears in the empty slot; the arc back to Eval draws
+      - text: "So the work runs in a loop."
+        beat: A marker starts to circle the closed loop
+      - text: "We evaluate, we launch, we watch real use,"
+        beat: Eval, Launch and Real use pulse in turn
+      - text: "and every surprise becomes a new task for the next round."
+        beat: New task pulses and the task set brightens
+      - text: "An eval is something a team keeps doing,"
+        beat: The loop path turns solid blue
+      - text: "for as long as the agent keeps working."
+        beat: The marker keeps circling and the picture holds
+    sources:
+      - claim: "Evals keep running after launch, because real use brings cases nobody planned for (passage \"A clear answer on whether to launch\", which continues \"Evals keep running after launch\")"
+        refs: [research-brief-agent-evals-doc]
+      - claim: "Made-up case: the closed-day booking becomes a new task whose success is offering the next open day"
+        refs: [research-brief-agent-evals-doc]
+
+  - layout: summary
+    title: What we covered
+    tagline: Four points, and one thing to try before the next demo
+    idea: The closed day becomes a task card beside a small booking agent; the four points build one per line, all stay lit, and three blank task cards appear for the tip
+    labels: [Agent, Eval, Demo, Decide and continue, Three tasks]
+    bullets:
+      - An agent acts in a loop with tools
+      - An eval is a repeatable, scored test
+      - A working demo is not evidence
+      - Evals decide, compare, explain, and continue
+    narration: >
+      Everything we covered points back to that closed day,
+      which was a missing task all along.
+      An agent is a language model that uses tools in a loop
+      until a task is done, and that loop lets it change real things.
+      An eval is a repeatable test with realistic tasks,
+      a rule for good and a score.
+      An agent acts, so a demo that worked is no evidence,
+      and the refund the agent never sent looked fine too.
+      Evals give a team a launch decision, a fair comparison and a record,
+      and they keep running after launch.
+      One small thing to try: before the next demo,
+      write down three tasks and what counts as success for each.
+      If nobody can agree on what success means,
+      that's worth finding out before a patient does.
+    cues:
+      - text: "Everything we covered points back to that closed day,"
+        beat: The small booking agent appears at the right with the red chip Closed day
+      - text: "which was a missing task all along."
+        beat: The red chip turns into a blue task card
+      - text: "An agent is a language model that uses tools in a loop"
+        beat: Point 1 appears
+      - text: "until a task is done, and that loop lets it change real things."
+        beat: Point 1 lights
+      - text: "An eval is a repeatable test with realistic tasks,"
+        beat: Point 2 appears
+      - text: "a rule for good and a score."
+        beat: Point 2 lights
+      - text: "An agent acts, so a demo that worked is no evidence,"
+        beat: Point 3 appears
+      - text: "and the refund the agent never sent looked fine too."
+        beat: Point 3 lights
+      - text: "Evals give a team a launch decision, a fair comparison and a record,"
+        beat: Point 4 appears
+      - text: "and they keep running after launch."
+        beat: All four points stay lit together
+      - text: "One small thing to try: before the next demo,"
+        beat: The task card beside the agent moves aside and three blank task cards appear, labelled Three tasks
+      - text: "write down three tasks and what counts as success for each."
+        beat: Each card gets a Success line, one after another
+      - text: "If nobody can agree on what success means,"
+        beat: A yellow warning badge appears beside the cards
+      - text: "that's worth finding out before a patient does."
+        beat: The picture holds
+    sources:
+      - claim: "Closing tip: before the next demo, write down three tasks and what counts as success for each (built on the term table \"Task\": one test case, a request plus what counts as success)"
+        refs: [research-brief-agent-evals-doc]

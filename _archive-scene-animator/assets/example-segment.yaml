@@ -1,0 +1,191 @@
+module: Fixture Module
+segment: 1
+title: Every Layout Once
+description: Fixture segment that exercises every layout in the library at realistic text lengths.
+voice_notes:
+  - Conversational pace, a host thinking aloud. Plain sentences, no rush.
+  - Read "Flare" and "Sunburst" as plain English words. Read dates in full spoken form.
+hook_status: supported by two briefs
+value_status: unsupported, see slide six
+slides:
+  - layout: cover
+    title: Every Layout Once
+    subtitle: A marketing team has an approved image and needs to change one word in the headline without losing the rest.
+    narration: We have all sat in the meeting where the approved product image needs one word changed. The photography, layout and colours are right, and legal wants a different word in the headline. For years that small request cost us a day, because the tools could make a new picture in seconds and never leave the old one alone. So what changed, and what did it cost the people who found out? Let's take it one link at a time.
+  - layout: bullets
+    title: What this segment covers
+    subheader: Four claims, each tested against the evidence
+    intro: "By the end of this segment we will be able to:"
+    bullets:
+      - Name the one problem the release set out to solve.
+      - Explain how a regional edit is bounded in practice.
+      - Judge a vendor demo by what it leaves out.
+      - Decide when to trust the pixels and when to route to code.
+    narration: Here is the ground we are going to cover, and each part is a decision we will have to make. First, the one problem the release set out to solve, because if we cannot name it we cannot tell whether it is solved. Second, how a regional edit is bounded in practice, because the boundary is softer than the marketing suggests. Third, how to judge a vendor demo by what it leaves out. Fourth, when to trust the pixels and when to route the job to code.
+  - layout: two_card
+    title: What changed between versions
+    left:
+      head: The old pattern
+      lede: One prompt, one picture
+      body:
+        - A prompt produced a picture. Asking for one small change meant a fresh generation.
+        - The new picture rarely kept the parts that already worked. Lighting shifted, framing moved.
+    right:
+      head: The new pattern
+      lede: One request, a sequence of edits
+      body:
+        - The same request now runs as a sequence. Change the background and the product stays in place.
+        - OpenAI reports up to fifty percent lower generation latency than the prior release.
+    takeaway: The tool now edits the picture we approved instead of replacing it, and that is the whole change.
+    note: Latency figure is OpenAI's own, announcement of 8 September 2026.
+    sources:
+      - claim: Up to 50 percent lower generation latency than the prior release
+        briefs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://openai.com/index/example
+        date: 2026-09-08
+    narration: The difference between the two versions is control over iteration, and control is what we were paying for. Under the old pattern a prompt produced a picture, and one small change meant a fresh generation that rarely kept what we had signed off, so every revision was a new approval round. Under the new pattern the same request runs as a sequence. Change the background and the product is meant, sorry, is supposed to stay in place. OpenAI reports up to fifty percent lower latency, measured on its own workloads, so it stays the vendor's number until someone repeats it.
+  - layout: three_column
+    title: Three ways to bound an edit
+    columns:
+      - head: Mask
+        body: A mask travels with the request and marks the one region that may change.
+      - head: Instruction
+        body: No mask at all. A plain instruction such as change the label to blue, anchored to a click.
+      - head: Reference set
+        body: Up to sixteen reference images hold several visual constraints steady at once.
+    narration: Let's build the three ways of bounding an edit from the decision each one asks of us. The strictest is to draw the boundary ourselves, so a mask travels with the request and marks the one region that may change. The loosest is to describe the change in a sentence anchored to a click and trust the model with the boundary. Between them sits the reference set, where up to sixteen images hold several constraints steady at once. How soft the boundary is decides what a mistake costs.
+    sources:
+      - claim: Up to sixteen reference images per request
+        briefs: [research-brief-claude, research-brief-gemini]
+  - layout: grid_2x2
+    title: Four things the release claims changed
+    cells:
+      - head: Targeted editing
+        body: Only the named element changes. Subject, composition and brand treatment hold still.
+      - head: Multi-turn consistency
+        body: An edit made three turns ago survives a fourth and fifth edit instead of degrading.
+      - head: Reference fidelity
+        body: A product moved into a new setting stays recognisably the same product.
+      - head: Dense text and diagrams
+        body: Still listed as a limitation in the vendor's own documentation.
+        warn: true
+        warn_label: Still open
+    narration: Four claims make up the release, and we can build them from the four things that used to go wrong. The first failure was collateral damage, so the first claim is targeted editing, where only the element we name changes. The second was drift over a long session, so the second claim is multi-turn consistency. The third was a product that stopped looking like itself, so the third claim is reference fidelity. The fourth is a caution. Dense text and diagrams stay on the vendor's own list of limitations, which matters to anyone hoping to skip the design queue.
+  - layout: numbered_list
+    title: Where the two-minute claim stands
+    items:
+      - head: No primary source documents the outcome
+        body: Neither the announcement nor the system card shows a label-correct swimlane diagram.
+      - head: Independent tests stop short of it
+        body: Reviewers tested product edits and background swaps, not process diagrams.
+      - head: The vendor routes diagrams to code
+        body: Official guidance points dense structured diagrams toward tools like Mermaid.
+    note: The two-minute figure comes from the module hook and appears in none of the retrieved sources.
+    sources:
+      - claim: No retrieved source documents a two-minute swimlane diagram
+        briefs: [research-brief-chatgpt]
+        monitor: true
+    narration: We were promised a two-minute swimlane diagram, so let's ask where that claim stands before we plan around it. Nobody has shown it. Neither the announcement nor the system card documents a label-correct swimlane diagram inside that time, and no independent reviewer has tried. Reviewers tested product edits and background swaps. The vendor's own guidance still routes dense diagrams toward code, so the diagram budget stays where it was.
+  - layout: table
+    title: Flare against Sunburst
+    columns: [Dimension, Flare, Sunburst]
+    rows:
+      - [Positioning, Fast default for everyday work, Precision for campaign creative]
+      - [Speed, Two to four times faster in one customer test, Slower by design]
+      - [Editing precision, Good for background swaps, Holds fine detail across edits]
+      - [Unsafe generation rate, About one point four percent, About one point one percent]
+      - [Best for, High volume and interactive apps, Approved assets that must not drift]
+      - [Not for, Print-ready fine detail, Rapid exploration]
+    sources:
+      - claim: Unsafe generation rates of 1.41 and 1.09 percent
+        briefs: [research-brief-claude, research-brief-gemini]
+        contradiction: One brief reports the difference as not statistically significant.
+        side_taken: reported both figures and the caveat
+    narration: Two API models carry the release, and choosing between them is a budget decision. Flare is the fast default. Sunburst is the slower, precision-first option. One customer measured Flare at two to four times the speed of the prior model, which is what we would buy it for. On safety, the vendor puts unsafe generations at about one point four percent for Flare and one point one for Sunburst, and adds that the difference did not reach statistical significance, so we should not pay a premium on safety grounds alone.
+  - layout: stat_hero
+    title: The scale of the thing
+    number: 3 billion
+    caption: images created every week across the chat product and the API, by the vendor's own count.
+    note: Figure stated by OpenAI in September 2026. Treat as a company reporting on its own product.
+    sources:
+      - claim: More than 3 billion images per week
+        briefs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+    narration: One number explains why this reaches past design teams and into our budgets. The vendor says people now create more than three billion images every week across the chat product and the tools built on its models. OpenAI counted this itself, so it is a company reporting on its own product. Even so, image generation is routine office work now, and at that volume the expensive part is every revision after the first picture, which is the cost this release claims to remove.
+  - layout: two_number
+    title: Speed, measured two ways
+    before:
+      value: Up to 50%
+      label: The vendor's own latency claim, measured against the previous release.
+    after:
+      value: 2 to 4x
+      label: One customer's measurement on its own production workloads.
+    sources:
+      - claim: Speed claims of 50 percent and two to four times
+        briefs: [research-brief-chatgpt, research-brief-gemini]
+        contradiction: The two figures measure different things under different conditions.
+        side_taken: kept both, explained the difference
+    narration: Speed improved too, and the two numbers we keep hearing need a careful reading before either goes in a business case. The vendor's claim is up to fifty percent lower latency than the previous release. One early customer measured two to four times faster on its own workloads. Neither is wrong. They measure different workloads under different conditions, so we keep both and say which applies to ours.
+  - layout: pivotal_moment
+    title: One edit, tested in public
+    date: 8 September 2026
+    statement: An independent developer sent the precision model a real internal usage chart and one instruction, to add a raccoon scientist studying the chart.
+    consequence: The raccoon appeared. The axes, the gridlines and the data curve underneath did not move. That is the preservation claim, tested by someone with no reason to flatter the vendor.
+    sources:
+      - claim: Independent test on launch day preserved chart geometry
+        briefs: [research-brief-claude]
+    narration: Here is the moment that made the claim concrete for us. On launch day an independent developer with no stake in the vendor sent the precision model a real usage chart from their own product and one instruction, to add a raccoon scientist studying it. The raccoon appeared. The axes, gridlines and data curve did not move, and the developer published both images that afternoon. It cost them one request. Under the old pattern it would have cost a redraw and a second review, the price of every edit until now.
+  - layout: timeline
+    title: Three releases, eighteen months
+    milestones:
+      - date: March 2025
+        label: Image generation trained on the joint distribution of images and text.
+      - date: April 2026
+        label: The second release raises text accuracy and becomes the baseline.
+      - date: September 2026
+        label: Two API models ship, one for speed and one for precision.
+    sources:
+      - claim: Release dates of the three versions
+        briefs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+    narration: Three releases in eighteen months set up where this one starts, and each changed what we could budget for. The first shipped in March twenty twenty-five, trained on the joint distribution of images and text. The second followed in April twenty twenty-six and pushed text accuracy well past its predecessor. The third arrived in September twenty twenty-six and split into two API models. Each closed a different gap, and this one closes the gap around editing.
+  - layout: timeline
+    title: Two lineages, read against each other
+    tracks:
+      - name: Open source
+        milestones:
+          - date: July 2025
+            label: Technique described in a blog post.
+          - date: September 2025
+            label: First tool ships.
+          - date: March 2026
+            label: Community forks pass one hundred.
+      - name: Vendor
+        milestones:
+          - date: January 2026
+            label: Research preview launches.
+          - date: April 2026
+            label: General availability.
+          - date: June 2026
+            label: Enterprise controls added.
+    sources:
+      - claim: Dates on both lineages
+        briefs: [research-brief-claude, research-brief-gemini]
+    narration: Two lineages ran in parallel, and we were choosing between them the whole time without knowing it. In the open-source lineage, a technique described in a blog post in July became a shipping tool by September and passed a hundred community forks by March. In the vendor lineage, a research preview in January reached general availability in April and gained enterprise controls in June. The two never touched, so every team that had to pick faced a real choice.
+  - layout: flow
+    title: The edit loop, before and after
+    nodes: [Describe, Generate, Inspect, Edit one region]
+    loop_back: true
+    footer: The loop closes on the same picture. The old loop restarted from a blank canvas each time.
+    narration: Let's build the loop the way a working day builds it. We describe what we want, the model generates it, we inspect the result, and then we edit one region and go round again. The step that changed is the last one, because it returns to the same picture. The old loop had no return; every fix meant regenerating the whole image and starting inspection from scratch, a review we paid for twice.
+  - layout: artifact
+    title: Anatomy of a masked edit
+    image: example-artifact.png   # a PNG or SVG placed next to the spec
+    callouts:
+      - The original asset, untouched outside the mask.
+      - The mask marks the editable area and nothing else.
+      - The instruction, anchored to the masked region.
+      - The result, with everything outside the mask preserved.
+    narration: It helps to think of a masked edit as a request in four parts, each a promise we rely on. The original asset stays untouched outside the mask. The mask marks the one area that may change. The instruction is anchored to that area. The result keeps everything outside the mask as it was, or at least that is the promise, and the boundary turns out softer than a wall, which is where the cost hides.
+  - layout: landing
+    title: One thing to keep
+    text: Before we trust a generated diagram, we count the labels. If the count matters, we draw it in code.
+    narration: So here is one small habit worth keeping. Before we trust a generated diagram, we count the labels on it. If the count matters, we draw it in code and let the picture do what pictures are good at.

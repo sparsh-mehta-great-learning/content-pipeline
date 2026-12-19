@@ -1,0 +1,75 @@
+{
+  "title": "Foundations and Prompting for Agents: Instructions and Examples: outro",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 7,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Instructions and Examples",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A system prompt holds the role, rules, tool guidance and stop rules.",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "Each instruction gives its reason, and the agent reads it literally.",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "A few examples cover the edges the rules miss.",
+          "dur": 4.1,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "Before shipping, a colleague new to the job reads it,",
+          "dur": 4.5,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and wherever they get lost, the agent will too.",
+          "dur": 4.1,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "We built this out from one line for the pallet agent,",
+          "dur": 4.9,
+          "beat": "The known card (The pallet agent) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and it holds for any prompt an agent reads.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any agent prompt"
+        },
+        {
+          "id": "outroc8",
+          "text": "The agent’s replies now come out the way we meant them.",
+          "dur": 4.9,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "XML": "X M L",
+    "markdown": "mark down"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

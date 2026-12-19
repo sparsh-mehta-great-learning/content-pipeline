@@ -1,0 +1,724 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 5
+title: Building the Harness
+description: The code around the model that sets which tools an agent may use, how far it may run and spend, and what it checks on the way in and out, shown on a shipment-delay agent.
+topic: "A simple harness: the tools the agent may use; limits on steps, time and cost; checks on inputs and outputs"
+learning_outcomes:
+  - "Wrap an agent in a simple harness with step and cost limits and checks on inputs and outputs (supported by all three briefs; the cost cap is custom code)"
+voice_notes:
+  - Conversational pace, a host thinking aloud with a colleague. Plain sentences, no rush.
+  - '"Claude" is read "clawd". "Sonnet" is the ordinary word. "Opus" is read "oh pus". "CORE-Bench" is read "core bench". "CI" is read "C I". "Kevin Welter" is read as spelled.'
+  - Prices and limits in words, "two dollars per million tokens", "fifty cents", "twenty thousand characters". Percentages in words.
+pronounce:
+  Claude: "clawd"
+  Opus: "oh pus"
+  CORE-Bench: "core bench"
+  CI: "C I"
+slides:
+  - layout: cover
+    title: Building the Harness
+    tagline: What stops an agent, and who decides what it may touch?
+    idea: A contractor stands with a badge, a spending card with a daily cap and an approved list; the question settles beneath
+    labels: [Contractor, Badge, Spending card, Approved list]
+    narration: >
+      A contractor is starting at a logistics company next week, and she is highly capable. She has never worked there before, and nobody has seen how
+      she handles a deadline. On her first morning she gets a building badge that opens only the doors her job needs. She gets a company spending card
+      with a daily cap. And she gets a list of approved vendors. Nobody doubts her skill. The company still sets up all three before she starts, since
+      a capable person with no limits can run up a large bill in one afternoon. Now put an agent in her place. Say it handles shipment delays. It
+      reads the carrier system, works out which orders are late, and drafts messages to customers. It chooses each next step itself, it can call tools
+      that cost money, and some of its actions have no undo. So what stops it, and who decides what it may touch? The answer is code that sits around
+      the model, and building that code is the work of this segment.
+    cues:
+      - text: "A contractor is starting at a logistics company next week,"
+        beat: "A person object, the Contractor, fades in at the left"
+      - text: "and she is highly capable."
+        beat: "The Contractor label appears under her"
+      - text: "She has never worked there before,"
+        beat: "The person holds steady; the row of empty slots to her right fades in faintly"
+      - text: "and nobody has seen how she handles a deadline."
+        beat: "The slots stay; the contractor gently pulses"
+      - text: "On her first morning she gets a building badge"
+        beat: "A badge card with a photo circle appears in the first slot"
+      - text: "that opens only the doors her job needs."
+        beat: "The Badge label appears under it"
+      - text: "She gets a company spending card with a daily cap."
+        beat: "A spending card with a chip and a Daily cap tag appears; its label follows"
+      - text: "And she gets a list of approved vendors."
+        beat: "An approved list card with three ticks appears; its label follows"
+      - text: "Nobody doubts her skill."
+        beat: "The three items stay lit and the contractor holds"
+      - text: "The company still sets up all three before she starts,"
+        beat: "A thin outline joins badge, card and list"
+      - text: "since a capable person with no limits"
+        beat: "The outline pulses once"
+      - text: "can run up a large bill in one afternoon."
+        beat: "A yellow warning badge appears on the spending card"
+      - text: "Now put an agent in her place."
+        beat: "The contractor fades out and a bot fades in at the same spot, labelled Agent"
+      - text: "Say it handles shipment delays."
+        beat: "A Shipment delays tag appears under the bot"
+      - text: "It reads the carrier system, works out which orders are late,"
+        beat: "A Reads carrier system pill appears under the bot"
+      - text: "and drafts messages to customers."
+        beat: "A Drafts messages pill appears under it"
+      - text: "It chooses each next step itself, it can call tools that cost money,"
+        beat: "The bot bobs and the badge, card and list dim slightly"
+      - text: "and some of its actions have no undo."
+        beat: "A yellow warning badge appears on the bot"
+      - text: "So what stops it, and who decides what it may touch?"
+        beat: "The question settles in large navy text beneath"
+      - text: "The answer is code that sits around the model,"
+        beat: "A dotted ring draws around the bot and its pills"
+      - text: "and building that code is the work of this segment."
+        beat: "The ring and the question stay; the three items light again"
+    sources:
+      - claim: A capable contractor with a building badge, a spending card with a hard daily cap, an approved-vendor list and a sign-off gate, as the picture of a harness
+        refs: [research-brief-gemini]
+        url: https://code.claude.com/docs/en/permissions
+        date: 2026-12-15
+      - claim: A shipment-delay agent may read the carrier system and draft emails but not send them
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-12-15
+  - layout: agenda
+    title: What this segment covers
+    tagline: Five questions about the code around the model
+    idea: Five numbered chips appear one per spoken item; the first carries four small pills for the four terms it defines
+    labels: [Terms, Tools, Limits, Checks, Trade-offs]
+    bullets:
+      - Define harness, allowed tools, limit, checks
+      - Choose which tools the agent may use
+      - Set limits in code, each with its unit
+      - Check what comes in and goes out
+      - Weigh tight limits against loose ones
+    narration: >
+      So that question splits into five smaller ones, and we take them in the order a careful manager would ask them. First we give the code around
+      the model a name and define its parts: the harness, the allowed tools, a limit, and the checks on what goes in and what comes out. Then we
+      choose which tools the agent may use. After that we set the limits in code, and each limit needs a unit that matches what it protects. Next come
+      the checks on the way in and the way out. Last, we weigh tight limits against loose ones, since both settings cost us something.
+    cues:
+      - text: "So that question splits into five smaller ones,"
+        beat: "Number circles 1, 2 and 3 appear down the left"
+      - text: "and we take them in the order a careful manager would ask them."
+        beat: "Number circles 4 and 5 appear"
+      - text: "First we give the code around the model a name and define its parts:"
+        beat: "Chip one, Define harness, allowed tools, limit, checks, slides in"
+      - text: "the harness, the allowed tools, a limit,"
+        beat: "Pills Harness, Allowed tools and Limit appear under chip one"
+      - text: "and the checks on what goes in and what comes out."
+        beat: "Pill Input and output check appears"
+      - text: "Then we choose which tools the agent may use."
+        beat: "Chip two appears"
+      - text: "After that we set the limits in code,"
+        beat: "Chip three appears"
+      - text: "and each limit needs a unit that matches what it protects."
+        beat: "Chip three's words Each with its unit light up"
+      - text: "Next come the checks on the way in and the way out."
+        beat: "Chip four appears"
+      - text: "Last, we weigh tight limits against loose ones,"
+        beat: "Chip five appears"
+      - text: "since both settings cost us something."
+        beat: "All five chips light and hold"
+  - layout: definition
+    title: The harness
+    tagline: The code around the model, in four jobs
+    idea: A bot sits inside a ring; three gates on the ring light in turn, each with its pill and a tiny example
+    labels: [Harness, Allowed tools, Limits, Input and output checks]
+    narration: >
+      Now say the shipment-delay agent runs with nothing around it. It reads the carrier system, finds a pile of late orders and starts writing to
+      customers. One order sends it into the same lookup again and again, and every pass costs money. Nobody told it to stop, and nothing in the code
+      can. So we add code around the model. A harness is the code around the model that decides what the agent may touch and when it must stop. It
+      does four jobs. The first is a list of allowed tools, the only tools the agent may call. The second is a limit on steps, and the third is a
+      limit on time and money. A limit is a number the code enforces, whatever the model wants. The fourth job is an input and output check, a screen
+      that looks at the request before the model sees it, and at the answer before anything leaves the system. So the contractor's badge is the
+      allowed tools, the spending card is the limits, and the sign-off gate is the checks.
+    cues:
+      - text: "Now say the shipment-delay agent runs with nothing around it."
+        beat: "A bot fades in at the left, alone"
+      - text: "It reads the carrier system,"
+        beat: "A server labelled Carrier system appears; a dotted line joins them"
+      - text: "finds a pile of late orders and starts writing to customers."
+        beat: "Late-order documents leave the server toward a Customers email document"
+      - text: "One order sends it into the same lookup again and again,"
+        beat: "A dot circles between bot and server, again and again"
+      - text: "and every pass costs money."
+        beat: "A cost bar under the loop climbs"
+      - text: "Nobody told it to stop, and nothing in the code can."
+        beat: "The bar fills to the top and a yellow warning badge appears"
+      - text: "So we add code around the model."
+        beat: "The whole runaway picture fades out; a bot appears alone in the centre"
+      - text: "A harness is the code around the model"
+        beat: "A navy ring draws around the bot"
+      - text: "that decides what the agent may touch and when it must stop."
+        beat: "The Harness label appears above the ring"
+      - text: "It does four jobs."
+        beat: "The ring thickens once, three empty gate positions glow faintly"
+      - text: "The first is a list of allowed tools,"
+        beat: "The Allowed tools gate lights on the ring"
+      - text: "the only tools the agent may call."
+        beat: "A tiny tool list, Read carrier and Draft email, appears beside the gate"
+      - text: "The second is a limit on steps,"
+        beat: "The Limits gate lights on the ring"
+      - text: "and the third is a limit on time and money."
+        beat: "A Steps meter and a Dollars meter appear beside the gate"
+      - text: "A limit is a number the code enforces, whatever the model wants."
+        beat: "The Dollars meter fills to a dashed cap line and a red stop badge appears"
+      - text: "The fourth job is an input and output check,"
+        beat: "The Input and output checks gate lights at the bottom of the ring"
+      - text: "a screen that looks at the request before the model sees it,"
+        beat: "A screen shows a Request in line with a tick"
+      - text: "and at the answer before anything leaves the system."
+        beat: "The screen adds an Answer out line with a tick"
+      - text: "So the contractor's badge is the allowed tools,"
+        beat: "A grey Badge caption appears under the Allowed tools gate"
+      - text: "the spending card is the limits, and the sign-off gate is the checks."
+        beat: "Spending card and Sign-off gate captions appear; all three gates light"
+    sources:
+      - claim: A harness is the code around the model that decides what the agent may touch and when it must stop; it does four jobs (allow-list of tools, step count, time and spend, input and output checks)
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-12-15
+  - layout: comparison
+    title: Allowed tools
+    tagline: The list follows from risk
+    idea: Two cards for the shipment agent; Allowed holds a low and a medium tool, Not allowed holds two high tools; one sentence lands last
+    labels: [Allowed, Not allowed, Read carrier system, Draft customer email, Send email, Issue credit]
+    narration: >
+      That gives the harness its first decision, which tools the shipment agent may call. It needs to read the carrier system and draft customer emails. Should
+      it also send them, or issue a credit when a delivery is late? It could, and both would save a person a click. But a sent email cannot be unsent,
+      and a credit moves money. So we sort every tool by risk. Risk follows from three things: whether the tool only reads or also writes, whether the
+      action can be undone, and whether money moves. Reading the carrier system is low risk, because nothing changes. Drafting an email is medium,
+      since the draft waits for a person to approve it. Sending and crediting are both high. That gives us two lists, and the harness builds the
+      allowed list from them. A tool off the list never reaches the model, so the agent cannot call it, whatever it decides. Forget to restrict tools,
+      and the agent may use anything it finds, web search and file access included. Risk follows from access, reversibility and money, so the allowed
+      tools follow from risk.
+    cues:
+      - text: "That gives the harness its first decision,"
+        beat: "Four empty tool slots fade in across the middle"
+      - text: "which tools the shipment agent may call."
+        beat: "A small Shipment agent bot appears above the slots"
+      - text: "It needs to read the carrier system"
+        beat: "Pill Read carrier system appears in the first slot"
+      - text: "and draft customer emails."
+        beat: "Pill Draft customer email appears in the second slot"
+      - text: "Should it also send them, or issue a credit when a delivery is late?"
+        beat: "Pills Send email and Issue credit appear in the last two slots"
+      - text: "It could, and both would save a person a click."
+        beat: "The last two pills pulse once"
+      - text: "But a sent email cannot be unsent, and a credit moves money."
+        beat: "Yellow warning badges appear on Send email and Issue credit"
+      - text: "So we sort every tool by risk."
+        beat: "A Risk heading fades in under the row"
+      - text: "Risk follows from three things:"
+        beat: "Three empty factor pills fade in"
+      - text: "whether the tool only reads or also writes,"
+        beat: "Factor pill Reads or writes lights"
+      - text: "whether the action can be undone, and whether money moves."
+        beat: "Factor pills Can be undone and Money moves light"
+      - text: "Reading the carrier system is low risk, because nothing changes."
+        beat: "A green Low tag appears under Read carrier system"
+      - text: "Drafting an email is medium,"
+        beat: "A yellow Medium tag appears under Draft customer email"
+      - text: "since the draft waits for a person to approve it."
+        beat: "A small person icon joins the draft email pill"
+      - text: "Sending and crediting are both high."
+        beat: "Red High tags appear under Send email and Issue credit"
+      - text: "That gives us two lists,"
+        beat: "The whole row fades out; two empty cards, Allowed and Not allowed, fade in"
+      - text: "and the harness builds the allowed list from them."
+        beat: "Read carrier system and Draft customer email rows appear in Allowed with their tags"
+      - text: "A tool off the list never reaches the model,"
+        beat: "Send email and Issue credit rows appear in Not allowed with their tags"
+      - text: "so the agent cannot call it, whatever it decides."
+        beat: "The Not allowed card gets a red outline and a stop badge"
+      - text: "Forget to restrict tools, and the agent may use anything it finds,"
+        beat: "Ghost pill Web search appears under the cards with a warning badge"
+      - text: "web search and file access included."
+        beat: "Ghost pill File access appears beside it"
+      - text: "Risk follows from access, reversibility and money,"
+        beat: "The ghost pills fade out"
+      - text: "so the allowed tools follow from risk."
+        beat: "The one sentence lands under the cards and both cards light"
+    sources:
+      - claim: A shipment-delay agent may read the carrier API and draft emails but not send them
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-12-15
+      - claim: Harnesses gate every tool through allow and deny lists and risk tiers (low, medium or high) based on read-only versus write access, reversibility, permissions and financial impact
+        refs: [research-brief-gemini]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: 2026-12-15
+      - claim: If tools are not restricted the agent might use anything by default, such as web search or file access
+        refs: [research-brief-openai]
+        date: 2026-12-15
+  - layout: excerpt
+    title: Limits in code
+    tagline: Constants, an allowed list, a cost tally and a hand back
+    idea: A code panel of about ten lines; one callout per line group; ends on the shipment agent stopping at eight steps or fifty cents a case
+    labels: [The limits, The allowed list, Cost tally, Hand back]
+    narration: >
+      And all of those decisions fit in a handful of lines, with the first line setting the limits. It holds three constants: eight steps, fifty cents
+      and one hundred twenty seconds. Next comes the allowed list, which names the two tools we approved and nothing else. The loop asks the model for
+      its next move, and it passes along only the tools on that list. Then comes the line people forget. After every call, the code adds to a running
+      total, multiplying the tokens used by the price per token. If that total passes the cost limit, or the clock passes the time limit, the code
+      stops the run. A stopped run still has to end somewhere, so the harness hands the case back to a person, with the reason attached. The same
+      thing happens if the loop uses all eight steps. So the shipment agent stops at eight steps or fifty cents a case, whichever comes first.
+      Remember the contractor's spending card? This is the card, written as constants. Changing a limit means changing one number, and a colleague can
+      review that change before it ships.
+    cues:
+      - text: "And all of those decisions fit in a handful of lines,"
+        beat: "The code panel fades in with its ten lines"
+      - text: "with the first line setting the limits."
+        beat: "A band lights the first code line"
+      - text: "It holds three constants: eight steps,"
+        beat: "The callout The limits appears; the band holds"
+      - text: "fifty cents and one hundred twenty seconds."
+        beat: "The three constants are underlined in turn"
+      - text: "Next comes the allowed list,"
+        beat: "A band lights the ALLOWED line; the first band dims"
+      - text: "which names the two tools we approved and nothing else."
+        beat: "The callout The allowed list appears"
+      - text: "The loop asks the model for its next move,"
+        beat: "A band lights the loop and call_model lines"
+      - text: "and it passes along only the tools on that list."
+        beat: "A dotted link joins the call line to the allowed list band"
+      - text: "Then comes the line people forget."
+        beat: "The two spending lines are bracketed and pulse"
+      - text: "After every call, the code adds to a running total,"
+        beat: "A band lights the first spending line; the callout Cost tally appears"
+      - text: "multiplying the tokens used by the price per token."
+        beat: "A band lights the second spending line"
+      - text: "If that total passes the cost limit,"
+        beat: "A band lights the if line"
+      - text: "or the clock passes the time limit, the code stops the run."
+        beat: "The if band extends; a red stop badge appears by the line"
+      - text: "A stopped run still has to end somewhere,"
+        beat: "The callout Hand back appears"
+      - text: "so the harness hands the case back to a person,"
+        beat: "A band lights the hand_back line; a small person icon appears"
+      - text: "with the reason attached."
+        beat: "A reason tag Limit reached appears beside the person"
+      - text: "The same thing happens if the loop uses all eight steps."
+        beat: "A band lights the last line"
+      - text: "So the shipment agent stops at eight steps or fifty cents a case,"
+        beat: "A result tile with a stop badge appears at the foot of the callouts"
+      - text: "whichever comes first."
+        beat: "The tile pulses once"
+      - text: "Remember the contractor's spending card?"
+        beat: "A small spending card icon appears beside the limits callout"
+      - text: "This is the card, written as constants."
+        beat: "The first line lights again and joins the card icon"
+      - text: "Changing a limit means changing one number,"
+        beat: "The callout One number to review appears"
+      - text: "and a colleague can review that change before it ships."
+        beat: "A small person icon appears beside that callout"
+    sources:
+      - claim: "Harness excerpt: MAX_STEPS, MAX_COST, MAX_SECONDS = 8, 0.50, 120; an ALLOWED set filters the toolset; each call is charged at list price; limits hand the case back"
+        refs: [research-brief-claude]
+        url: https://platform.claude.com/docs/en/models/overview
+        date: 2026-12-15
+      - claim: The shipment-delay agent stops at 8 steps or $0.50 per case
+        refs: [research-brief-claude]
+        date: 2026-12-15
+      - claim: Set a deadline and a maximum number of function calls, and stop if either limit is reached
+        refs: [research-brief-openai]
+        date: 2026-12-15
+  - layout: comparison
+    title: A limit needs its unit
+    tagline: Steps and dollars count different things
+    idea: Two meters while the bot loops; the turn limit counts steps and stops at eight whatever it spends; the cost limit multiplies tokens by list price and stops at step four; one sentence lands last; MONITOR caption on the price
+    labels: [Turn limit, Cost limit, Steps, Dollars]
+    narration: >
+      But why does cost need a line of its own, when we already count steps? Picture the shipment agent on a case with a very long carrier history.
+      Every step re-reads it, so one step carries sixty thousand tokens in and two thousand out. At the list price for Claude Sonnet 5.5, two dollars
+      per million tokens in and ten dollars per million out, that step costs fourteen cents. Four steps cost fifty-six cents, and the budget is gone.
+      The turn limit does not notice, since it counts steps and stops at eight whatever each one costs. Eight of these steps would cost a dollar
+      twelve. A turn limit alone does not cap cost. The cost limit does its own arithmetic, tokens times price, after every step, and it stops the run
+      after step four. A limit is only as good as its unit, since turns, tokens and dollars measure different things. Prices like these change every
+      few months, so the habit to keep is the multiplication. And the dollar limit, the one a finance lead will ask about, belongs in code next to the
+      step limit.
+    cues:
+      - text: "But why does cost need a line of its own, when we already count steps?"
+        beat: "Two cards, Turn limit and Cost limit, fade in with empty meters"
+      - text: "Picture the shipment agent on a case with a very long carrier history."
+        beat: "A small bot appears above and a dot circles it, labelled Shipment agent"
+      - text: "Every step re-reads it,"
+        beat: "The dot keeps circling; a long history document appears"
+      - text: "so one step carries sixty thousand tokens in and two thousand out."
+        beat: "Tags 60,000 tokens in and 2,000 tokens out appear in the cost card"
+      - text: "At the list price for Claude Sonnet 5.5,"
+        beat: "The price tag $2 in, $10 out per million appears; the MONITOR caption is already shown"
+      - text: "two dollars per million tokens in and ten dollars per million out,"
+        beat: "The two price figures light in turn"
+      - text: "that step costs fourteen cents."
+        beat: "The tag $0.14 a step appears; one step fills on both meters"
+      - text: "Four steps cost fifty-six cents, and the budget is gone."
+        beat: "Steps two to four fill; the dollar bar passes its dashed cap and turns red"
+      - text: "The turn limit does not notice,"
+        beat: "The step meter shows four of eight steps filled and stays calm"
+      - text: "since it counts steps and stops at eight whatever each one costs."
+        beat: "Steps five to eight fill and a Stops at step 8 tag appears"
+      - text: "Eight of these steps would cost a dollar twelve."
+        beat: "A ghost dollar bar extends to the full scale with the tag $1.12"
+      - text: "A turn limit alone does not cap cost."
+        beat: "The ghost bar and the full step meter glow once"
+      - text: "The cost limit does its own arithmetic, tokens times price,"
+        beat: "Small tokens times price tag appears over the cost meter"
+      - text: "after every step, and it stops the run after step four."
+        beat: "A red stop badge appears at step four on the dollar bar"
+      - text: "A limit is only as good as its unit,"
+        beat: "The labels Steps and Dollars light"
+      - text: "since turns, tokens and dollars measure different things."
+        beat: "A thin line joins the two labels"
+      - text: "Prices like these change every few months,"
+        beat: "The price tag blinks once"
+      - text: "so the habit to keep is the multiplication."
+        beat: "The tokens times price tag lights"
+      - text: "And the dollar limit, the one a finance lead will ask about,"
+        beat: "The one sentence lands at the foot: A turn limit alone does not cap cost."
+      - text: "belongs in code next to the step limit."
+        beat: "Both cards light and hold"
+    sources:
+      - claim: Claude Sonnet 5.5 list price is $2 per million input tokens and $10 per million output tokens
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/models/overview
+        date: 2026-12-15
+        monitor: true
+      - claim: "Illustrative arithmetic: one step of 60,000 input and 2,000 output tokens costs $0.14; four steps $0.56; eight steps $1.12; a turn limit alone does not cap cost"
+        refs: [research-brief-claude]
+        date: 2026-12-15
+      - claim: A limit is only as good as its unit; turns, tokens and dollars differ
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2026-12-15
+      - claim: Teams check cumulative spend inside per-step hooks to abort mid-run
+        refs: [research-brief-gemini]
+        url: https://openai.github.io/openai-agents-python/ref/run/
+        date: 2026-12-15
+  - layout: process
+    title: Checks on the way in and out
+    tagline: Screen the request, then screen the answer
+    idea: A request doc moves along a dotted path through an input check, the agent loop and an output check; a CI triage input over 20,000 characters is turned away and an output holding a secret is blocked
+    labels: [Input check, Agent loop, Output check, "20,000 characters"]
+    narration: >
+      Now limits cap what the agent spends and how long it runs, and the harness has one more job at each end of the run. Consider a CI triage agent,
+      which reads a failed build and suggests the cause. A developer pastes in a log that runs past twenty thousand characters. The input check turns
+      it away before any model call, since a huge input costs money and can bury the one line that matters. The same check screens for relevance and
+      for injection, which is text hidden in a log or a web page that tells the agent to ignore its instructions. Tool content can carry that text
+      too. A log that passes goes through the loop, and the agent writes its answer. Then comes the output check. Say the answer quotes a log line
+      that contains a secret key. The output check looks for secrets, personal data and the right format, and it blocks that answer before it leaves.
+      The log held a key and the model copied it, which is the slip a check exists to catch. Both checks are plain code, so they run every time.
+    cues:
+      - text: "Now limits cap what the agent spends and how long it runs,"
+        beat: "A bot labelled Agent loop fades in at the centre of a dotted path"
+      - text: "and the harness has one more job at each end of the run."
+        beat: "Input check and Output check tiles appear either side of the bot"
+      - text: "Consider a CI triage agent,"
+        beat: "The label CI triage agent appears under the loop"
+      - text: "which reads a failed build and suggests the cause."
+        beat: "A Build log document appears at the left end of the path"
+      - text: "A developer pastes in a log that runs past twenty thousand characters."
+        beat: "The log document grows and a 20,000 characters tag appears"
+      - text: "The input check turns it away before any model call,"
+        beat: "The log slides to the input check and a red stop badge appears"
+      - text: "since a huge input costs money and can bury the one line that matters."
+        beat: "A Length tag appears under the input check; the log fades out"
+      - text: "The same check screens for relevance and for injection,"
+        beat: "Tags Relevance and Injection appear under the input check"
+      - text: "which is text hidden in a log"
+        beat: "A small document with a yellow warning badge appears at the left"
+      - text: "or a web page that tells the agent to ignore its instructions."
+        beat: "The warning document slides toward the input check and stops"
+      - text: "Tool content can carry that text too."
+        beat: "A small Tool content document with a warning joins the loop by a dotted line"
+      - text: "A log that passes goes through the loop,"
+        beat: "The input tags fade; a clean log passes the input check with a green tick"
+      - text: "and the agent writes its answer."
+        beat: "An Answer document appears beside the bot"
+      - text: "Then comes the output check."
+        beat: "The Output check tile lights"
+      - text: "Say the answer quotes a log line that contains a secret key."
+        beat: "The answer moves to the output check; a red key tag appears on it"
+      - text: "The output check looks for secrets, personal data"
+        beat: "Tags Secrets and Personal data appear under the output check"
+      - text: "and the right format, and it blocks that answer before it leaves."
+        beat: "Tag Format appears; a red stop badge blocks the answer"
+      - text: "The log held a key and the model copied it,"
+        beat: "The key tag lights"
+      - text: "which is the slip a check exists to catch."
+        beat: "The stop badge pulses once"
+      - text: "Both checks are plain code, so they run every time."
+        beat: "A Plain code caption appears under both checks"
+    sources:
+      - claim: A CI triage agent runs in a container, rejects inputs over 20,000 characters, and blocks outputs containing secrets
+        refs: [research-brief-claude]
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+        date: 2026-12-15
+      - claim: Input guardrails screen for relevance, prompt-injection attempts, length limits and prohibited terms; output guardrails validate schemas, filter personal data and check policy
+        refs: [research-brief-gemini]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: 2026-12-15
+      - claim: Tool content can carry indirect prompt injection
+        refs: [research-brief-claude]
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+        date: 2026-12-15
+  - layout: process
+    title: Rules live in code
+    tagline: A note in a prompt gets sidestepped; a locked gate holds
+    idea: A bot walks a dotted path to an action; a prompt note is stepped around, then a locked gate on the same path blocks it; the quote and its speaker appear
+    labels: [Prompt note, Locked gate, Stepped around, Blocked]
+    narration: >
+      But could we write these rules in the prompt instead, and tell the agent never to issue a credit without approval? For most runs it would obey.
+      Then a customer message arrives that says a manager already approved the credit, and the agent has to decide whom to believe. A rule in a prompt
+      is an instruction the model can read, weigh and sidestep, especially when injected text steers it. A rule in the harness is a locked gate. The
+      call to issue a credit never reaches the tool unless an approval exists. Anthropic's own guidance for Claude Code says that Claude Code enforces
+      permission rules itself, and that instructions in a prompt do not change them. Kevin Welter, a practitioner who writes about Claude Code hooks,
+      says it in one line: "Memory is context, not law. A hook is law." The same holds when one agent passes work to another. OpenAI's Agents SDK
+      skips the receiving agent's input checks by default, unless we switch them on. So every agent in a chain needs its own gate, and the gate lives
+      in code.
+    cues:
+      - text: "But could we write these rules in the prompt instead,"
+        beat: "A bot appears at the left of a dotted path leading to an Issue credit tile"
+      - text: "and tell the agent never to issue a credit without approval?"
+        beat: "A Prompt note card appears on the path"
+      - text: "For most runs it would obey."
+        beat: "The bot walks up to the note and stops"
+      - text: "Then a customer message arrives"
+        beat: "A message document appears above the bot"
+      - text: "that says a manager already approved the credit,"
+        beat: "The message shows the words Manager approved it"
+      - text: "and the agent has to decide whom to believe."
+        beat: "A yellow question badge appears over the bot"
+      - text: "A rule in a prompt is an instruction the model can read,"
+        beat: "The note card is highlighted"
+      - text: "weigh and sidestep, especially when injected text steers it."
+        beat: "The bot steps around the note on an arc and reaches the credit tile; label Stepped around"
+      - text: "A rule in the harness is a locked gate."
+        beat: "Phase fades; the bot returns to the start and a locked Gate appears across the path"
+      - text: "The call to issue a credit never reaches the tool"
+        beat: "The bot walks up to the gate"
+      - text: "unless an approval exists."
+        beat: "A red stop badge and the label Blocked appear at the gate"
+      - text: "Anthropic's own guidance for Claude Code says"
+        beat: "A small Claude Code tag appears above the gate"
+      - text: "that Claude Code enforces permission rules itself,"
+        beat: "The tag lights and a lock icon appears on the gate"
+      - text: "and that instructions in a prompt do not change them."
+        beat: "The Prompt note ghost shows beside the gate, unchanged"
+      - text: "Kevin Welter, a practitioner who writes about Claude Code hooks,"
+        beat: "The quote tile frame appears at the foot with the speaker line"
+      - text: "says it in one line:"
+        beat: "The speaker line lights"
+      - text: "“Memory is context, not law. A hook is law.”"
+        beat: "The quote text fades in inside the tile"
+      - text: "The same holds when one agent passes work to another."
+        beat: "Everything fades; two bots, First agent and Next agent, appear with an arrow"
+      - text: "OpenAI's Agents SDK skips the receiving agent's input checks"
+        beat: "A dashed open gate on the Next agent appears with a yellow warning badge"
+      - text: "by default, unless we switch them on."
+        beat: "The dashed gate becomes solid"
+      - text: "So every agent in a chain needs its own gate,"
+        beat: "A locked gate appears on each bot"
+      - text: "and the gate lives in code."
+        beat: "A Code caption appears under both gates and all light"
+    sources:
+      - claim: Permission rules are enforced by Claude Code, not by the model; instructions in a prompt or CLAUDE.md do not change these rules
+        refs: [research-brief-gemini]
+        url: https://code.claude.com/docs/en/permissions
+        date: 2026-12-15
+      - claim: Kevin Welter, practitioner, September 2026, "Claude Code's Memory is context, not law. A hook is law." (shortened on screen and in narration; exact wording of the brief's quotation)
+        refs: [research-brief-gemini]
+        url: https://kevinwelter.com/en/blog/claude-code-hooks
+        date: 2026-12-15
+      - claim: In OpenAI's Agents SDK, handoffs skip the destination agent's input guardrails by default unless configured otherwise
+        refs: [research-brief-gemini]
+        url: https://openai.github.io/openai-agents-python/ref/run/
+        date: 2026-12-15
+  - layout: comparison
+    title: How deep a check goes
+    tagline: Rules cost nothing; model checks add a call
+    idea: Two cards; rule-based checks carry a near-zero latency and cost tag, model-based checks carry a flexible tag and an extra model call in a separate step
+    labels: [Rule-based checks, Model-based checks, Near-zero cost, Extra model call]
+    narration: >
+      And checks come in two kinds, each with a price. Rule-based checks are the ones we have used so far: a length limit, a pattern for secret keys,
+      an allowed list, a cap on turns. They add almost no delay, cost nothing to run, and give the same answer every time. They also catch only what
+      we thought to write down. Model-based checks fill that hole. A second model reads the request and answers a question such as, is this about
+      shipments at all, or does this reply look safe to send. That handles cases no pattern anticipated, and it adds an extra model call, in a
+      separate step, with its own delay and cost. Anthropic recommends running such a check in a separate model instance, so the model writing the
+      answer does not also police it. OpenAI's guide to building agents makes the case for layers, and warns that no single check is enough alone. So
+      the lead has a decision to make: how much delay and cost can this workflow carry? We put cheap rules at every gate, and add a model check where
+      the risk is highest.
+    cues:
+      - text: "And checks come in two kinds, each with a price."
+        beat: "Two cards, Rule-based checks and Model-based checks, fade in"
+      - text: "Rule-based checks are the ones we have used so far:"
+        beat: "The rule card lights"
+      - text: "a length limit, a pattern for secret keys,"
+        beat: "Rows Length limit and Secret pattern appear"
+      - text: "an allowed list, a cap on turns."
+        beat: "Rows Allowed list and Turn cap appear"
+      - text: "They add almost no delay, cost nothing to run,"
+        beat: "A Near-zero cost tag appears at the foot of the rule card"
+      - text: "and give the same answer every time."
+        beat: "A tag Same answer appears beside it"
+      - text: "They also catch only what we thought to write down."
+        beat: "A faint Unlisted case question mark pill appears and is crossed by a thin line"
+      - text: "Model-based checks fill that hole."
+        beat: "The model card lights and its head pulses"
+      - text: "A second model reads the request and answers a question such as,"
+        beat: "Rows Relevance check appears in the model card"
+      - text: "is this about shipments at all, or does this reply look safe to send."
+        beat: "Row Safety check appears"
+      - text: "That handles cases no pattern anticipated,"
+        beat: "A Flexible tag appears at the foot of the model card"
+      - text: "and it adds an extra model call,"
+        beat: "A mini bot joins a second mini bot with an arrow"
+      - text: "in a separate step, with its own delay and cost."
+        beat: "The Extra model call tag appears under the mini bots"
+      - text: "Anthropic recommends running such a check"
+        beat: "The second mini bot lights"
+      - text: "in a separate model instance,"
+        beat: "A dashed boundary draws around the second bot"
+      - text: "so the model writing the answer does not also police it."
+        beat: "The first mini bot is labelled Writes answer"
+      - text: "OpenAI's guide to building agents makes the case for layers,"
+        beat: "Both cards slide to touch and a thin line joins them"
+      - text: "and warns that no single check is enough alone."
+        beat: "The joining line lights"
+      - text: "So the lead has a decision to make:"
+        beat: "A lead person icon appears between the cards at the foot"
+      - text: "how much delay and cost can this workflow carry?"
+        beat: "The label Lead decides appears"
+      - text: "We put cheap rules at every gate,"
+        beat: "The rule card lights fully"
+      - text: "and add a model check where the risk is highest."
+        beat: "The model card lights and a Highest risk tag appears"
+    sources:
+      - claim: Rules-based checks (input length, regex, tool allowlists, turn caps) add near-zero latency and cost; LLM-based classifiers add extra model calls
+        refs: [research-brief-gemini]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2026-12-15
+      - claim: Anthropic's parallelization pattern recommends running guardrails in a separate model instance
+        refs: [research-brief-gemini]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2026-12-15
+      - claim: OpenAI's practical guide to building agents emphasizes layered defense and says no single guardrail provides sufficient protection alone
+        refs: [research-brief-gemini]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: 2026-12-15
+  - layout: number
+    title: Limits can hide capability
+    tagline: A tighter scaffold hid most of what the model could do
+    idea: One figure counts up from forty-two percent with the tight scaffold to ninety-five percent with the looser scaffold; one sentence lands last; MONITOR caption on the benchmark
+    labels: [Tight scaffold, Looser scaffold]
+    narration: >
+      Still, tight limits look like the safe choice, so should we always set them as low as we can? Anthropic's own article on testing agents shows
+      what that can cost. On a benchmark called CORE-Bench, Opus 4.5 scored forty-two percent inside the first scaffold, which is the harness around
+      the model. After a less constrained scaffold and some fixes to the grading, the same model scored ninety-five percent. The model had not
+      changed. The limits and the grading had been hiding what it could do. So a limit can fail in two directions. Too loose, and a run loops, spends
+      and acts with nobody watching. Too tight, and valid multi-step work gets cut off and handed back early, and we may decide the agent cannot do
+      the job when the harness never let it try. Limits protect the budget, and limits set too tight hide what the model can do. So we set limits by
+      testing. We run the agent on real cases, look at where the runs stop, and move the numbers. The lead picks the numbers, and a test set shows
+      whether they were right.
+    cues:
+      - text: "Still, tight limits look like the safe choice,"
+        beat: "The label Opus 4.5 on CORE-Bench fades in at the top"
+      - text: "so should we always set them as low as we can?"
+        beat: "The empty bar and a 0% figure appear"
+      - text: "Anthropic's own article on testing agents shows what that can cost."
+        beat: "The figure area readies; the label Tight scaffold fades in"
+      - text: "On a benchmark called CORE-Bench,"
+        beat: "The CORE-Bench label lights"
+      - text: "Opus 4.5 scored forty-two percent inside the first scaffold,"
+        beat: "The figure counts up to 42% and the bar fills to 42"
+      - text: "which is the harness around the model."
+        beat: "The Tight scaffold label holds"
+      - text: "After a less constrained scaffold and some fixes to the grading,"
+        beat: "The label cross-fades to Looser scaffold"
+      - text: "the same model scored ninety-five percent."
+        beat: "The figure counts up from 42% to 95% and the bar follows"
+      - text: "The model had not changed."
+        beat: "The figure holds and the label lights"
+      - text: "The limits and the grading had been hiding what it could do."
+        beat: "The gap between 42 and 95 on the bar is outlined"
+      - text: "So a limit can fail in two directions."
+        beat: "Two empty tags fade in under the bar"
+      - text: "Too loose, and a run loops, spends and acts with nobody watching."
+        beat: "The Too loose tag lights with a yellow warning badge"
+      - text: "Too tight, and valid multi-step work gets cut off"
+        beat: "The Too tight tag lights"
+      - text: "and handed back early, and we may decide the agent cannot do the job"
+        beat: "The tight tag pulses"
+      - text: "when the harness never let it try."
+        beat: "Both tags hold"
+      - text: "Limits protect the budget,"
+        beat: "The tags fade out"
+      - text: "and limits set too tight hide what the model can do."
+        beat: "The one sentence lands under the bar"
+      - text: "So we set limits by testing."
+        beat: "The sentence holds; a first pill Run real cases is prepared"
+      - text: "We run the agent on real cases,"
+        beat: "The pill Run real cases appears"
+      - text: "look at where the runs stop, and move the numbers."
+        beat: "Pills Watch where runs stop and Move the numbers appear in turn"
+      - text: "The lead picks the numbers,"
+        beat: "The Move the numbers pill lights"
+      - text: "and a test set shows whether they were right."
+        beat: "A pill Test set checks appears and all four light"
+    sources:
+      - claim: A less constrained scaffold plus grading fixes moved Opus 4.5 on CORE-Bench from 42% to 95%
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-12-15
+        monitor: true
+      - claim: Overly tight turn or budget caps prematurely abort valid multi-step work
+        refs: [research-brief-gemini]
+        url: https://code.claude.com/docs/en/permissions
+        date: 2026-12-15
+  - layout: summary
+    title: What we established
+    tagline: Five points, in the order we met them
+    idea: Five takeaway lines build in the order taught, then all light; the ringed bot sits small beside them
+    labels: [Harness, Allowed list, Cost limit, Checks in code, Test limits]
+    bullets:
+      - The harness sets tools, steps, time and money
+      - The allowed list follows from risk
+      - Cost gets its own limit in dollars
+      - Checks live in code
+      - Set limits by testing
+    narration: >
+      Altogether, the harness is the code around the model, and it sets the tools, the steps, the time and the money. The allowed list follows from
+      risk, so reading sits low and sending sits high. Cost gets its own limit in dollars, since a turn limit alone does not cap it. Checks live in
+      code, because the model can sidestep a note in a prompt and cannot open a locked gate. And we set limits by testing, since limits set too tight
+      hide what the model can do. If we keep one habit, it is writing the cost limit in dollars next to the step limit, before the first run. When a
+      limit does fire, the run ends in one of three ways, and that is where we pick up next.
+    cues:
+      - text: "Altogether, the harness is the code around the model,"
+        beat: "The ringed bot appears small at the left; line one tile slides in"
+      - text: "and it sets the tools, the steps, the time and the money."
+        beat: "Tile one lights"
+      - text: "The allowed list follows from risk,"
+        beat: "Tile two slides in"
+      - text: "so reading sits low and sending sits high."
+        beat: "Tile two lights"
+      - text: "Cost gets its own limit in dollars,"
+        beat: "Tile three slides in"
+      - text: "since a turn limit alone does not cap it."
+        beat: "Tile three lights"
+      - text: "Checks live in code, because the model can sidestep a note in a prompt"
+        beat: "Tile four slides in"
+      - text: "and cannot open a locked gate."
+        beat: "Tile four lights"
+      - text: "And we set limits by testing,"
+        beat: "Tile five slides in"
+      - text: "since limits set too tight hide what the model can do."
+        beat: "Tile five lights"
+      - text: "If we keep one habit, it is writing the cost limit in dollars next"
+        beat: "The cost tile pulses and the ring turns navy"
+      - text: "to the step limit, before the first run."
+        beat: "The step tile and the cost tile pulse together"
+      - text: "When a limit does fire, the run ends in one of three ways,"
+        beat: "All five tiles light and the ring brightens"
+      - text: "and that is where we pick up next."
+        beat: "Everything holds"

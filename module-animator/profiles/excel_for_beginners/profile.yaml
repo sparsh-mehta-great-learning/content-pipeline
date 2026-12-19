@@ -1,0 +1,38 @@
+# Copy this folder to profiles/<program>/ and fill every line. Paths are relative to the repository root.
+# Leave `sheet` out when the program has no master sheet: module-inputs.md is then written by hand.
+
+program: "Excel for Beginners"
+unit: Week                             # what one module is called; headings in module-inputs.md use it
+
+research_glob: "research/research-brief-*.md"   # the documents planning reads, relative to the unit folder
+output_folder: animated-video
+
+sheet:                   # the row that holds the column names
+  sections:                            # module-inputs.md heading: sheet column
+    Learning outcomes: "Create professional spreadsheets using formatting, sorting, and filtering Write essential formulas to perform calculations and data analysis Visualize data trends using basic charts and conditional formatting Automate repetitive data entry tasks to increase personal productivity"
+    Conceptual topics: " Introduction, Cell referencing, Tables & Borders, Basic functions in Excel, sorting , Filtering, Variables & data types, if else loops"
+    Tools: "MS Excel"      # sections whose items get no scene and no narration
+
+audience: >
+  This course is ideal for Beginners looking to learn Excel fundamentals Students needing data management skills Professionals wanting to improve productivity Small business owners managing data
+
+module_close_readers:                  # exactly three; the final segment gives each one a one-line takeaway
+  - "functions in excel"
+  - "sorting & filtering"
+  - "understanding of ribbons in excel"
+
+limits:
+  wpm: 170
+  segment_minutes: [0, 8]      # a ceiling only: shorter is fine when every point is taught
+  content_scene_seconds: [45, 90]
+  short_scene_seconds: {agenda: [20, 60], summary: [20, 60], landing: [0, 60], list: [15, 60], close: [20, 60]}
+  content_scenes_max: 6
+
+voice:
+  edge_voice: en-US-AndrewMultilingualNeural
+  edge_rate: "+0%"
+
+rule_packs: []                         # course_label, dev_format       # program-only narration rules and examples; delete the line if none
+research_prompt: research-prompt.md    # the program's research prompt template, if it has one
+seed_material: []
+intro_outro: false

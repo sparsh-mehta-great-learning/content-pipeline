@@ -1,0 +1,91 @@
+{
+  "title": "Foundations and Prompting for Agents: The Agent Loop: outro",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 1,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "The Agent Loop",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A chat answers once, a workflow follows our steps,",
+          "dur": 4.1,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "and an agent picks its own next move.",
+          "dur": 3.7,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "A fluent answer is still a guess until something checks it.",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "The model asks for a tool, our code runs it,",
+          "dur": 4.5,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and the messages list carries every result back.",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "Every loop also gets a cap on its turns.",
+          "dur": 4.1,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "We traced one run on a single order lookup,",
+          "dur": 4.1,
+          "beat": "The known card (One order lookup) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and the same loop runs inside any agent we build.",
+          "dur": 4.5,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any agent we build"
+        },
+        {
+          "id": "outroc9",
+          "text": "Count the turns in a saved run before trusting its answer.",
+          "dur": 4.9,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "Kalai": "kah lie",
+    "Yao": "yow",
+    "ReAct": "ree act",
+    "HotpotQA": "hot pot Q A",
+    "SKU": "skew",
+    "LLM": "L L M",
+    "ICLR": "I C L R",
+    "OpenAI": "Open A I",
+    "SQL": "sequel",
+    "API": "A P I",
+    "SDK": "S D K",
+    "Wikipedia": "Wikipedia"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

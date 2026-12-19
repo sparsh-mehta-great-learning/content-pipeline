@@ -1,0 +1,29 @@
+# Outro for Segment 8, Prompts as Code. Rules: module-animator/references/intro-outro.md
+# module, segment and video_title come from the segment spec. Voice and pronunciation: the segment's own.
+points:
+- head: Task or goal
+  body: A task has steps we can write, and a goal needs a stop.
+- head: Instruction, reasons, checks
+  body: Every prompt runs instruction first, reasons second, checks last.
+- head: TCR, then GCS
+  body: TCR names the output exactly, and GCS adds the stop and hand back.
+- head: A file with reasons
+  body: Each change is saved with its reason, and every test runs again.
+known: The Friday edit
+unknown: Any prompt we ship
+cues:
+- text: A task has steps we could write, and a goal needs a stop.
+  show: p1
+- text: Every prompt puts the instruction first, then reasons, then checks.
+  show: p2
+- text: TCR names the output, and GCS adds the stop and the hand back.
+  show: p3
+- text: The prompt lives in a versioned file, with a reason for each change,
+  show: p4
+- text: and every test case runs again after every edit.
+- text: The Friday edit showed how it plays out,
+  show: known
+- text: and so will any prompt we put in front of customers.
+  show: unknown
+- text: Monday's test run now points at the line that broke it.
+  show: output

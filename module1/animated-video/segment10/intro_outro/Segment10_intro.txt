@@ -1,0 +1,11 @@
+INTRO: Effort and Tokens
+Format: speaker full screen, talking to camera. About 30 seconds (78 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A shipment agent writes a two line summary of late deliveries every day. Then someone opens the usage page, and the bill covers more than a page of text.
+3. The easy way through: Thinking is billed as output, and every turn resends the thread. Two settings control that cost, effort and tokens, and we tune both on that daily summary.
+
+SCRIPT (as spoken)
+Hi everyone. A shipment agent writes a two line summary of late deliveries every day, and the team reads it at a glance. Then someone opens the usage page, and the bill covers more than a page of text. Most of what a reasoning model spends never shows in the chat. Thinking is billed as output, and every turn resends the thread. Two settings control that cost, effort and tokens, and we'll tune both on that daily summary.

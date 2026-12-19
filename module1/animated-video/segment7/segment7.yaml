@@ -1,0 +1,815 @@
+module: Foundations and Prompting for Agents
+profile: maia
+segment: 7
+title: Instructions and Examples
+voice_notes:
+- Conversational pace, a teacher thinking aloud. Plain sentences, no rush.
+- '"XML" is read "X M L". "markdown" is read "mark down". "Anthropic", "OpenAI" and "Claude" are read as usual.'
+- Numbers are spoken as words; "ninety percent" for the cache saving.
+pronounce:
+  XML: X M L
+  markdown: mark down
+topic: 'Prompt engineering for agents: system prompts; instructions and examples; prompts kept as versioned code'
+learning_outcomes:
+- Write a complete G/T C S prompt for their own work, keep an agent's system prompt as a versioned file, and tell
+  TCR from GCS (LO4; this segment covers system prompts, instructions and examples; supported by all three research
+  briefs)
+description: What a system prompt holds, how to write instructions with reasons, how to choose examples, and when
+  the prompt is the wrong fix, shown on a shipment agent.
+motif: prompt
+slides:
+- layout: cover
+  title: Instructions and Examples
+  tagline: One line of prompt leaves the agent guessing the rest
+  idea: A prompt box reading "You are a helpful assistant." sits alone; three replies drift out of it, one chatty,
+    one terse, one off topic, and the question lands under them
+  labels:
+  - One-line prompt
+  - Drifting replies
+  - Told how?
+  narration: Suppose a freight team gives its shipment agent a single line of instruction, which says you are a
+    helpful assistant. A customer asks where a pallet is. The first reply runs to four paragraphs and apologises
+    twice. The second says in transit and nothing more. The third offers a long note on customs law that nobody
+    asked for. Each one is polite, and none is what the team wanted. All three are fair readings, since the agent
+    has to guess everything the line leaves out, and it guesses differently each time. A short, vague prompt hands
+    the guessing to the model. Whatever we meant by helpful, the agent never saw it. A real prompt also needs a
+    stop line, the rule that says when the work is finished and when a person takes over. So what do we need to
+    tell an agent, and how do we say it so the reading comes out the same each time? That is the question for this
+    segment, and the answer starts with a few plain definitions.
+  sources:
+  - claim: A common mistake is a vague or contradictory prompt, which leaves the model to guess
+    refs:
+    - research-brief-openai
+    date: '2026-12-15'
+  - claim: Setting a role in the system prompt focuses the model's behavior and tone
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    date: '2026-12-15'
+  cues:
+  - text: Suppose a freight team gives its shipment agent
+    beat: A bot labelled Shipment agent pops in at the left of the top row
+  - text: a single line of instruction, which says you are a helpful assistant.
+    beat: A prompt box reading You are a helpful assistant. slides in with an arrow to the bot; pill One-line prompt
+      above it
+  - text: A customer asks where a pallet is.
+    beat: A person appears at the right with a small tile Where is my pallet?
+  - text: The first reply runs to four paragraphs and apologises twice.
+    beat: 'Reply bubble one drifts out of the bot: four long text bars'
+  - text: The second says in transit and nothing more.
+    beat: 'Reply bubble two drifts out: the single word In transit.'
+  - text: The third offers a long note on customs law that nobody asked for.
+    beat: 'Reply bubble three drifts out: text bars and the words Customs law'
+  - text: Each one is polite, and none is what the team wanted.
+    beat: Label Drifting replies appears under the three bubbles
+  - text: All three are fair readings, since the agent has to guess
+    beat: Dotted links fade in from the prompt box to each bubble
+  - text: everything the line leaves out,
+    beat: A navy question mark circle lands on the bot
+  - text: and it guesses differently each time.
+    beat: The three bubbles sway a little, each at its own pace
+  - text: A short, vague prompt hands the guessing to the model.
+    beat: A yellow warning badge appears on the prompt box
+  - text: Whatever we meant by helpful, the agent never saw it.
+    beat: A dashed ring circles the word helpful in the prompt box
+  - text: A real prompt also needs a stop line, the rule that says
+    beat: A dashed empty slot labelled Stop line appears under the prompt box
+  - text: when the work is finished and when a person takes over.
+    beat: The slot stays dashed and empty; its label lights
+  - text: So what do we need to tell an agent,
+    beat: 'The question tile appears: What do we need to tell an agent, and how?'
+  - text: and how do we say it so the reading comes out the same each time?
+    beat: A ring lights the word how in the question tile
+  - text: That is the question for this segment,
+    beat: The tile holds; the bubbles dim
+  - text: and the answer starts with a few plain definitions.
+    beat: The bot and the prompt box light together as the picture holds
+- layout: agenda
+  title: What this segment covers
+  tagline: Five questions, in the order we meet them while building
+  idea: Five numbered chips appear one per spoken item; the first chip shows three term pills
+  labels:
+  - Three terms
+  - Prompt contents
+  - Reasons
+  - Examples
+  - Wrong fix
+  bullets:
+  - Define system prompt, instructions and examples
+  - What a system prompt holds
+  - Instructions with the reason behind each
+  - Three to five examples for the edges
+  - When the prompt is the wrong fix
+  narration: 'That one-line prompt raises five questions, and we will take them in the order we would meet them
+    while building. We start with three terms we have used loosely until now: system prompt, instructions and examples.
+    Then we open the shipment agent''s own system prompt and see what a sound one holds. After that we write instructions
+    that carry their reasons, and we pick a few examples that cover the awkward edges. Last comes the case that
+    saves the most time: the failure that more prompt cannot fix. Each question gets a worked case from the freight
+    team, so the answers come with something we can check.'
+  cues:
+  - text: That one-line prompt raises five questions,
+    beat: Five numbered circles fade in down the left, empty
+  - text: and we will take them in the order we would meet them while building.
+    beat: A thin dotted line links the five numbers
+  - text: 'We start with three terms we have used loosely until now:'
+    beat: 'Chip one fills: Define, with three empty term pills'
+  - text: system prompt, instructions and examples.
+    beat: 'The three pills fill in turn: System prompt, Instructions, Examples'
+  - text: Then we open the shipment agent's own system prompt
+    beat: 'Chip two appears: What a system prompt holds'
+  - text: and see what a sound one holds.
+    beat: Chip two stays lit; its number lights
+  - text: After that we write instructions that carry their reasons,
+    beat: 'Chip three appears: Instructions with the reason behind each'
+  - text: and we pick a few examples that cover the awkward edges.
+    beat: 'Chip four appears: Three to five examples for the edges'
+  - text: 'Last comes the case that saves the most time:'
+    beat: 'Chip five appears: When the prompt is the wrong fix'
+  - text: the failure that more prompt cannot fix.
+    beat: Chip five lights with a thin outline
+  - text: Each question gets a worked case from the freight team,
+    beat: A small Shipment agent bot appears at the right of the chips
+  - text: so the answers come with something we can check.
+    beat: All five chips outline in navy together
+- layout: definition
+  title: Three terms we use from here
+  tagline: A standing document, a direction with a reason, a worked case
+  idea: 'Three term pills, each with its own example object: a bot reads a standing document on every call, a line
+    of direction with its reason, a worked input and output pair'
+  labels:
+  - System prompt
+  - Instructions
+  - Examples
+  - Standing instructions
+  - Direction with reason
+  - Worked cases
+  narration: 'Before the shipment agent reads a customer''s message, it reads a document that the team wrote once
+    and that stays the same from one call to the next. We call that document the system prompt: the standing instructions
+    an agent reads on every turn. Two kinds of material sit inside it. The first is instructions, which are lines
+    of direction, and the useful ones carry their reason: reply in plain prose, because the reply lands in an email.
+    A wrong date costs a customer a day, so another says to quote only dates the tracking system returns. The second
+    is examples, which are cases we have worked through: a real customer question paired with the reply a careful
+    colleague would send. So we have three terms. The system prompt is the document. The instructions tell the agent
+    what to do and why, and the examples show what good looks like. Why keep them apart? Because they fail in different
+    ways. A missing reason produces one kind of mistake, and a missing example produces another, so each needs its
+    own fix. We start with what the document holds.'
+  sources:
+  - claim: 'The system prompt is the standing brief the agent reads on every call: role, rules, tools guidance and
+      stop rules'
+    refs:
+    - research-brief-claude
+    date: '2026-12-15'
+  - claim: An agent's system prompt is the standing operating manual sent at the start of every turn
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    date: '2026-12-15'
+  - claim: 'A system prompt provides high-level instructions: who the agent is, its role, what tools it can use,
+      and any rules or examples'
+    refs:
+    - research-brief-openai
+    date: '2026-12-15'
+  cues:
+  - text: Before the shipment agent reads a customer's message,
+    beat: A small bot labelled Shipment agent appears in the first of three columns
+  - text: it reads a document that the team wrote once
+    beat: A standing document appears beside the bot, its lines lit
+  - text: and that stays the same from one call to the next.
+    beat: A label Every call fades in under the document; a dotted loop shows it reused
+  - text: 'We call that document the system prompt:'
+    beat: The term pill System prompt appears under the bot
+  - text: the standing instructions an agent reads on every turn.
+    beat: A definition label Standing instructions appears under the pill
+  - text: Two kinds of material sit inside it.
+    beat: Two dotted links run from the document to the other two columns
+  - text: The first is instructions, which are lines of direction,
+    beat: 'Second column: a direction card appears with the pill Instructions'
+  - text: 'and the useful ones carry their reason:'
+    beat: The label Direction with reason appears under the pill
+  - text: reply in plain prose, because the reply lands in an email.
+    beat: The card reads Reply in plain prose, because it lands in an email; the reason clause glows
+  - text: A wrong date costs a customer a day,
+    beat: The card pulses once
+  - text: so another says to quote only dates the tracking system returns.
+    beat: The reason clause glows again
+  - text: 'The second is examples, which are cases we have worked through:'
+    beat: 'Third column: a question tile, an arrow and a reply tile appear with the pill Examples'
+  - text: a real customer question paired with the reply
+    beat: The arrow draws between question and reply; label Worked cases appears
+  - text: a careful colleague would send.
+    beat: The reply tile lights
+  - text: So we have three terms.
+    beat: All three pills light together
+  - text: The system prompt is the document.
+    beat: The first pill lights
+  - text: The instructions tell the agent what to do and why,
+    beat: The second pill lights
+  - text: and the examples show what good looks like.
+    beat: The third pill lights
+  - text: Why keep them apart? Because they fail in different ways.
+    beat: A question mark circle appears between the second and third columns
+  - text: A missing reason produces one kind of mistake,
+    beat: A yellow warning badge lands on the direction card
+  - text: and a missing example produces another, so each needs its own fix.
+    beat: A yellow warning badge lands on the examples pair
+  - text: We start with what the document holds.
+    beat: A ring lights the system prompt column
+- layout: excerpt
+  title: What a system prompt holds
+  tagline: Role, rules, tool guidance and stop rules
+  idea: The shipment agent's system prompt as a panel of about ten lines in four groups, each group getting one
+    callout as it is spoken; apart from the panel, a small card holds the user's message
+  labels:
+  - Role
+  - Rules
+  - Tool guidance
+  - Stop rules
+  - User message
+  narration: Suppose we write the shipment agent's system prompt from scratch. It needs four groups of lines. The
+    role says who the agent works for, in one sentence. The rules say what every reply must do. Tool guidance names
+    the lookup to call before answering a status question, so the agent reads a date from the tracking system and
+    never invents one. And the stop rules say when the work is finished, and which cases go to a person, such as
+    any claim for damaged goods. Together the four groups run to about ten lines, short enough to read in one sitting.
+    Wrapping each group in its own X M L tag keeps the groups apart, so the model never mistakes a rule for an example.
+    Where does all of this go? Anthropic's API takes it in a system field, and OpenAI's takes it in an instructions
+    field, each separate from the customer's message. That split matters. The customer's message changes on every
+    call, the system prompt does not, and we write the standing part once.
+  sources:
+  - claim: A system prompt holds role, rules, tools guidance and stop rules
+    refs:
+    - research-brief-claude
+    date: '2026-12-15'
+  - claim: Anthropic's Messages API takes a top-level system parameter alongside messages; OpenAI's Responses API
+      takes a top-level instructions parameter alongside input
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    date: '2026-12-15'
+  - claim: Wrap instructions, context, examples and inputs in XML tags to prevent misparsing
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    date: '2026-12-15'
+  cues:
+  - text: Suppose we write the shipment agent's system prompt from scratch.
+    beat: A panel frames up, empty, with a small tab System prompt
+  - text: It needs four groups of lines.
+    beat: Four faint tinted bands mark the groups inside the panel
+  - text: The role says who the agent works for, in one sentence.
+    beat: The role line types in; callout Role appears beside it
+  - text: The rules say what every reply must do.
+    beat: The two rules appear in their tags; callout Rules appears
+  - text: Tool guidance names the lookup to call
+    beat: The tools line appears; callout Tool guidance appears
+  - text: before answering a status question, so the agent reads a date
+    beat: The tool name in the line turns blue
+  - text: from the tracking system and never invents one.
+    beat: The tools band glows
+  - text: And the stop rules say when the work is finished,
+    beat: The stop group appears; callout Stop rules appears
+  - text: and which cases go to a person, such as any claim for damaged goods.
+    beat: The hand-back line in the stop group glows
+  - text: Together the four groups run to about ten lines,
+    beat: All four callouts light together
+  - text: short enough to read in one sitting.
+    beat: The panel holds, all four groups lit
+  - text: Wrapping each group in its own X M L tag keeps the groups apart,
+    beat: The tag lines turn bold blue while the text dims a little
+  - text: so the model never mistakes a rule for an example.
+    beat: Tags hold; four group outlines appear
+  - text: Where does all of this go?
+    beat: A small card User message appears apart from the panel
+  - text: Anthropic's API takes it in a system field,
+    beat: A pill System field sits on the panel's tab
+  - text: and OpenAI's takes it in an instructions field,
+    beat: The pill changes to Instructions field
+  - text: each separate from the customer's message.
+    beat: A dotted line separates the panel from the user message card
+  - text: That split matters.
+    beat: The user message card pulses
+  - text: The customer's message changes on every call,
+    beat: The user message text changes to a second message
+  - text: the system prompt does not, and we write the standing part once.
+    beat: The panel gets a navy outline; the message card stays dotted away from it
+- layout: comparison
+  title: Instructions with reasons
+  tagline: Say what to do, and say why
+  idea: 'Two cards face each other: the weak line "Do not use markdown." and the strong line with its reason; on
+    the comparing line both light and the reason clause glows'
+  labels:
+  - Weak
+  - Strong
+  - Reason added
+  narration: 'The first draft of a rule is usually a ban. The shipment agent''s replies go straight into customer
+    emails, where stray asterisks look like a mistake, so someone writes: do not use mark down. That works some
+    of the time, but it names the very thing we want gone, and it gives the model nothing to reason from. The second
+    draft says what to do: write in plain prose, because the reply goes into a customer email. Two things changed.
+    The rule now describes the result we want, and it carries a reason. Does the reason matter that much? It does,
+    because models generalize from reasons. An agent that knows the reply lands in an email will also skip headings
+    and bullet lists, which nobody banned. Phrasing a rule as an action, with its reason attached, is the habit
+    to build. Anthropic''s guidance advises explaining the motivation behind each rule so the model generalizes
+    accurately. A reason costs one clause, and it covers the cases we forgot to write down.'
+  sources:
+  - claim: 'Phrase constraints positively: "Write in plain prose paragraphs" works better than "do not use markdown"'
+    refs:
+    - prompt-template-seed
+    date: '2026-12-15'
+  - claim: Models generalize from the reason behind an instruction
+    refs:
+    - prompt-template-seed
+    date: '2026-12-15'
+  - claim: Anthropic's prompting guide advises explaining the motivation behind rules so the model generalizes accurately
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    date: '2026-12-15'
+  cues:
+  - text: The first draft of a rule is usually a ban.
+    beat: Left card appears with head pill Weak
+  - text: The shipment agent's replies go straight into customer emails,
+    beat: A small email document appears at the top centre, labelled Customer email
+  - text: where stray asterisks look like a mistake,
+    beat: Three asterisks appear on the email; a yellow warning badge on its corner
+  - text: 'so someone writes: do not use mark down.'
+    beat: The weak line Do not use markdown. appears in the left card
+  - text: That works some of the time,
+    beat: The word markdown in the line is underlined in red
+  - text: but it names the very thing we want gone,
+    beat: The underline holds; a red outline rings the card
+  - text: and it gives the model nothing to reason from.
+    beat: The left card dims a little
+  - text: 'The second draft says what to do:'
+    beat: Right card appears with head pill Strong
+  - text: write in plain prose, because the reply goes into a customer email.
+    beat: 'The strong line appears: Write in plain prose paragraphs, because the reply goes into a customer email.;
+      the reason clause glows'
+  - text: Two things changed.
+    beat: A thin line joins the two cards and both light
+  - text: The rule now describes the result we want, and it carries a reason.
+    beat: A pill Reason added points at the glowing clause
+  - text: Does the reason matter that much?
+    beat: A question mark circle appears over the right card
+  - text: It does, because models generalize from reasons.
+    beat: A navy ring lights the right card
+  - text: An agent that knows the reply lands in an email will also skip
+    beat: Two small chips Headings and Bullet lists appear under the right card
+  - text: headings and bullet lists, which nobody banned.
+    beat: Both chips get a green tick
+  - text: Phrasing a rule as an action,
+    beat: The weak card dims further; the strong card stays lit
+  - text: with its reason attached, is the habit to build.
+    beat: Both cards hold; the reason pill glows
+  - text: Anthropic's guidance advises explaining the motivation behind
+    beat: A small tag Anthropic guidance appears near the reason clause
+  - text: each rule so the model generalizes accurately.
+    beat: The tag holds; the reason clause glows again
+  - text: A reason costs one clause,
+    beat: The reason clause is outlined
+  - text: and it covers the cases we forgot to write down.
+    beat: All lit together
+- layout: comparison
+  title: The agent follows the words
+  tagline: A question about suggestions earns suggestions
+  idea: 'Two requests each send a document to a bot: "Can you suggest changes?" returns a list of suggestions, "Change
+    this function" returns the edited function'
+  labels:
+  - Suggest
+  - Change
+  - Literal following
+  narration: A developer pastes a function into the agent and asks, can you suggest changes? The agent returns a
+    tidy list of suggestions, and the function stays exactly as it was. The developer wanted the edit made. Was
+    the agent being difficult? It answered the question we put to it, and a question about suggestions earns suggestions.
+    Current models follow instructions literally, so the verb we choose decides what we get. The second request
+    says change this function. Now the agent returns the edited function, ready to paste back into the file. Both
+    requests were polite and reasonable. The function was the same, the agent was the same, and one verb differed.
+    An agent acts on what it reads, so this matters more for agents than for chat. If we mean make the edit, we
+    say so. If we want a review before anything changes, we say that, and we name who sees it. Literal reading spares
+    us surprises when we are precise, and when we are not, it does what we typed.
+  sources:
+  - claim: Current models follow instructions literally, so "can you suggest changes" gets suggestions, while "change
+      this function" gets changes
+    refs:
+    - prompt-template-seed
+    date: '2026-12-15'
+  cues:
+  - text: A developer pastes a function into the agent and asks,
+    beat: Left card appears with head pill Suggest; a function document and a bot appear in it
+  - text: can you suggest changes?
+    beat: The request tile Can you suggest changes? appears at the top of the card
+  - text: The agent returns a tidy list of suggestions,
+    beat: A result document with bullet bars slides out of the bot
+  - text: and the function stays exactly as it was.
+    beat: The function document gets a small label Unchanged
+  - text: The developer wanted the edit made.
+    beat: A yellow warning badge lands on the result
+  - text: Was the agent being difficult?
+    beat: A question mark circle appears over the left card
+  - text: It answered the question we put to it,
+    beat: A ring lights the request tile
+  - text: and a question about suggestions earns suggestions.
+    beat: The ring holds; the word suggest is underlined
+  - text: Current models follow instructions literally,
+    beat: A pill Literal following appears at the top centre
+  - text: so the verb we choose decides what we get.
+    beat: The verb in the request tile lights; the pill glows
+  - text: The second request says change this function.
+    beat: Right card appears with head pill Change; request tile Change this function.
+  - text: Now the agent returns the edited function,
+    beat: A result document with a green changed line slides out of the bot
+  - text: ready to paste back into the file.
+    beat: A green tick badge lands on the result
+  - text: Both requests were polite and reasonable.
+    beat: Both cards ring together
+  - text: The function was the same,
+    beat: Both function documents pulse
+  - text: the agent was the same, and one verb differed.
+    beat: The two verbs light under the cards
+  - text: An agent acts on what it reads,
+    beat: Both bots light
+  - text: so this matters more for agents than for chat.
+    beat: The bots hold lit
+  - text: If we mean make the edit, we say so.
+    beat: The right card rings
+  - text: If we want a review before anything changes,
+    beat: The left card rings
+  - text: we say that, and we name who sees it.
+    beat: A small person labelled Reviewer appears by the left card
+  - text: Literal reading spares us surprises when we are precise,
+    beat: Both cards ring
+  - text: and when we are not, it does what we typed.
+    beat: Everything holds lit
+- layout: process
+  title: Examples for the edges
+  tagline: Three worked reviews, checked before the change merges
+  idea: A code-review bot takes in three worked review documents one at a time, each marked as an edge case; its
+    pass rate is then compared before the change merges
+  labels:
+  - Three examples
+  - Edge cases
+  - Pass rate
+  - Merge
+  narration: 'Say a team''s code-review agent keeps missing one kind of problem, a function that works but ignores
+    what happens when the call fails. Instructions describe that habit, but a worked review shows it. So the team
+    adds three examples to the system prompt, each a real change paired with the review a senior colleague wrote.
+    Anthropic recommends three to five examples for best results. Which three? The edge cases, because the easy
+    ones already work: a change with no error handling, a clean change that needs no comment, and a change that
+    looks wrong but is correct. That last one matters, since an agent shown only problems learns to find problems
+    everywhere. Then the change meets a gate. The team runs the agent against its test set, the fixed cases it faces
+    every time, and compares the pass rate before and after. If the rate holds or rises, the change merges. Examples
+    also go stale. When the codebase moves and the examples stay put, they mislead the agent with full confidence,
+    so we review them whenever the standards change.'
+  sources:
+  - claim: Include 3 to 5 examples for best results (Anthropic)
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    date: '2026-12-15'
+  - claim: A code-review agent's prompt adds three worked review examples, and the eval pass rate is compared before
+      merging (an illustrative case)
+    refs:
+    - research-brief-claude
+    date: '2026-12-15'
+  - claim: Examples must be kept up to date; stale examples can mislead the agent
+    refs:
+    - research-brief-openai
+    date: '2026-12-15'
+  - claim: Supply diverse examples that cover edge cases
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    date: '2026-12-15'
+  cues:
+  - text: Say a team's code-review agent
+    beat: A bot labelled Review agent appears at the centre
+  - text: keeps missing one kind of problem,
+    beat: A yellow warning badge appears on the bot
+  - text: a function that works but ignores what happens when the call fails.
+    beat: A function document appears below the bot labelled Ignores failures
+  - text: Instructions describe that habit, but a worked review shows it.
+    beat: The function document fades; the bot's badge holds
+  - text: So the team adds three examples to the system prompt,
+    beat: Three dashed slots appear down the left with the pill Three examples
+  - text: each a real change paired with the review a senior colleague wrote.
+    beat: The slots fill with grey paired documents
+  - text: Anthropic recommends three to five examples for best results.
+    beat: A pill Three to five appears under the stack
+  - text: Which three?
+    beat: A question mark circle appears by the stack
+  - text: 'The edge cases, because the easy ones already work:'
+    beat: A pill Edge cases appears over the stack
+  - text: a change with no error handling, a clean change that needs no comment,
+    beat: The first two documents get tags No error handling and Clean change
+  - text: and a change that looks wrong but is correct.
+    beat: The third document gets the tag Looks wrong, is right
+  - text: That last one matters,
+    beat: A ring lights the third document
+  - text: since an agent shown only problems learns to find problems everywhere.
+    beat: A green tick lands on the third document
+  - text: Then the change meets a gate.
+    beat: Dotted paths from the three documents run to the bot
+  - text: The team runs the agent against its test set,
+    beat: A stack of small test documents appears at the right, labelled Test set
+  - text: the fixed cases it faces every time,
+    beat: The stack holds; a marker travels from the stack to the bot
+  - text: and compares the pass rate before and after.
+    beat: Two bars appear at the right, labelled Pass rate
+  - text: If the rate holds or rises, the change merges.
+    beat: A pill Merge lights with a green tick
+  - text: Examples also go stale.
+    beat: Yellow warning badges appear on the three example documents
+  - text: When the codebase moves and the examples stay put,
+    beat: The badges hold; the documents tint yellow
+  - text: they mislead the agent with full confidence,
+    beat: The bot's warning badge returns
+  - text: so we review them whenever the standards change.
+    beat: A dotted return path loops from the bot back to the example documents
+- layout: comparison
+  title: A role sets the voice
+  tagline: Tone moves with the role; accuracy needs its own check
+  idea: 'A bot wearing a role badge: a voice bar rises with the role while the accuracy bar stays flat, so a separate
+    fact check sits beside it'
+  labels:
+  - Voice
+  - Accuracy
+  - Role set
+  - Check facts separately
+  narration: Many teams open a prompt with a role, and it is a sound habit. Tell the shipment agent it is a veteran
+    freight coordinator, and the replies turn brisk and professional. Anthropic's guidance says that setting a role
+    in the system prompt focuses the model's behavior and tone, and that even a single sentence makes a difference.
+    So does the role also make the agent know more? A role sets tone and framing, and it does not raise factual
+    accuracy; in some tests it lowered it. A confident coordinator's voice can sound certain about a delivery date
+    the agent invented. So the date has to come from something checkable, the tracking tool, with a separate check
+    that the date in the reply matches the date the tool returned. How do we know the whole prompt reads clearly?
+    We show it to a colleague who knows little about the job and ask them to follow it. Anthropic calls this the
+    colleague test, and if that person would get lost, the model will too.
+  sources:
+  - claim: Setting a role in the system prompt focuses Claude's behavior and tone; even a single sentence makes
+      a difference
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    date: '2026-12-15'
+  - claim: A role helps set tone and framing; it does not raise factual accuracy, and in some tests it lowered it
+    refs:
+    - prompt-template-seed
+    date: '2026-12-15'
+  - claim: 'Write clear, direct instructions that pass the colleague test: if a colleague with minimal context would
+      be confused, the model will be too'
+    refs:
+    - research-brief-gemini
+    - prompt-template-seed
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    date: '2026-12-15'
+  cues:
+  - text: Many teams open a prompt with a role, and it is a sound habit.
+    beat: Left card appears with head pill Role set; a bot appears in it
+  - text: Tell the shipment agent it is a veteran freight coordinator,
+    beat: A role badge Freight coordinator lands on the bot
+  - text: and the replies turn brisk and professional.
+    beat: The Voice bar rises
+  - text: Anthropic's guidance says that setting a role in the system prompt
+    beat: The Voice bar holds high; its label appears
+  - text: focuses the model's behavior and tone,
+    beat: A ring lights the Voice bar
+  - text: and that even a single sentence makes a difference.
+    beat: The ring holds
+  - text: So does the role also make the agent know more?
+    beat: The Accuracy bar appears at its low baseline with a question mark
+  - text: A role sets tone and framing, and it does not raise factual accuracy;
+    beat: The Accuracy bar stays flat while a flat line is drawn across
+  - text: in some tests it lowered it.
+    beat: The Accuracy bar dips slightly; a yellow warning badge appears
+  - text: A confident coordinator's voice can sound certain
+    beat: The bot gets a speech tile with a date
+  - text: about a delivery date the agent invented.
+    beat: A yellow badge lands on the date
+  - text: So the date has to come from something checkable, the tracking tool,
+    beat: Right card appears with head pill Check facts separately; a tracking server appears
+  - text: with a separate check that the date in the reply
+    beat: A reply date tile appears
+  - text: matches the date the tool returned.
+    beat: The reply date and the tool date line up with a green tick
+  - text: How do we know the whole prompt reads clearly?
+    beat: Both cards fade out; a prompt document appears
+  - text: We show it to a colleague who knows little about the job
+    beat: A person labelled Colleague appears
+  - text: and ask them to follow it.
+    beat: An arrow runs from the prompt to the colleague
+  - text: Anthropic calls this the colleague test,
+    beat: A pill Colleague test appears
+  - text: and if that person would get lost, the model will too.
+    beat: A yellow question badge on the colleague, then a bot with the same badge appears
+- layout: number
+  title: A stable front costs less
+  tagline: Cached reads cost a tenth of fresh input
+  idea: The figure 90% counts up with a block of system prompt, tools and examples fixed at the front of a request;
+    cached reads shrink to a tenth of fresh input
+  labels:
+  - 90%
+  - Cached reads
+  - Fresh input
+  narration: A system prompt that works well also travels with every single call. Picture the shipment agent on
+    a busy day of customer messages, each one arriving behind the same role, rules, tool descriptions and examples.
+    Paying full price to reread an identical front section, again and again, adds up. Providers answer this with
+    prompt caching. When the front of a request matches the last one, the provider reads it from a cache, and on
+    Claude a cached read costs about a tenth of fresh input, a saving of ninety percent. Prices like these change
+    every few months, so the ratio is the part to remember. The saving depends on the front staying stable. Tool
+    definitions, the system prompt and the examples go first and stay the same, and the parts that change go last.
+    If someone edits the system prompt partway through a conversation, or adds a tool at the front, that invalidates
+    the cache, and the next call pays full price and runs slower. A lead sets that habit, and the bill shows it.
+  sources:
+  - claim: Cache reads cost a tenth of a fresh input token (about a 90 percent saving)
+    refs:
+    - prompt-template-seed
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/about-claude/pricing
+    date: '2026-12-15'
+    monitor: true
+    contradiction: 'Gemini brief: cached reads lower input cost by 90% to 97.5%, depending on the Claude tier'
+    side_taken: Used the tenth (ninety percent) figure, which holds at the low end of both readings
+  - claim: Keeping tool definitions, system prompt and examples unchanged at the front of each request enables prompt
+      caching
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/about-claude/pricing
+    date: '2026-12-15'
+    monitor: true
+  - claim: Mutating the system prompt or prepending tools mid-conversation invalidates the cache prefix and raises
+      latency and cost
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use
+    date: '2026-12-15'
+  cues:
+  - text: A system prompt that works well also travels with every single call.
+    beat: 'A request block appears at the left: the System prompt tile'
+  - text: Picture the shipment agent on a busy day of customer messages,
+    beat: A Customer message tile appears below the first tile; faint copies stack behind it
+  - text: each one arriving behind the same role, rules,
+    beat: A Tools tile slots in between
+  - text: tool descriptions and examples.
+    beat: An Examples tile slots in
+  - text: Paying full price to reread an identical front section,
+    beat: A long Fresh input bar grows at the right
+  - text: again and again, adds up.
+    beat: The bar holds full; its label Fresh input appears
+  - text: Providers answer this with prompt caching.
+    beat: A pill Prompt caching appears over the block
+  - text: When the front of a request matches the last one,
+    beat: A dotted outline rings the three front tiles
+  - text: the provider reads it from a cache,
+    beat: A dotted outline holds on the three front tiles; a cache label appears
+  - text: and on Claude a cached read costs about
+    beat: A short Cached reads bar grows under the long one
+  - text: a tenth of fresh input, a saving of ninety percent.
+    beat: The figure 90% counts up at the right
+  - text: Prices like these change every few months,
+    beat: The figure holds; the MONITOR caption stays visible
+  - text: so the ratio is the part to remember.
+    beat: A ring lights the two bars
+  - text: The saving depends on the front staying stable.
+    beat: A lock badge lands on the front tiles
+  - text: Tool definitions, the system prompt and the examples go first
+    beat: The three front tiles light in order
+  - text: and stay the same, and the parts that change go last.
+    beat: The Customer message tile at the end lights
+  - text: If someone edits the system prompt partway through a conversation,
+    beat: A yellow warning badge lands on the System prompt tile
+  - text: or adds a tool at the front,
+    beat: A new tile slides in above the stack with a yellow badge
+  - text: that invalidates the cache,
+    beat: The Cached reads bar grows to match Fresh input
+  - text: and the next call pays full price and runs slower.
+    beat: The figure 90% fades out; the bars hold equal
+  - text: A lead sets that habit, and the bill shows it.
+    beat: The bars hold; the picture rests
+- layout: process
+  title: When the prompt is the wrong fix
+  tagline: Each patch to the prompt breaks another case
+  idea: 'A loop of patching: an edge case is added to the prompt, a different test case turns red, another edge
+    case is added, and the loop keeps turning; a tile quotes Anthropic'
+  labels:
+  - Add edge case
+  - Another case breaks
+  - Whack-a-mole
+  - Anthropic
+  narration: 'The shipment agent fails a test when it promises a delivery date for a pallet held in customs. So
+    someone adds a line about customs to the system prompt. The agent now mentions customs in every reply, so that
+    test passes and a different one turns red. A second line fixes that one, and a third case breaks. After a dozen
+    rounds the prompt is long, and nobody remembers why the sixth line is there. Engineers who work on tests call
+    this whack-a-mole: stuffing every edge case into a sprawling system prompt causes regressions, where each fix
+    breaks another case. So when is more prompt the wrong fix? Anthropic''s own documentation says that not every
+    success criterion or failing test is best solved by prompt engineering. Choosing a different model may fix a
+    problem of speed or cost more easily, and a stubborn edge case may belong in a check that runs outside the prompt.
+    Before we write the next line, we ask whether a different fix would hold.'
+  sources:
+  - claim: Stuffing every edge case into a sprawling system prompt causes whack-a-mole regressions, where fixing
+      one edge case breaks another
+    refs:
+    - research-brief-gemini
+    url: https://hamel.dev/blog/posts/evals/index.html
+    date: '2026-12-15'
+  - claim: 'Anthropic: "Not every success criterion or failing eval is best solved by prompt engineering"; latency
+      and cost may be fixed more easily by choosing a different model'
+    refs:
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+    date: '2026-12-15'
+  cues:
+  - text: The shipment agent fails a test when it promises a delivery date
+    beat: A system prompt document appears; a test list appears with Customs date red
+  - text: for a pallet held in customs.
+    beat: The Customs date row holds red
+  - text: So someone adds a line about customs to the system prompt.
+    beat: A pill Add edge case appears; a new line bar joins the prompt document
+  - text: The agent now mentions customs in every reply,
+    beat: A dotted return arrow runs from the tests back to the prompt
+  - text: so that test passes and a different one turns red.
+    beat: Customs date turns green; Late pickup turns red
+  - text: A second line fixes that one, and a third case breaks.
+    beat: Another line joins the prompt; a pill Another case breaks lights; Damaged goods turns red
+  - text: After a dozen rounds the prompt is long,
+    beat: The prompt document grows long with many line bars
+  - text: and nobody remembers why the sixth line is there.
+    beat: Question marks fade onto the old lines
+  - text: 'Engineers who work on tests call this whack-a-mole:'
+    beat: A pill Whack-a-mole appears at the centre of the loop
+  - text: stuffing every edge case into a sprawling system prompt
+    beat: The loop arrows turn once
+  - text: causes regressions, where each fix breaks another case.
+    beat: The loop holds; the pill glows
+  - text: So when is more prompt the wrong fix?
+    beat: The whole patching picture fades out
+  - text: Anthropic's own documentation says that not every success criterion
+    beat: A tile appears with the pill Anthropic heading it
+  - text: or failing test is best solved by prompt engineering.
+    beat: The tile's quote text appears in full
+  - text: Choosing a different model may fix a problem of speed or cost
+    beat: 'A first option card appears: a small bot'
+  - text: more easily,
+    beat: The label Different model appears on it
+  - text: and a stubborn edge case may belong in a check
+    beat: 'A second option card appears: a check badge'
+  - text: that runs outside the prompt.
+    beat: The label Outside check appears on it
+  - text: Before we write the next line,
+    beat: A ring lights both option cards
+  - text: we ask whether a different fix would hold.
+    beat: The cards hold lit under the tile
+- layout: summary
+  title: What we established
+  tagline: Five points, in the order we met them
+  idea: The five points build one per line with the shipment agent's prompt as a small anchor, then all light
+  labels:
+  - Prompt contents
+  - Reasons
+  - Literal
+  - Examples and role
+  - One fix among several
+  bullets:
+  - System prompt carries role, rules, tools, stops
+  - Say what to do, with the reason
+  - Ask for exactly what we want
+  - Examples cover edges, role sets voice
+  - One fix among several, stable prompts cost less
+  narration: The single line we started with has grown into a fuller prompt with parts, and each part has a job.
+    The system prompt carries the role, the rules, the tool guidance and the stop rules. Each instruction says what
+    to do and gives its reason. We name the action we want, because the agent reads it literally. A few examples
+    cover the edges, and a role sets the voice without raising accuracy. A stable front keeps calls cheaper, and
+    a prompt is one fix among several. Before we ship any of it, we show the prompt to a colleague who knows little
+    about the job, and we listen to where they get lost. That prompt then needs a home where we can track every
+    change, which is where the template and the versioned file come in.
+  cues:
+  - text: The single line we started with
+    beat: The one-line prompt box shrinks to the left
+  - text: has grown into a fuller prompt with parts,
+    beat: The shipment prompt as a small anchor document appears at the left
+  - text: and each part has a job.
+    beat: The anchor document shows four small tinted bands
+  - text: The system prompt carries the role, the rules,
+    beat: 'Point one builds: System prompt carries role, rules, tools, stops'
+  - text: the tool guidance and the stop rules.
+    beat: Point one stays lit
+  - text: Each instruction says what to do and gives its reason.
+    beat: 'Point two builds: Say what to do, with the reason'
+  - text: We name the action we want, because the agent reads it literally.
+    beat: 'Point three builds: Ask for exactly what we want'
+  - text: A few examples cover the edges,
+    beat: 'Point four builds: Examples cover edges, role sets voice'
+  - text: and a role sets the voice without raising accuracy.
+    beat: Point four stays lit
+  - text: A stable front keeps calls cheaper,
+    beat: 'Point five builds: One fix among several, stable prompts cost less'
+  - text: and a prompt is one fix among several.
+    beat: Point five stays lit
+  - text: Before we ship any of it, we show the prompt to a colleague
+    beat: All five points light together
+  - text: who knows little about the job,
+    beat: The anchor document pulses
+  - text: and we listen to where they get lost.
+    beat: The anchor document gets a ring
+  - text: That prompt then needs a home where we can track every change,
+    beat: The ring holds; all points lit
+  - text: which is where the template and the versioned file come in.
+    beat: All five points and the anchor hold lit

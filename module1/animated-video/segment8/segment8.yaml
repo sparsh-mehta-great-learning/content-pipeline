@@ -1,0 +1,690 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 8
+title: Prompts as Code
+topic: "Prompt engineering for agents: prompts kept as versioned code, with task and goal, G/T C S, TCR and GCS"
+learning_outcomes:
+  - "Explain what an agent is, tell a one-off prompt from a prompt for long-running delegated work or a fixed workflow, and label each a task or a goal (LO2, task and goal taught here; supported by the course prompt template and both vendor briefs)"
+  - "Write a complete G/T C S prompt, add a stopping condition and a hand-back trigger for a goal, keep the system prompt as a versioned file that records why each change was made, and tell TCR from GCS (LO4; the framework terms are stated as practice, the versioning practice is supported by two briefs)"
+description: A prompt kept as a versioned file with its reasons recorded and every test case rerun, built from task and goal, G/T C S, TCR and GCS, using one shipment agent's prompt as the running example.
+voice_notes:
+  - Conversational pace, a host thinking aloud with the cohort. Plain sentences, no rush.
+  - '"G/T C S" is read "G T C S". "TCR" is read "T C R". "GCS" is read "G C S". "OpenAI" is read "open A I". "US" and "UK" are read as letters. The file name "prompts/shipment_agent.md" is read "prompts slash shipment agent dot M D".'
+  - Numbers in words ("five hundred", "thirty percent", "forty files"). The date is read "the thirtieth of November, twenty twenty-six". Version labels are read "version three".
+pronounce:
+  "G/T C S": "G T C S"
+  "TCR": "T C R"
+  "GCS": "G C S"
+  "OpenAI": "open A I"
+  "OpenAI's": "open A I's"
+  "US": "U S"
+  "UK": "U K"
+  "prompts/shipment_agent.md": "prompts slash shipment agent dot M D"
+slides:
+  - layout: cover
+    title: Prompts as Code
+    tagline: One Friday fix, three red cases on Monday
+    idea: A prompt document gains one new line on Friday and the complaint clears; on Monday three test cases beside it turn red and the question "What changed?" lands
+    labels: ["Friday's edit", "Monday's red cases", "What changed?"]
+    narration: >
+      Suppose an operations lead's shipment agent keeps telling customers that late parcels are on time.
+      On Friday afternoon she opens the agent's prompt, adds one short line telling it to quote the courier's own delay notice,
+      and the complaint clears. She goes home pleased. On Monday the team runs its saved test cases, the fixed set of
+      requests that every change has to pass, and three of them fail. Nothing else changed over the weekend,
+      so the Friday line is the suspect. But is it the cause? Nobody can say, because someone edited the prompt in place and last week's wording is gone. Practitioners call this pattern whack-a-mole, where fixing one case breaks another without warning, and it is most common in a sprawling prompt with an edge case stuffed in for every complaint. We have all
+      made a change like hers. The cure is a record of what changed and why, kept beside the prompt itself. So what does
+      that record look like, and where do we keep it?
+    cues:
+      - text: "Suppose an operations lead's shipment agent keeps telling"
+        beat: "The shipment prompt document appears"
+      - text: "customers that late parcels are on time."
+        beat: "Grey text lines fill in the document"
+      - text: "On Friday afternoon she opens the agent's prompt,"
+        beat: "The Friday's edit pill appears above the document"
+      - text: "adds one short line telling it"
+        beat: "A blue new line slides into the document"
+      - text: "to quote the courier's own delay notice, and the complaint clears."
+        beat: "A green tick lands on the document corner"
+      - text: "She goes home pleased."
+        beat: "The tick pulses once"
+      - text: "On Monday the team runs its saved test cases,"
+        beat: "The Monday's red cases pill appears on the right"
+      - text: "the fixed set of requests that every change has to pass,"
+        beat: "Three case tiles appear one by one"
+      - text: "and three of them fail."
+        beat: "Each case tile gets a red outline and a stop badge"
+      - text: "Nothing else changed over the weekend,"
+        beat: "The new blue line gets a yellow outline"
+      - text: "so the Friday line is the suspect."
+        beat: "A warning badge lands on the blue line"
+      - text: "But is it the cause?"
+        beat: "A navy question circle appears between document and cases"
+      - text: "Nobody can say, because someone edited the prompt in place"
+        beat: "The older document lines start to fade"
+      - text: "and last week's wording is gone."
+        beat: "The older lines fade to blank"
+      - text: "Practitioners call this pattern whack-a-mole,"
+        beat: "The three red cases bob up and down in turn"
+      - text: "where fixing one case breaks another without warning,"
+        beat: "One case turns blue as another turns red"
+      - text: "and it is most common in a sprawling prompt"
+        beat: "Two more highlighted lines are stuffed into the document"
+      - text: "with an edge case stuffed in for every complaint."
+        beat: "The stuffed lines pulse"
+      - text: "We have all made a change like hers."
+        beat: "The whole picture fades out"
+      - text: "The cure is a record of what changed and why,"
+        beat: "The large label What changed? appears"
+      - text: "kept beside the prompt itself."
+        beat: "The smaller label and why? appears under it"
+      - text: "So what does that record look like, and where do we keep it?"
+        beat: "A record document appears under the question"
+    sources:
+      - claim: "Stuffing every edge case into a sprawling system prompt causes whack-a-mole regressions, where fixing one edge case quietly breaks another"
+        refs: [research-brief-gemini]
+        url: https://hamel.dev/blog/posts/evals/index.html
+        date: 2026-12-15
+      - claim: "An unversioned prompt edited in place makes regressions impossible to trace"
+        refs: [research-brief-claude]
+        url: https://developers.openai.com/api/docs/guides/prompt-engineering
+        date: 2026-12-15
+      - claim: "The operations lead and her shipment agent are an illustrative case to picture, not a reported event"
+        refs: [prompt-template-seed]
+  - layout: agenda
+    title: What this segment covers
+    tagline: Five questions, in the order we would need them
+    idea: Five numbered chips appear one per spoken item; the first shows two term pills, the third shows two term pills
+    labels: ["Define task and goal", "Build from G/T C S", "Tell TCR from GCS", "Versioned file", "Rerun every case"]
+    bullets:
+      - Define task and goal, sort work
+      - Build from G/T C S
+      - Tell TCR from GCS
+      - Versioned file records why
+      - Rerun every case
+    narration: >
+      That Friday fix raises five questions, and we take them in the order we would need to answer them. First we define
+      task and goal, and sort any piece of work with one question. Then we build a prompt from its three blocks, which we
+      call G/T C S. Next we tell two shorthand forms apart, TCR and GCS, one for each kind of work.
+      After that we keep the prompt in a versioned file that records the reason for each change. And last we rerun every
+      test case after every change, which is the step that would have caught Monday's failures on Friday.
+    cues:
+      - text: "That Friday fix raises five questions,"
+        beat: "A dotted spine appears down the left"
+      - text: "and we take them in the order we would need to answer them."
+        beat: "Five numbered circles appear one after another"
+      - text: "First we define task and goal,"
+        beat: "The first chip text appears"
+      - text: "and sort any piece of work with one question."
+        beat: "Two term pills, task and goal, appear beside it"
+      - text: "Then we build a prompt from its three blocks, which we call G/T C S."
+        beat: "The second chip text and the G/T C S pill appear"
+      - text: "Next we tell two shorthand forms apart, TCR and GCS,"
+        beat: "The third chip text and the TCR and GCS pills appear"
+      - text: "one for each kind of work."
+        beat: "The two term pills light up"
+      - text: "After that we keep the prompt in a versioned file"
+        beat: "The fourth chip text appears"
+      - text: "that records the reason for each change."
+        beat: "A small file document appears beside the chip"
+      - text: "And last we rerun every test case after every change,"
+        beat: "The fifth chip text appears"
+      - text: "which is the step that would have caught Monday's failures on Friday."
+        beat: "A green tick appears on the fifth chip"
+  - layout: comparison
+    title: Task against goal
+    tagline: A known output, or an outcome with an open route
+    idea: Two cards face each other, Task with the expense example and Goal with the cost-overrun example; the goal card also lights a stop sign and a hand-back arrow
+    labels: ["Task", "Goal", "Known output", "Needs a stop"]
+    narration: >
+      Consider two requests that land on the same finance desk in one week. The first says to convert the expense export
+      into one summary line per cost centre. We know what the answer looks like, we could write the steps, and we'd
+      recognise a finished one at a glance. That is what we call a task: a bounded piece of work with a known output.
+      The work itself is the boundary, so the prompt states the output exactly and needs no stopping rule. The second
+      request says to find out why operating costs came in above plan, using only the finance folder. Which files come first, what counts as a driver, and when is the evidence enough? Nobody has written any of that down, and the agent will
+      search, read and act along the way. We call this a goal, an outcome we want reached where the route is open. A goal
+      needs two additions that a task never does. A stopping condition tells the agent when it is finished or out of
+      budget. A hand-back trigger names the judgement calls we keep for ourselves.
+    cues:
+      - text: "Consider two requests that land on the same finance desk in one week."
+        beat: "Two empty cards appear facing each other"
+      - text: "The first says to convert the expense export"
+        beat: "The expense request text appears in the left card"
+      - text: "into one summary line per cost centre."
+        beat: "The request text completes"
+      - text: "We know what the answer looks like, we could write the steps,"
+        beat: "Three small numbered step circles appear in the left card"
+      - text: "and we'd recognise a finished one at a glance."
+        beat: "A green tick appears on the left card"
+      - text: "That is what we call a task:"
+        beat: "The Task heading pill appears on the left card"
+      - text: "a bounded piece of work with a known output."
+        beat: "The Known output tag with a document icon appears"
+      - text: "The work itself is the boundary,"
+        beat: "A solid blue outline closes around the left card content"
+      - text: "so the prompt states the output exactly and needs no stopping rule."
+        beat: "The outline holds; the left card stays lit"
+      - text: "The second request says to find out"
+        beat: "The cost request text appears in the right card"
+      - text: "why operating costs came in above plan,"
+        beat: "The request text continues"
+      - text: "using only the finance folder."
+        beat: "The request text completes"
+      - text: "Which files come first,"
+        beat: "A question circle appears in the right card"
+      - text: "what counts as a driver,"
+        beat: "A second question circle appears"
+      - text: "and when is the evidence enough?"
+        beat: "A third question circle appears"
+      - text: "Nobody has written any of that down,"
+        beat: "The question circles dim; a dotted open route draws in"
+      - text: "and the agent will search, read and act along the way."
+        beat: "A small bot travels the dotted route"
+      - text: "We call this a goal,"
+        beat: "The Goal heading pill appears on the right card"
+      - text: "an outcome we want reached where the route is open."
+        beat: "The right card outline lights"
+      - text: "A goal needs two additions that a task never does."
+        beat: "Two empty slots appear at the foot of the right card"
+      - text: "A stopping condition tells the agent"
+        beat: "A red stop badge fills the first slot"
+      - text: "when it is finished or out of budget."
+        beat: "The Needs a stop label appears; the badge pulses"
+      - text: "A hand-back trigger names the judgement calls we keep for ourselves."
+        beat: "A hand-back arrow fills the second slot with its label"
+    sources:
+      - claim: "A task is a bounded piece of work with a known output; a goal is an outcome where the route is open and needs a stopping condition and a hand-back trigger (finance examples)"
+        refs: [prompt-template-seed]
+  - layout: process
+    title: One question sorts the work
+    tagline: Could we write the steps ourselves?
+    idea: Three work items travel to a gate carrying the tile "Could we write the steps ourselves?"; the email rewrite and ticket routing pass to the task side, the courier review passes to the goal side
+    labels: ["Write the steps?", "Rewrite email", "Route tickets", "Courier performance", "Task", "Goal"]
+    narration: >
+      So how do we sort the next request without arguing about it? One question settles most cases: could we write the
+      steps ourselves, and would we want the agent to follow them? If the answer is yes, it is a task. Rewriting a launch
+      email to fit a word limit passes that test, and so does routing support tickets by a rule we already know. Now take
+      a review of the courier's on-time performance for last quarter. Which late shipments matter, and how should we group them by cause? The steps depend on what the agent finds in the shipment log, so we couldn't write them in
+      advance. The answer is no, which makes it a goal, and a goal needs a stop line before we send it. In everyday
+      terms, a one-off prompt in a chat is usually a task, and long-running delegated work toward an outcome is usually a
+      goal. The question does the sorting,
+      and it also tells us how much to write: an exact output for a task, and an outcome with a stop and a hand-back for
+      a goal.
+    cues:
+      - text: "So how do we sort the next request without arguing about it?"
+        beat: "The gate tile with the one question appears over a dotted gate"
+      - text: "One question settles most cases: could we write the steps ourselves,"
+        beat: "The tile glows"
+      - text: "and would we want the agent to follow them?"
+        beat: "The tile glows stronger"
+      - text: "If the answer is yes, it is a task."
+        beat: "The Task zone and its dotted route appear"
+      - text: "Rewriting a launch email to fit a word limit passes that test,"
+        beat: "The Rewrite email item flies through the gate to the Task zone"
+      - text: "and so does routing support tickets by a rule we already know."
+        beat: "The Route tickets item flies to the Task zone"
+      - text: "Now take a review of the courier's on-time performance"
+        beat: "The Courier performance item appears at the start"
+      - text: "for last quarter."
+        beat: "The item holds at the gate"
+      - text: "Which late shipments matter, and how should we group them by cause?"
+        beat: "A question circle appears on the item"
+      - text: "The steps depend on what the agent finds in the shipment log,"
+        beat: "A shipment log document appears under the item"
+      - text: "so we couldn't write them in advance."
+        beat: "The question circle pulses"
+      - text: "The answer is no, which makes it a goal,"
+        beat: "The Goal zone appears and the item flies into it"
+      - text: "and a goal needs a stop line before we send it."
+        beat: "A red stop badge appears on the item"
+      - text: "In everyday terms, a one-off prompt in a chat is usually a task,"
+        beat: "The caption One-off prompt appears in the Task zone"
+      - text: "and long-running delegated work toward an outcome is usually a goal."
+        beat: "The caption Delegated work appears in the Goal zone"
+      - text: "The question does the sorting, and it also tells us how much to write:"
+        beat: "The gate tile glows again"
+      - text: "an exact output for a task,"
+        beat: "The caption Exact output appears under the Task zone"
+      - text: "and an outcome with a stop and a hand-back for a goal."
+        beat: "The caption Stop and hand-back appears under the Goal zone"
+    sources:
+      - claim: "One question sorts the work: could we write the steps ourselves, and would we want the AI to follow them; marketing email rewrite and operations courier review as examples"
+        refs: [prompt-template-seed]
+      - claim: "A one-off prompt is usually a task, and long-running delegated work toward an outcome is usually a goal"
+        refs: [research-brief-claude]
+  - layout: excerpt
+    title: Three blocks in every prompt
+    tagline: Goal or task, context, success criteria
+    idea: A prompt panel for the shipment agent of about twelve lines in three blocks; each block gets one callout with its reason as the voice reaches it
+    labels: ["Goal or task", "Context", "Success criteria"]
+    narration: >
+      With the work sorted, what does the prompt itself contain? For the shipment agent, the first block says what the
+      agent should accomplish, in one or two sentences, since models respond best to clear, direct instructions. For a
+      goal, the stop and the hand-back sit in this block too. The second block gives the context, and it usually takes the
+      most room. Models generalise from the reason behind an instruction, so we name the audience, say what happens with
+      the result, and list the exact files to rely on and nothing else. The third block holds the success criteria, five
+      to seven lines, most important first, each one answerable yes or no in under a minute. Writing them forces us to
+      decide what a good result looks like before we send the prompt, and most people skip that step. The same list later
+      becomes the sheet we grade the output against. Every prompt we write from here has these three blocks in this
+      order. We call the template G/T C S, for goal or task, context and success criteria.
+    cues:
+      - text: "With the work sorted, what does the prompt itself contain?"
+        beat: "The prompt document frame appears with its file bar"
+      - text: "For the shipment agent,"
+        beat: "The frame holds; the shipment label appears"
+      - text: "the first block says what the agent should accomplish,"
+        beat: "The goal heading and its sentence appear; the first callout appears"
+      - text: "in one or two sentences,"
+        beat: "The first block is highlighted"
+      - text: "since models respond best to clear, direct instructions."
+        beat: "The first callout subtext appears"
+      - text: "For a goal, the stop and the hand-back sit in this block too."
+        beat: "The stop and hand-back lines appear in the first block"
+      - text: "The second block gives the context,"
+        beat: "The context heading appears and the second callout appears"
+      - text: "and it usually takes the most room."
+        beat: "The second block is highlighted"
+      - text: "Models generalise from the reason behind an instruction,"
+        beat: "The first context line appears"
+      - text: "so we name the audience, say what happens with the result,"
+        beat: "The second callout subtext appears"
+      - text: "and list the exact files to rely on and nothing else."
+        beat: "The second context line appears"
+      - text: "The third block holds the success criteria, five to seven lines,"
+        beat: "The criteria heading appears and the third callout appears"
+      - text: "most important first, each one answerable yes or no in under a minute."
+        beat: "Criteria lines one to three appear in turn"
+      - text: "Writing them forces us to decide what a good result looks like"
+        beat: "The third block is highlighted"
+      - text: "before we send the prompt, and most people skip that step."
+        beat: "Criteria lines four and five appear"
+      - text: "The same list later becomes the sheet we grade the output against."
+        beat: "Green ticks appear beside the criteria"
+      - text: "Every prompt we write from here has these three blocks in this order."
+        beat: "All three blocks and callouts light together"
+      - text: "We call the template G/T C S, for goal or task,"
+        beat: "The G/T C S pill appears"
+      - text: "context and success criteria."
+        beat: "The pill pulses over the three callouts"
+    sources:
+      - claim: "Every prompt has three blocks in this order (goal or task, context, success criteria); success criteria are five to seven yes-or-no lines; models respond best to clear, direct instructions and to the reason behind each instruction"
+        refs: [prompt-template-seed]
+      - claim: "The shipment agent prompt (500 most recent shipments, vendor review) is built from the operations goal example"
+        refs: [prompt-template-seed]
+  - layout: comparison
+    title: TCR against GCS
+    tagline: One names the output, the other adds a stop and a hand-back
+    idea: Two cards face each other; TCR states the output exactly and stops there; GCS states the outcome, then the stop, then the hand-back, with a general instruction in place of a hand-written plan
+    labels: ["TCR", "GCS", "Task form", "Goal form"]
+    narration: >
+      Remember the two kinds of work, task and goal? Each gets its own shorthand for the same three blocks. For task-oriented work we use
+      TCR. It states the output exactly and stops there, since current models follow instructions literally. A request
+      that says can you suggest changes gets suggestions, while change this function gets changes, so we say which we want.
+      For true goal-oriented agentic work we use GCS. It states the outcome, then the stopping condition, then the
+      hand-back trigger. And here a general instruction usually beats a hand-written plan. Why would that be? The route a
+      model finds often turns out better than the one we would have prescribed, and a fixed plan can't anticipate what the
+      agent meets along the way. Picture a plan that says open the first file, then the second: one locked file derails
+      every step after it. So for a goal we describe what must be true at the end and let the agent choose the route. A
+      task prompt carries no stop line, and a goal prompt carries three parts. That is the whole difference between the
+      two forms.
+    cues:
+      - text: "Remember the two kinds of work, task and goal?"
+        beat: "Two empty cards appear facing each other"
+      - text: "Each gets its own shorthand for the same three blocks."
+        beat: "The captions Task form and Goal form appear"
+      - text: "For task-oriented work we use TCR."
+        beat: "The TCR heading pill appears on the left card"
+      - text: "It states the output exactly and stops there,"
+        beat: "An Exact output tile appears"
+      - text: "since current models follow instructions literally."
+        beat: "A thin end bar closes under the tile"
+      - text: "A request that says can you suggest changes gets suggestions,"
+        beat: "The first example row appears"
+      - text: "while change this function gets changes, so we say which we want."
+        beat: "The second example row appears"
+      - text: "For true goal-oriented agentic work we use GCS."
+        beat: "The GCS heading pill appears on the right card"
+      - text: "It states the outcome, then the stopping condition,"
+        beat: "The Outcome and Stop tiles appear"
+      - text: "then the hand-back trigger."
+        beat: "The Hand back tile appears"
+      - text: "And here a general instruction usually beats a hand-written plan."
+        beat: "The General instruction tile and a faded Step plan tile appear"
+      - text: "Why would that be?"
+        beat: "A question circle appears"
+      - text: "The route a model finds often turns out better"
+        beat: "The General instruction tile lights"
+      - text: "than the one we would have prescribed,"
+        beat: "The Step plan tile dims further"
+      - text: "and a fixed plan can't anticipate what the agent meets along the way."
+        beat: "A warning badge lands on the Step plan tile"
+      - text: "Picture a plan that says open the first file, then the second:"
+        beat: "The Step plan tile shows two small file steps"
+      - text: "one locked file derails every step after it."
+        beat: "A red stop badge lands on the Step plan tile"
+      - text: "So for a goal we describe what must be true at the end"
+        beat: "A green tick lands on the General instruction tile"
+      - text: "and let the agent choose the route."
+        beat: "The General instruction tile holds lit"
+      - text: "A task prompt carries no stop line,"
+        beat: "An empty stop slot is marked on the left card"
+      - text: "and a goal prompt carries three parts."
+        beat: "The three goal tiles light together"
+      - text: "That is the whole difference between the two forms."
+        beat: "Both cards light and a thin line joins them"
+    sources:
+      - claim: "When you write a task, state the output and leave nothing to inference; current models follow instructions literally; for a goal a general instruction usually beats a hand-written step-by-step plan"
+        refs: [prompt-template-seed]
+      - claim: "TCR is the shorthand for task-oriented work and GCS for true goal-oriented agentic work (letters not expanded)"
+        refs: [research-brief-claude, research-brief-gemini]
+  - layout: excerpt
+    title: The stop and the hand-back
+    tagline: Two lines a goal needs, each restated as a check
+    idea: Two prompt lines in a panel, the stopping condition and the hand-back trigger, each then copied below as a yes-or-no success line
+    labels: ["Stopping condition", "Hand-back trigger", "Restated as checks"]
+    narration: >
+      Let's write the two extra lines for the shipment goal. The first is a stopping condition: process the five hundred
+      most recent shipments, then stop and report how many remain. Without it, on a large log, the agent may run until the budget does. The second is a hand-back trigger. A marketing agent gets this one: stop and ask before recommending a cut of more than thirty percent
+      to any single campaign. Which actions deserve a trigger? Reversible, local actions can run to completion. Actions
+      that are hard to undo, touch shared systems or are visible to others should wait for us. But a stop written once is
+      a hope. So we copy each line into the success criteria as a yes or no check: did the agent stop at five hundred, and
+      did it ask before any cut above thirty percent? And when a prompt carries more than five to seven
+      hard constraints, we split it into two prompts. The first reasons in free text, and the second applies the format and carries any actions, since rigid structure imposed mid-reasoning degrades the reasoning.
+    cues:
+      - text: "Let's write the two extra lines for the shipment goal."
+        beat: "The prompt excerpt frame appears"
+      - text: "The first is a stopping condition:"
+        beat: "The Stopping condition tag appears"
+      - text: "process the five hundred most recent shipments,"
+        beat: "The first prompt line appears"
+      - text: "then stop and report how many remain."
+        beat: "The stop phrase is underlined"
+      - text: "Without it, on a large log, the agent may run until the budget does."
+        beat: "The underline pulses"
+      - text: "The second is a hand-back trigger."
+        beat: "The Hand-back trigger tag appears"
+      - text: "A marketing agent gets this one:"
+        beat: "A Marketing agent chip appears"
+      - text: "stop and ask before recommending a cut of more than thirty percent"
+        beat: "The second prompt line appears"
+      - text: "to any single campaign."
+        beat: "The thirty percent phrase is underlined"
+      - text: "Which actions deserve a trigger?"
+        beat: "Two empty chips appear in the lower area"
+      - text: "Reversible, local actions can run to completion."
+        beat: "The Reversible, local chip fills with a green tick and Runs on"
+      - text: "Actions that are hard to undo,"
+        beat: "The Hard to undo chip appears with a red stop badge"
+      - text: "touch shared systems or are visible to others should wait for us."
+        beat: "The Waits for us tag appears"
+      - text: "But a stop written once is a hope."
+        beat: "The chips fade out and the Restated as checks pill appears"
+      - text: "So we copy each line into the success criteria as a yes or no check:"
+        beat: "An arrow runs from the first prompt line to a check line"
+      - text: "did the agent stop at five hundred,"
+        beat: "The first check line appears with an empty box"
+      - text: "and did it ask before any cut above thirty percent?"
+        beat: "The second check line appears with an empty box"
+      - text: "And when a prompt carries more than five to seven hard constraints,"
+        beat: "Everything fades out and a stuffed document appears labelled Too many rules"
+      - text: "we split it into two prompts."
+        beat: "The document splits in two"
+      - text: "The first reasons in free text,"
+        beat: "The first new document appears with its label"
+      - text: "and the second applies the format and carries any actions,"
+        beat: "The second new document appears with its label"
+      - text: "since rigid structure imposed mid-reasoning degrades the reasoning."
+        beat: "An arrow joins the two documents in order"
+    sources:
+      - claim: "Process the 500 most recent shipments, then stop and report how many remain (operations goal example); stop and ask before recommending a cut of more than 30% to any single campaign (marketing goal example)"
+        refs: [prompt-template-seed]
+      - claim: "Reversible, local actions can run to completion; hard-to-undo, shared or visible actions wait for confirmation; restate the stopping condition as a check"
+        refs: [prompt-template-seed]
+      - claim: "When a prompt carries more than five to seven hard constraints, split it into two prompts (first reasons in free text, second applies format and carries actions)"
+        refs: [prompt-template-seed]
+  - layout: excerpt
+    title: A versioned prompt file
+    tagline: Version three, and the reason it exists
+    idea: The file prompts/shipment_agent.md at version 3 in a panel, then its change-log line; a rerun of all cases ends with two fixed and none broken
+    labels: ["Version 3", "Change log", "Why recorded", "Two fixed", "None broken"]
+    narration: >
+      Let's replay Friday with the prompt kept as a file. The shipment agent's standing instructions live in a text file in
+      the team's repository, prompts/shipment_agent.md, under version control. That is what we call a versioned prompt
+      file: the prompt saved as a file where every change stays on record, dated and reversible, with the reason written beside it.
+      Now the lead's Friday line goes in as version three, and its change-log entry says to hand back any customer legal threat, since two test cases failed. The reason takes one line to write, and it is the line Monday's reader needs.
+      Then the team reruns every test case, the two that failed and all the rest. Two cases now pass and none breaks, so version three ships. Had one broken, the file would show what to undo. Picture the same habit in HR. A
+      benefits-policy agent mixes up US and UK parental leave rules. The HR lead adds a clarifying rule and two contrast
+      examples, logs the ticket in the commit message, and reruns the policy cases to confirm the US answers still pass.
+    cues:
+      - text: "Let's replay Friday with the prompt kept as a file."
+        beat: "The file document frame appears"
+      - text: "The shipment agent's standing instructions live in a text file"
+        beat: "Grey prompt lines fill in the file"
+      - text: "in the team's repository, prompts/shipment_agent.md,"
+        beat: "The file name appears in the file header"
+      - text: "under version control."
+        beat: "The Version control tag appears under the file"
+      - text: "That is what we call a versioned prompt file:"
+        beat: "The Versioned prompt file pill appears over the file"
+      - text: "the prompt saved as a file where every change stays on record,"
+        beat: "The Version 3 pill appears in the header"
+      - text: "dated and reversible,"
+        beat: "The pill pulses"
+      - text: "with the reason written beside it."
+        beat: "The empty Change log card appears"
+      - text: "Now the lead's Friday line goes in as version three,"
+        beat: "A new blue line appears in the file"
+      - text: "and its change-log entry says to hand back any customer legal threat,"
+        beat: "The change-log line appears in the log card"
+      - text: "since two test cases failed."
+        beat: "The Why line appears and two red case squares appear"
+      - text: "The reason takes one line to write,"
+        beat: "The Why recorded tag lights the Why line"
+      - text: "and it is the line Monday's reader needs."
+        beat: "The log card pulses"
+      - text: "Then the team reruns every test case,"
+        beat: "The six case squares appear in a row"
+      - text: "the two that failed and all the rest."
+        beat: "Four of the squares are green, two red"
+      - text: "Two cases now pass and none breaks, so version three ships."
+        beat: "The two red squares turn green; Two fixed and None broken appear"
+      - text: "Had one broken, the file would show what to undo."
+        beat: "The log card and the version pill pulse"
+      - text: "Picture the same habit in HR."
+        beat: "Everything fades out and the Benefits agent document appears"
+      - text: "A benefits-policy agent mixes up US and UK parental leave rules."
+        beat: "A warning tile Leave rules mixed appears"
+      - text: "The HR lead adds a clarifying rule and two contrast examples,"
+        beat: "The Version 2.1 log card appears"
+      - text: "logs the ticket in the commit message,"
+        beat: "The Ticket logged tag appears on the log card"
+      - text: "and reruns the policy cases to confirm the US answers still pass."
+        beat: "A green tick tile US cases pass appears"
+    sources:
+      - claim: "prompts/support_agent.md at v3 adds \"hand back any legal threat\", and the changelog line records why two eval cases failed (adapted to the shipment agent)"
+        refs: [research-brief-claude]
+      - claim: "HR benefits-policy agent in prompts/benefits_agent_v2.md; HR lead adds a clarifying rule and two contrast examples in v2.1, logs the ticket in the commit message, reruns the policy test cases (illustrative case)"
+        refs: [research-brief-gemini]
+        url: https://developers.openai.com/api/docs/guides/prompting
+        date: 2026-12-15
+  - layout: process
+    title: Prompts as application code
+    tagline: Edit, record why, rerun, review and release
+    idea: A prompt file travels a four-stop loop and a marker circles once; a tile quotes OpenAI; a MONITOR caption notes the hosted prompt shutdown
+    labels: ["Edit the file", "Record why", "Rerun the cases", "Review and release"]
+    narration: >
+      The same habit has a name in OpenAI's prompting guide, which says to treat prompts as application code. It tells teams
+      to keep every production prompt in versioned modules and to ship and roll back edits the way they ship any other
+      change, with history, review, release tags and automated tests. So the loop for our prompt file has four stops. We
+      edit the file, record why, rerun the test cases, and only then does someone review the change and release it. Who
+      decides at that last stop? The lead does, and a prompt change that skips review is a code change that skipped review.
+      One more piece of hygiene belongs in the loop. OpenAI recommends pinning production applications to specific model
+      snapshots, because even different snapshots of models within the same family could produce different results. So a
+      model upgrade is a prompt change, and it earns the same rerun. This is also where the hosted option ended. OpenAI's
+      reusable hosted prompt objects shut down on the thirtieth of November, twenty twenty-six, and its migration guide
+      moves teams to versioned prompts in their own application code.
+    cues:
+      - text: "The same habit has a name in OpenAI's prompting guide,"
+        beat: "A prompt file document appears at the start of the path"
+      - text: "which says to treat prompts as application code."
+        beat: "The OpenAI quote tile appears"
+      - text: "It tells teams to keep every production prompt in versioned modules"
+        beat: "The dotted route draws across"
+      - text: "and to ship and roll back edits the way they ship any other change,"
+        beat: "The dotted return path draws underneath"
+      - text: "with history, review, release tags and automated tests."
+        beat: "The quote tile pulses"
+      - text: "So the loop for our prompt file has four stops."
+        beat: "The four stop pills appear one after another"
+      - text: "We edit the file, record why, rerun the test cases,"
+        beat: "The file travels through the first three stops"
+      - text: "and only then does someone review the change and release it."
+        beat: "The file reaches the fourth stop"
+      - text: "Who decides at that last stop?"
+        beat: "A person icon appears above the fourth stop"
+      - text: "The lead does, and a prompt change"
+        beat: "The label Lead decides appears"
+      - text: "that skips review is a code change that skipped review."
+        beat: "The fourth stop glows"
+      - text: "One more piece of hygiene belongs in the loop."
+        beat: "The marker circles the loop once"
+      - text: "OpenAI recommends pinning production applications"
+        beat: "The Pinned snapshot chip appears under the third stop"
+      - text: "to specific model snapshots, because even different snapshots"
+        beat: "A second chip, Other snapshot, appears beside it"
+      - text: "of models within the same family could produce different results."
+        beat: "A warning badge lands between the two chips"
+      - text: "So a model upgrade is a prompt change, and it earns the same rerun."
+        beat: "A dotted arrow runs from the chips to the third stop, which glows"
+      - text: "This is also where the hosted option ended."
+        beat: "The chips fade out and the Hosted prompts chip appears"
+      - text: "OpenAI's reusable hosted prompt objects shut down"
+        beat: "A red stop badge lands on the Hosted prompts chip"
+      - text: "on the thirtieth of November, twenty twenty-six,"
+        beat: "The MONITOR caption lights"
+      - text: "and its migration guide moves teams"
+        beat: "An arrow starts from the Hosted prompts chip"
+      - text: "to versioned prompts in their own application code."
+        beat: "The arrow reaches the In your repository document"
+    sources:
+      - claim: "OpenAI's prompting guide - Treat prompts as application code; keep production prompts in code-managed versioned modules with git history, pull-request reviews, release tags, feature flags and automated evals"
+        refs: [research-brief-gemini]
+        url: https://developers.openai.com/api/docs/guides/prompting
+        date: 2026-12-15
+      - claim: "OpenAI recommends pinning production applications to specific model snapshots; even different snapshots of models within the same family could produce different results"
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://developers.openai.com/api/docs/guides/prompt-engineering
+        date: 2026-12-15
+      - claim: "OpenAI hosted prompt objects and the /v1/prompts endpoint shut down on 30 November 2026; the migration guide moves teams to versioned prompts in application code"
+        refs: [research-brief-claude]
+        url: https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object
+        date: 2026-12-15
+        monitor: true
+  - layout: comparison
+    title: When a task becomes a goal
+    tagline: The same words, more input, a new need for a stop
+    idea: A task card with known steps slides along a line toward the goal card as the input grows to forty files; when it needs a stopping condition it lands on the goal side and lights a stop sign
+    labels: ["Task", "Goal", "Forty files", "Needs a stop?"]
+    narration: >
+      Everything so far assumed a clean split, and real work is less tidy. Take a task like summarising one courier report,
+      with a known output and no stop line. Now keep the words and hand the agent forty files. Does the prompt still
+      describe a task? The words are the same, but we can no longer check every result by eye, so the work has grown into
+      a goal and now needs a stopping condition. The same shift happens when the agent has to act on outside systems, such
+      as posting or sending, because a mistake then leaves our desk. So a task grows into a goal when the input outruns what
+      we can check by eye. The reverse also happens. A goal with one obvious route is a task with extra ceremony. The
+      distinction does one job well, which is telling us whether to write a stop and a hand-back, and it makes a poor
+      filing system for every prompt we own. So we ask the question again whenever the input grows, and a new version of the
+      file is the natural place to record the answer.
+    cues:
+      - text: "Everything so far assumed a clean split, and real work is less tidy."
+        beat: "The track with Task and Goal ends appears"
+      - text: "Take a task like summarising one courier report,"
+        beat: "The task token and a single document appear at the Task end"
+      - text: "with a known output and no stop line."
+        beat: "A green tick lands on the token"
+      - text: "Now keep the words and hand the agent forty files."
+        beat: "The stack of documents grows and the Forty files label appears"
+      - text: "Does the prompt still describe a task?"
+        beat: "A question circle appears over the track"
+      - text: "The words are the same,"
+        beat: "The threshold line labelled Past our checks appears"
+      - text: "but we can no longer check every result by eye,"
+        beat: "The token slides toward the threshold"
+      - text: "so the work has grown into a goal and now needs a stopping condition."
+        beat: "The token lands at the Goal end with a stop badge and Needs a stop?"
+      - text: "The same shift happens when the agent has to act on outside systems,"
+        beat: "The Outside systems chip appears at the Goal end"
+      - text: "such as posting or sending, because a mistake then leaves our desk."
+        beat: "A warning badge lands on the chip"
+      - text: "So a task grows into a goal"
+        beat: "The threshold line pulses"
+      - text: "when the input outruns what we can check by eye."
+        beat: "The stack and the token both light"
+      - text: "The reverse also happens."
+        beat: "A second token, One obvious route, appears at the Goal end"
+      - text: "A goal with one obvious route is a task with extra ceremony."
+        beat: "The second token slides to the Task end"
+      - text: "The distinction does one job well,"
+        beat: "Both tokens fade out"
+      - text: "which is telling us whether to write a stop and a hand-back,"
+        beat: "The Write a stop label appears at the threshold"
+      - text: "and it makes a poor filing system for every prompt we own."
+        beat: "The label dims to a grey caption"
+      - text: "So we ask the question again whenever the input grows,"
+        beat: "A loop arrow circles the threshold"
+      - text: "and a new version of the file is the natural place"
+        beat: "A New version document appears"
+      - text: "to record the answer."
+        beat: "The document pulses"
+    sources:
+      - claim: "Goal versus task is a spectrum; a task that requires reading forty files behaves like a goal; a task grows into a goal when the input outruns what you can check by eye or the AI must act on external systems"
+        refs: [prompt-template-seed]
+  - layout: summary
+    title: What we established
+    tagline: Five points, in the order we met them
+    idea: The five points build one per line with the prompt file as a small anchor, then all light
+    labels: ["Task or goal", "Three blocks", "TCR and GCS", "Versioned file", "Task becomes goal"]
+    bullets:
+      - Task has steps, goal needs stop and hand-back
+      - Instruction first, reasons second, checks last
+      - TCR names output, GCS adds stop, hand-back
+      - Versioned file, reason recorded, every case rerun
+      - A task past our checks becomes a goal
+    narration: >
+      So where have we got to with the shipment prompt? A task has steps we could write and a known output, and a goal needs a stop and a hand-back.
+      Every prompt puts the instruction first, the reasons second and the checks last. TCR names the output exactly, and
+      GCS adds the stop and the hand-back. The prompt lives in a versioned file that records the reason for each change, and every test case runs again after every edit. A task that outgrows our checks becomes a goal. All of that reduces to
+      one habit: write the reason next to the change before saving it, since the person puzzling over the prompt on
+      Monday is often the person who wrote it on Friday. Which leaves the question of which model should read the prompt once it is in good order.
+    cues:
+      - text: "So where have we got to with the shipment prompt?"
+        beat: "The prompt file anchor appears"
+      - text: "A task has steps we could write and a known output,"
+        beat: "The first summary tile appears"
+      - text: "and a goal needs a stop and a hand-back."
+        beat: "The first tile lights"
+      - text: "Every prompt puts the instruction first,"
+        beat: "The second summary tile appears"
+      - text: "the reasons second and the checks last."
+        beat: "The second tile lights"
+      - text: "TCR names the output exactly, and GCS adds the stop and the hand-back."
+        beat: "The third summary tile appears"
+      - text: "The prompt lives in a versioned file"
+        beat: "The fourth summary tile appears"
+      - text: "that records the reason for each change,"
+        beat: "The fourth tile lights"
+      - text: "and every test case runs again after every edit."
+        beat: "The anchor shows a rerun tick"
+      - text: "A task that outgrows our checks becomes a goal."
+        beat: "The fifth summary tile appears"
+      - text: "All of that reduces to one habit:"
+        beat: "All five tiles stay lit"
+      - text: "write the reason next to the change before saving it,"
+        beat: "A Why line appears beside the anchor"
+      - text: "since the person puzzling over the prompt on Monday is often"
+        beat: "The Why line holds"
+      - text: "the person who wrote it on Friday."
+        beat: "The anchor and the Why line pulse"
+      - text: "Which leaves the question of which model should read"
+        beat: "A model chip appears"
+      - text: "the prompt once it is in good order."
+        beat: "A dotted arrow runs from the anchor to the model chip"

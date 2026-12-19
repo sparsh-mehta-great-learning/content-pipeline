@@ -1,0 +1,35 @@
+points:
+- head: Three exits
+  body: Every run ends as done, given up or handed back to a person.
+- head: Code confirms done
+  body: The model signals done, and our code checks before we believe it.
+- head: Hard to undo waits
+  body: Work we can undo runs on, and anything hard to undo waits.
+- head: A stop we can check
+  body: Each stop is a line we can test, with the count of what remains.
+known: The courier review
+unknown: Any delegated task
+cues:
+- text: Every agent run ends as done, given up or handed back.
+  show: p1
+- text: Done starts as the model's signal, and our code confirms it.
+  show: p2
+- text: Work we can undo runs to the end, and anything hard to undo waits.
+  show: p3
+- text: We write each stop as a line we can check,
+  show: p4
+- text: such as stopped after five hundred shipments.
+- text: The courier review was our test case,
+  show: known
+- text: and any task we delegate has the same three exits.
+  show: unknown
+- text: We can walk away now and still know how the run ends.
+  show: output
+module: Foundations and Prompting for Agents
+segment: 6
+video_title: Knowing When to Stop
+pronounce:
+  OWASP: oh wasp
+  SDK: S D K
+  API: A P I
+  ASI: A S I

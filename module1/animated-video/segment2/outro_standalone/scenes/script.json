@@ -1,0 +1,86 @@
+{
+  "title": "Foundations and Prompting for Agents: Defining a Tool: outro",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 2,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Defining a Tool",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A tool reaches the model as a name, a description and a schema.",
+          "dur": 5.8,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "The description says when to use it, and when to leave it alone.",
+          "dur": 5.8,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "The schema lists the fields, so nothing gets invented.",
+          "dur": 4.1,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "And each tool says what it reads, what it does and what it keeps,",
+          "dur": 6.2,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "so a wrong call stays small.",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "That was the order lookup,",
+          "dur": 2.4,
+          "beat": "The known card (The order lookup) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and every other tool we define gets the same treatment.",
+          "dur": 4.5,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any tool we define"
+        },
+        {
+          "id": "outroc8",
+          "text": "A colleague can now read our tool aloud and know when to call it.",
+          "dur": 6.2,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "JSON": "jay son",
+    "poka-yoke": "poe kah yoke ay",
+    "SWE-bench": "swee bench",
+    "get_order": "get order",
+    "draft_customer_email": "draft customer email",
+    "lookup_policy": "lookup policy",
+    "github_list_prs": "git hub list P Rs",
+    "slack_send_message": "slack send message",
+    "github_pr": "git hub P R",
+    "additionalProperties": "additional properties",
+    "order_id": "order I D",
+    "ORD-": "O R D",
+    "Anthropic's": "Anthropic's"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

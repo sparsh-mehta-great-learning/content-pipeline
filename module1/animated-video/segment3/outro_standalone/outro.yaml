@@ -1,0 +1,34 @@
+points:
+- head: Every call gets a result
+  body: Even a failed call returns a result that carries the call's ID.
+- head: Errors say what to do
+  body: An error message tells the model which step to try instead.
+- head: No empty successes
+  body: An empty result after a timeout is a false answer.
+- head: Cap every retry
+  body: Retries stop at a limit, and text from outside stays data.
+known: The order timeout
+unknown: Any tool that fails
+cues:
+- text: Every tool call gets a result, even when the tool itself fails.
+  show: p1
+- text: An error message says what the model should do instead,
+  show: p2
+- text: and an empty reply after a timeout is a false answer,
+  show: p3
+- text: one the agent will repeat to a customer.
+- text: Retries get a limit, and text from outside stays inside as data.
+  show: p4
+- text: The order system's timeout was our example,
+  show: known
+- text: yet any tool that can fail follows these rules.
+  show: unknown
+- text: Next time a tool breaks, the agent says so and knows what to try.
+  show: output
+module: Foundations and Prompting for Agents
+segment: 3
+video_title: When Tools Fail
+pronounce:
+  OWASP: oh wasp
+  AT-AT: A T A T
+  ID: I D

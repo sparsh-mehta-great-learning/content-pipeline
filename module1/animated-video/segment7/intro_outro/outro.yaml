@@ -1,0 +1,29 @@
+# Outro for Segment 7, Instructions and Examples. Rules: module-animator/references/intro-outro.md
+# module, segment and video_title come from the segment spec. Voice and pronunciation: the segment's own.
+points:
+- head: What the prompt holds
+  body: Role, rules, tool guidance and stop rules all live there.
+- head: Give the reason
+  body: Each instruction says what to do and why it matters.
+- head: Examples cover the edges
+  body: A few examples show the cases the rules leave unclear.
+- head: Test it on a colleague
+  body: Someone new to the job reads it, and we note where they get lost.
+known: The pallet agent
+unknown: Any agent prompt
+cues:
+- text: A system prompt holds the role, rules, tool guidance and stop rules.
+  show: p1
+- text: Each instruction gives its reason, and the agent reads it literally.
+  show: p2
+- text: A few examples cover the edges the rules miss.
+  show: p3
+- text: Before shipping, a colleague new to the job reads it,
+  show: p4
+- text: and wherever they get lost, the agent will too.
+- text: We built this out from one line for the pallet agent,
+  show: known
+- text: and it holds for any prompt an agent reads.
+  show: unknown
+- text: The agent's replies now come out the way we meant them.
+  show: output

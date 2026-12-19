@@ -1,0 +1,1134 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 1
+title: The Agent Loop
+motif: loop
+topic: 'The agent loop in code: reason; call a tool; read the result; decide the next step; stop'
+description: 'Why a fluent answer can be invented, what a chat, a fixed workflow and an agent are, when an
+
+  agent pays for itself, and one run of the loop traced and read in code.
+
+  '
+learning_outcomes:
+- 'Explain to a colleague why a fluent AI answer can still be wrong (supported by all three briefs)
+
+  '
+- 'Explain what an agent is, tell a one-off prompt from a fixed workflow and from delegated work,
+
+  and label each a task or a goal (supported; memory treated as an augmentation of the model in
+
+  the Claude brief)
+
+  '
+- 'Trace one run of the agent loop in code: reason, call a tool, read the result, decide the next
+
+  step, stop (supported by all three briefs)
+
+  '
+voice_notes:
+- Conversational pace, a host thinking aloud. Plain sentences, no rush.
+- '"Kalai" is read "kah lie", "Yao" is read "yow", "ReAct" is read "ree act", "HotpotQA" is read
+
+  "hot pot Q A", "SKU" is read "skew", "LLM" is read "L L M", "ICLR" is read "I C L R".
+
+  "Anthropic", "Willison" and "Georgia Tech" are plain English.
+
+  '
+- 'Order numbers are read digit by digit ("order eight eight one two"). Percentages in words
+
+  ("fifty-six percent"). Dates as "September twenty twenty-five".
+
+  '
+pronounce:
+  Kalai: kah lie
+  Yao: yow
+  ReAct: ree act
+  HotpotQA: hot pot Q A
+  SKU: skew
+  LLM: L L M
+  ICLR: I C L R
+  OpenAI: Open A I
+  SQL: sequel
+  API: A P I
+  SDK: S D K
+  Wikipedia: Wikipedia
+slides:
+- layout: cover
+  title: The Agent Loop
+  tagline: A confident answer about a rule nobody wrote
+  idea: 'A chat bubble asks the travel policy limit for a client dinner; a fluent reply arrives with a
+
+    clause number; the clause number gets a red outline because the policy has no such clause; then
+
+    the question about looking things up
+
+    '
+  labels:
+  - Travel policy
+  - Clause number
+  - No such clause
+  narration: >
+    Consider a finance lead who asks a chat assistant what the travel policy allows for a client
+
+    dinner. The reply arrives in a second, fluent and confident: up to one hundred and fifty dollars
+
+    a head, under clause four point three. It even names the clause. So she pastes the figure into
+
+    an expense note and sends it on. Then a colleague opens the policy to check, and there is no
+
+    clause four point three. The model made the limit up, and nothing in the wording gave it away. A
+
+    confident tone and a made-up fact arrived together, and the tone was all she could see. That
+
+    should worry anyone who plans to hand real work to a model. If a model can write a convincing
+
+    answer about a rule it never read, what happens when it can go and look the rule up, and what
+
+    does that cost us? That is the question this segment answers, by following one concrete run of a
+
+    model that looks things up, from the first question to the last answer.
+  cues:
+  - text: Consider a finance lead who asks a chat assistant
+    beat: A person icon appears with the label Finance lead
+  - text: what the travel policy allows for a client dinner.
+    beat: A question bubble from the person appears; the pill Travel policy appears above it
+  - text: 'The reply arrives in a second, fluent and confident:'
+    beat: A bot appears and a reply bubble opens beside it
+  - text: up to one hundred and fifty dollars a head,
+    beat: 'The first line of the reply appears: Up to $150 a head'
+  - text: under clause four point three.
+    beat: A chip Clause 4.3 appears in the reply
+  - text: It even names the clause.
+    beat: The chip lights blue and the label Clause number appears
+  - text: So she pastes the figure into an expense note and sends it on.
+    beat: An expense note appears and a small figure tile travels to it
+  - text: Then a colleague opens the policy to check,
+    beat: The policy document appears with clauses 4.1, 4.2, 4.4 and 4.5
+  - text: and there is no clause four point three.
+    beat: A dashed empty slot appears between 4.2 and 4.4
+  - text: The model made the limit up, and nothing in the wording gave it away.
+    beat: >
+      A red outline lands on the clause chip, a red stop badge appears and the label No such clause
+
+      appears
+  - text: A confident tone and a made-up fact arrived together,
+    beat: The reply bubble takes a soft blue glow beside the red outline
+  - text: and the tone was all she could see.
+    beat: The glow brightens and the red outline pulses once
+  - text: That should worry anyone who plans to hand real work to a model.
+    beat: A yellow warning badge appears on the expense note
+  - text: If a model can write a convincing answer about a rule it never read,
+    beat: The first picture fades out completely; a single bot fades in
+  - text: what happens when it can go and look the rule up,
+    beat: A server appears, a dotted path draws to it, and the question text fades in at the top
+  - text: and what does that cost us?
+    beat: A pill What it costs appears beside the path
+  - text: That is the question this segment answers,
+    beat: The question text and the pill stay lit; the path glows
+  - text: by following one concrete run of a model that looks things up,
+    beat: A marker travels along the path from the bot to the server
+  - text: from the first question to the last answer.
+    beat: The marker returns and a result document appears beside the bot
+  sources:
+  - claim: 'Illustrative case of a fluent answer with an invented clause (the clause number and the one
+
+      hundred and fifty dollar limit are made up for the case)
+
+      '
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    - research-brief-openai
+    url: https://openai.com/index/why-language-models-hallucinate/
+    date: 2026-12-15
+- layout: agenda
+  title: What this segment covers
+  tagline: Five parts, in the order the questions arise
+  idea: 'Five numbered chips appear one per voice line; the definitions chip carries the segment''s terms
+
+    as small pills
+
+    '
+  labels:
+  - Definitions
+  - Fluent answers
+  - Tool vocabulary
+  - One run
+  - Code and failures
+  bullets:
+  - Define chat, fixed workflow, agent, memory
+  - Why fluent answers fail, and when agents pay
+  - Tool call, tool result, messages list
+  - Follow one run from reason to stop
+  - Read the loop in code, see failures
+  narration: >
+    That one question breaks into five parts, and we will take them in the order a careful reader
+
+    would ask them. First we define a chat, a fixed workflow and an agent, along with the word
+
+    memory, since the rest depends on them. Then we look at why a fluent answer can go wrong, and
+
+    when it pays to give a model tools to check. After that come three more terms: the tool call,
+
+    the tool result and the messages list. With those in hand we follow one run from first thought
+
+    to stop, read the same loop as code, and end with how loops fail in new ways.
+  cues:
+  - text: That one question breaks into five parts,
+    beat: Five numbered chips appear, empty, one under another
+  - text: and we will take them in the order a careful reader would ask them.
+    beat: A thin line joins the five numbers
+  - text: First we define a chat, a fixed workflow and an agent,
+    beat: Chip 1 text appears; the pills Chat, Fixed workflow and Agent appear under it
+  - text: along with the word memory, since the rest depends on them.
+    beat: The pill Memory appears and the four pills glow once
+  - text: Then we look at why a fluent answer can go wrong,
+    beat: Chip 2 text appears
+  - text: and when it pays to give a model tools to check.
+    beat: Chip 2 stays lit and its number pulses
+  - text: 'After that come three more terms:'
+    beat: Chip 3 text appears
+  - text: the tool call, the tool result and the messages list.
+    beat: Three pills appear under chip 3
+  - text: With those in hand we follow one run from first thought to stop,
+    beat: Chip 4 text appears
+  - text: read the same loop as code,
+    beat: Chip 5 text appears
+  - text: and end with how loops fail in new ways.
+    beat: All five chips light together
+- layout: list
+  title: Where the module is heading
+  tagline: Six outcomes, and this segment opens the first two
+  idea: 'The module''s six outcomes appear as short lines, one per voice line, with a small bot anchor
+
+    beside the list
+
+    '
+  labels:
+  - Explain agents
+  - Trace one run
+  - Specify tools
+  - Wrap in limits
+  - Write prompts
+  - Test on cases
+  bullets:
+  - Explain agents and why fluent answers fail
+  - Trace one run of the agent loop
+  - Specify tools and outputs a script can check
+  - Wrap an agent in a harness with limits
+  - Write prompts, choose model settings
+  - Test on twenty saved cases, fix failures
+  narration: >
+    Before the detail, it helps to see where the whole module is heading, since each part builds on
+
+    the one before. We start with what an agent is and why a fluent answer can be wrong, then we
+
+    trace one run of the loop. After that we specify tools and outputs that a script can check, and
+
+    wrap an agent in limits on steps and cost. Prompts that state a goal and when to stop come next,
+
+    along with model settings. We finish by testing on twenty saved cases, so fixing a failure means
+
+    changing the right thing.
+  cues:
+  - text: Before the detail, it helps to see where the whole module is heading,
+    beat: A small bot appears beside an empty list frame
+  - text: since each part builds on the one before.
+    beat: A thin line draws down the list frame
+  - text: We start with what an agent is and why a fluent answer can be wrong,
+    beat: List line 1 appears and is marked as this segment's
+  - text: then we trace one run of the loop.
+    beat: List line 2 appears and is marked as this segment's
+  - text: After that we specify tools and outputs that a script can check,
+    beat: List line 3 appears
+  - text: and wrap an agent in limits on steps and cost.
+    beat: List line 4 appears
+  - text: Prompts that state a goal and when to stop come next,
+    beat: List line 5 appears
+  - text: along with model settings.
+    beat: List line 5 lights
+  - text: We finish by testing on twenty saved cases,
+    beat: List line 6 appears
+  - text: so fixing a failure means changing the right thing.
+    beat: All six lines stay lit; the first two keep their marker
+  sources:
+  - claim: 'The module has six outcomes, the last being a test set of at least twenty cases run before
+
+      adding features
+
+      '
+    refs:
+    - module-inputs
+- layout: definition
+  title: Chat, workflow, agent
+  tagline: Three ways to use a model, and the memory an agent carries
+  idea: 'Three pills build in turn, each with its own example object (a person and one reply for chat;
+
+    three boxes on a track for a fixed workflow; a bot closing a loop arrow around a doc for an
+
+    agent and its memory); a tile shows Simon Willison''s line, attributed
+
+    '
+  labels:
+  - Chat
+  - Fixed workflow
+  - Agent
+  - Memory
+  narration: >
+    Before any of that, we need names for three ways of using a model, and a support team meets all
+
+    three in a day. Someone pastes notes into a chat assistant and asks for an apology email. One
+
+    prompt goes in, one reply comes out, and the person judges the result. We call that chat. Next,
+
+    a script asks a model to label each ticket billing, shipping or technical, then sends it down a
+
+    track to a queue. Code decides every step; the model fills a slot. That is a fixed workflow.
+
+    Then a customer asks for a refund. Nobody can write those steps in advance, since the model must
+
+    look up the order, check the policy and decide, so we hand it a goal and let it choose its next
+
+    move. That is an agent, and it carries memory, the notes of what it has asked so far. In
+
+    engineering, a script that summarises every code change is a fixed workflow, and fixing a
+
+    failing test is an agent's job. The software developer Simon Willison wrote that an LLM agent
+
+    runs tools in a loop to achieve a goal.
+  cues:
+  - text: Before any of that, we need names for three ways of using a model,
+    beat: Three faint slots appear for the three examples
+  - text: and a support team meets all three in a day.
+    beat: A small pill Support team appears above the slots
+  - text: Someone pastes notes into a chat assistant
+    beat: A person and a bot appear in the first slot
+  - text: and asks for an apology email.
+    beat: A prompt document travels from the person to the bot
+  - text: One prompt goes in, one reply comes out,
+    beat: A reply document travels back to the person
+  - text: and the person judges the result.
+    beat: A green tick appears by the person
+  - text: We call that chat.
+    beat: The pill Chat appears under the first example
+  - text: Next, a script asks a model to label each ticket
+    beat: Three boxes on a track appear in the second slot with a Code tag above
+  - text: billing, shipping or technical,
+    beat: The middle box lights as the model slot
+  - text: then sends it down a track to a queue.
+    beat: A marker travels the track through the three boxes
+  - text: Code decides every step; the model fills a slot.
+    beat: The Code tag lights; the middle box pulses
+  - text: That is a fixed workflow.
+    beat: The pill Fixed workflow appears under the second example
+  - text: Then a customer asks for a refund.
+    beat: A request document appears in the third slot
+  - text: Nobody can write those steps in advance,
+    beat: A bot appears beside the request
+  - text: since the model must look up the order,
+    beat: The bot reaches out with a dotted line to the order lookup
+  - text: check the policy and decide,
+    beat: A second dotted line reaches out to the policy
+  - text: so we hand it a goal and let it choose its next move.
+    beat: A loop arrow closes around the bot and a doc, and a marker circles once
+  - text: That is an agent,
+    beat: The pill Agent appears under the third example
+  - text: and it carries memory,
+    beat: The doc inside the loop glows and the pill Memory appears
+  - text: the notes of what it has asked so far.
+    beat: The doc gains two lines of notes
+  - text: In engineering, a script that summarises every code change
+    beat: The caption Summarise every change appears under the second example
+  - text: is a fixed workflow, and fixing a failing test is an agent's job.
+    beat: The caption Fix a failing test appears under the third example
+  - text: The software developer Simon Willison wrote that
+    beat: The quote tile frame appears with the speaker's name
+  - text: an LLM agent runs tools in a loop
+    beat: The first half of the quote appears
+  - text: to achieve a goal.
+    beat: The quote completes and the agent example glows
+  sources:
+  - claim: 'Anthropic separates workflows (predefined code paths) from agents (the model directs its own
+
+      tool use); chat is one prompt and one answer
+
+      '
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: 'Support example (apology email as chat, ticket routing as a fixed workflow, refund request as an
+
+      agent) and engineering contrast (CI diff summary as a fixed workflow, fixing a failing test as
+
+      an agent)
+
+      '
+    refs:
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: 'Software developer Simon Willison wrote in September 2025 "An LLM agent runs tools in a loop to
+
+      achieve a goal."
+
+      '
+    refs:
+    - research-brief-gemini
+    url: https://simonwillison.net/2025/Sep/18/agents/
+    date: 2026-12-15
+  - claim: 'Memory is part of the definition of an agent in the course outcomes; the Claude brief lists
+
+      memory as an augmentation of the model, not a strict part of the definition
+
+      '
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    - research-brief-openai
+    contradiction: 'Claude brief, scope note, "Present memory as an augmentation of the model, not a strict part of
+
+      the definition of an agent."
+
+      '
+    side_taken: 'narration states memory as what the agent carries (the record so far), matching the course
+
+      outcome and the other two briefs
+
+      '
+- layout: comparison
+  title: Why fluent answers go wrong
+  tagline: Likeliest words, or an answer read from a server
+  idea: 'Two cards face each other; a bot writes the likeliest words and a fact seen once has no pattern
+
+    to learn; a bot asks a server, reads what comes back and answers from it
+
+    '
+  labels:
+  - Likeliest words
+  - Seen once
+  - Ask a tool
+  - Ground truth
+  narration: >
+    Back to the travel policy, because an invented clause has a cause, and researchers at OpenAI and
+
+    Georgia Tech spelled it out in September twenty twenty-five. A model learns to write the
+
+    likeliest next words. For common facts, the likeliest words are true ones. But some facts appear
+
+    once, such as one person's birthday, and a single sighting leaves no pattern to learn. Adam
+
+    Kalai, one of the OpenAI researchers behind the paper, gives the arithmetic: if twenty percent
+
+    of birthday facts appear once in training, the model should get at least twenty percent of them
+
+    wrong. Testing adds a second push. Grading that counts only accuracy scores an honest "I don't
+
+    know" the same zero as a wrong answer, like an exam with no penalty for guessing, so the model
+
+    learns to guess. OpenAI says this is avoidable, since a model can abstain when it is uncertain.
+
+    Would a better prompt fix it? A prompt cannot add a pattern the model never saw. So we give the
+
+    model something to ask, since an agent needs ground truth from its environment, such as a tool
+
+    result, at each step.
+  cues:
+  - text: Back to the travel policy, because an invented clause has a cause,
+    beat: Two empty cards appear facing each other
+  - text: and researchers at OpenAI and Georgia Tech spelled it out
+    beat: A paper tag appears above the cards
+  - text: in September twenty twenty-five.
+    beat: The paper tag shows its date
+  - text: A model learns to write the likeliest next words.
+    beat: 'In the first card: a bot appears and three word chips; the pill Likeliest words appears'
+  - text: For common facts, the likeliest words are true ones.
+    beat: Green ticks appear on the word chips
+  - text: But some facts appear once, such as one person's birthday,
+    beat: A Birthday chip appears with the label Seen once
+  - text: and a single sighting leaves no pattern to learn.
+    beat: A yellow question mark appears on the chip
+  - text: Adam Kalai, one of the OpenAI researchers behind the paper,
+    beat: The paper tag lights
+  - text: 'gives the arithmetic: if twenty percent of birthday facts'
+    beat: An empty bar track appears beside the chip
+  - text: appear once in training, the model should get
+    beat: The bar fills toward twenty percent
+  - text: at least twenty percent of them wrong.
+    beat: The bar stops at 20% with its value
+  - text: Testing adds a second push.
+    beat: Two small tiles I don't know and Wrong answer appear
+  - text: Grading that counts only accuracy scores an honest
+    beat: The tile I don't know lights
+  - text: '"I don''t know" the same zero as a wrong answer,'
+    beat: A pill 0 appears on each tile
+  - text: like an exam with no penalty for guessing,
+    beat: A small Guess tag appears on the bot
+  - text: so the model learns to guess.
+    beat: The guess tag pulses
+  - text: OpenAI says this is avoidable,
+    beat: An Abstain tag appears beside the tiles
+  - text: since a model can abstain when it is uncertain.
+    beat: The tag lights green
+  - text: Would a better prompt fix it?
+    beat: A prompt tile appears and moves toward the birthday chip
+  - text: A prompt cannot add a pattern the model never saw.
+    beat: The prompt tile stops short and a red stop badge appears
+  - text: So we give the model something to ask,
+    beat: >
+      In the second card: a bot and a server appear with a dotted path; the pill Ask a tool appears
+  - text: since an agent needs ground truth from its environment,
+    beat: A request marker travels to the server and a result document returns
+  - text: such as a tool result, at each step.
+    beat: The label Ground truth appears; both cards light and a thin line joins them
+  sources:
+  - claim: 'Kalai, Nachum and co-authors (OpenAI and Georgia Tech), "Why Language Models Hallucinate", 4
+
+      September 2025
+
+      '
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://arxiv.org/pdf/2509.04664v1
+    date: 2025-09-04
+  - claim: 'If 20% of birthday facts appear exactly once in pretraining data, base models are expected to
+
+      hallucinate on at least 20% of birthday facts
+
+      '
+    refs:
+    - research-brief-claude
+    url: https://arxiv.org/pdf/2509.04664v1
+    date: 2025-09-04
+  - claim: 'Accuracy-only evaluations score "I don''t know" the same as a wrong answer, rewarding confident
+
+      guessing
+
+      '
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://openai.com/index/why-language-models-hallucinate/
+    date: 2026-12-15
+  - claim: 'OpenAI states hallucinations are not inevitable "because language models can abstain when
+
+      uncertain"
+
+      '
+    refs:
+    - research-brief-claude
+    url: https://openai.com/index/why-language-models-hallucinate/
+    date: 2026-12-15
+  - claim: 'During execution the agent needs "ground truth" from the environment at each step, such as tool
+
+      results or code output
+
+      '
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+- layout: process
+  title: When an agent is worth it
+  tagline: Each rung adds cost and latency
+  idea: 'Three rungs of a ladder light in turn, single call then fixed workflow then agent, with a cost
+
+    bar growing at each rung; the footer reads the climb rule
+
+    '
+  labels:
+  - Single call
+  - Fixed workflow
+  - Agent
+  - Cost and latency
+  narration: >
+    Looking things up fixes one problem and adds a bill, so the next question is when the extra
+
+    machinery pays for itself. Picture a lead choosing between three designs. A single call costs a
+
+    fraction of a cent, answers in seconds and has little that can go wrong, though it cannot read
+
+    anything live. A fixed workflow adds predictability: bounded delay and controlled spend for work
+
+    that repeats, at the price of upkeep whenever new edge cases appear. An agent handles the messy,
+
+    open work where fixed rules break down. Anthropic says agentic systems trade latency and cost
+
+    for better task performance, and warns of higher costs and the potential for compounding errors.
+
+    So its advice is to start simple, since tuning a call with retrieval and examples is usually
+
+    enough. The common mistake goes the other way: a team wraps a plain workflow in an agent loop
+
+    and gets more delay, less predictability and a larger token bill, with no gain in accuracy. So
+
+    we climb a rung only when the one below fails a test.
+  cues:
+  - text: Looking things up fixes one problem and adds a bill,
+    beat: Three empty steps of a staircase and an empty cost bar appear
+  - text: so the next question is when the extra machinery pays for itself.
+    beat: The cost bar pulses once
+  - text: Picture a lead choosing between three designs.
+    beat: A person appears beside the staircase
+  - text: A single call costs a fraction of a cent, answers in seconds
+    beat: Step 1 lights with the label Single call; the cost bar rises a little
+  - text: and has little that can go wrong, though it cannot read anything live.
+    beat: A small tag No live data appears on step 1
+  - text: 'A fixed workflow adds predictability:'
+    beat: Step 2 lights with the label Fixed workflow
+  - text: bounded delay and controlled spend for work that repeats,
+    beat: The cost bar rises to its second level
+  - text: at the price of upkeep whenever new edge cases appear.
+    beat: A small Upkeep tag appears on step 2
+  - text: An agent handles the messy, open work where fixed rules break down.
+    beat: Step 3 lights with the label Agent; the cost bar rises
+  - text: Anthropic says agentic systems trade latency and cost
+    beat: The label Cost and latency appears on the bar
+  - text: for better task performance,
+    beat: The bar reaches full height
+  - text: and warns of higher costs and the potential for compounding errors.
+    beat: A yellow warning badge appears on step 3
+  - text: So its advice is to start simple,
+    beat: Step 1 glows and a Start marker appears on it
+  - text: since tuning a call with retrieval and examples is usually enough.
+    beat: Step 1 keeps its glow
+  - text: 'The common mistake goes the other way:'
+    beat: A marker leaves the base and jumps toward step 3
+  - text: a team wraps a plain workflow in an agent loop
+    beat: The marker lands on step 3 and a red stop badge appears
+  - text: and gets more delay, less predictability and a larger token bill,
+    beat: The cost bar pulses and rises
+  - text: with no gain in accuracy.
+    beat: A flat tag Same accuracy appears
+  - text: So we climb a rung only when the one below fails a test.
+    beat: The sentence about climbing a rung fades in under the staircase
+  sources:
+  - claim: 'Agentic systems trade latency and cost for better task performance; agents add higher costs and
+
+      the potential for compounding errors; optimising single calls with retrieval and in-context
+
+      examples is usually enough
+
+      '
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: 'Single-turn prompts cost fractions of a cent and run in seconds; fixed workflows give
+
+      predictability, bounded latency and controlled token spend at the cost of upkeep
+
+      '
+    refs:
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: 'Wrapping a plain workflow in an agent loop adds latency, unpredictability and token burn without
+
+      improving accuracy
+
+      '
+    refs:
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+- layout: process
+  title: Who does what in the loop
+  tagline: The model asks, our code acts, the messages list remembers
+  idea: 'A bot, a server and a doc sit in a triangle; a marker carries a tool call from the bot to the
+
+    code that runs the tool, the tool result returns along the dotted path, and the doc (the
+
+    messages list) gains a line on each trip
+
+    '
+  labels:
+  - Model
+  - Our code
+  - Messages list
+  - Tool call
+  - Tool result
+  narration: >
+    Once a model may look things up, somebody has to do the looking, and that somebody is ordinary
+
+    code. The model never runs anything itself. Say a support lead asks where order eight eight one
+
+    two is. The model replies with a request, which we call a tool call: it names a lookup and the
+
+    order number to use. Our code reads that request and runs the lookup against the order system,
+
+    and packages whatever comes back as a tool result. That result goes to the model as the next
+
+    message. So where does the model keep all this? In the messages list, a plain list that holds
+
+    the question, every request and every result, in order. Each trip adds a line to it, and the
+
+    whole list travels with every call, since the model keeps nothing between calls. That makes the
+
+    list the agent's memory. If an office picture helps, the model is a remote analyst, our code is
+
+    the clerk with access to the systems, and the list is the paper trail between them.
+  cues:
+  - text: Once a model may look things up, somebody has to do the looking,
+    beat: A bot labelled Model, a server and an empty doc labelled Messages list appear
+  - text: and that somebody is ordinary code.
+    beat: The server lights and takes the label Our code
+  - text: The model never runs anything itself.
+    beat: Two dotted paths draw between the bot and the server
+  - text: Say a support lead asks where order eight eight one two is.
+    beat: 'The first line of the messages list appears: the question'
+  - text: The model replies with a request,
+    beat: A request marker leaves the bot along the upper path
+  - text: 'which we call a tool call:'
+    beat: The label Tool call appears on the marker
+  - text: it names a lookup and the order number to use.
+    beat: The marker shows the lookup name and 8812
+  - text: Our code reads that request and runs the lookup
+    beat: The marker arrives and the server pulses
+  - text: against the order system,
+    beat: A small system tag appears beside the server
+  - text: and packages whatever comes back as a tool result.
+    beat: A result marker forms at the server and the label Tool result appears
+  - text: That result goes to the model as the next message.
+    beat: The result marker travels the lower path to the bot
+  - text: So where does the model keep all this?
+    beat: The messages list pulses
+  - text: In the messages list, a plain list that holds the question,
+    beat: The list label lights and its first line glows
+  - text: every request and every result, in order.
+    beat: 'The list shows three lines: question, request, result'
+  - text: Each trip adds a line to it,
+    beat: A new line pulses at the bottom of the list
+  - text: and the whole list travels with every call,
+    beat: A copy of the list travels to the bot
+  - text: since the model keeps nothing between calls.
+    beat: The bot shows an empty tag Keeps nothing
+  - text: That makes the list the agent's memory.
+    beat: The pill Memory attaches to the list
+  - text: If an office picture helps, the model is a remote analyst,
+    beat: The caption Remote analyst appears under the bot
+  - text: our code is the clerk with access to the systems,
+    beat: The caption Clerk appears under the server
+  - text: and the list is the paper trail between them.
+    beat: The caption Paper trail appears under the list
+  sources:
+  - claim: 'The model proposes an action, surrounding code carries it out, and the result goes back into the
+
+      model''s context; the model never runs code itself
+
+      '
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: 'Surrounding code maintains a messages list, sends it with the tool catalogue on each call, runs
+
+      the requested tool and appends the result; the underlying model APIs are stateless
+
+      '
+    refs:
+    - research-brief-gemini
+    - research-brief-openai
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: 2026-12-15
+  - claim: Remote analyst and office clerk picture for the loop
+    refs:
+    - research-brief-gemini
+- layout: process
+  title: One run, traced
+  tagline: Order 8812, three turns, one answer
+  idea: 'A marker travels a loop of five stops for order 8812; turn one reads SKU-42 backordered, turn
+
+    two reads a 48-hour customs delay, turn three holds both facts and the loop stops with a root-
+
+    cause note
+
+    '
+  labels:
+  - Reason
+  - Call a tool
+  - Read the result
+  - Decide
+  - Stop
+  narration: >
+    Now we can follow one complete run, as a case to picture. An operations manager asks why a
+
+    warehouse missed its delivery deadline on order eight eight one two. On the first turn the model
+
+    reasons that it needs the order, calls the order lookup, and reads back that SKU forty-two is on
+
+    backorder. That was a thought, a request and a result, and the loop goes round again. On the
+
+    second turn, with a stock problem in hand, the model reasons that a delay needs a cause, asks
+
+    the supplier lookup about that SKU, and reads a forty-eight hour customs delay. On the third
+
+    turn it holds both facts and sees nothing more it needs, so it writes a short note on the root
+
+    cause. It asked for no tool, and that is how it stopped. Reason, call a tool, read the result,
+
+    decide the next step, stop: those five steps repeat until the answer comes. Three turns, two
+
+    tool calls, one answer. A run ends when the model answers without asking for a tool.
+  cues:
+  - text: Now we can follow one complete run, as a case to picture.
+    beat: A loop of four stops appears with a separate Stop beside Decide
+  - text: An operations manager asks why a warehouse missed
+    beat: The tile Order 8812 appears in the middle of the loop
+  - text: its delivery deadline on order eight eight one two.
+    beat: A marker appears at Reason
+  - text: On the first turn the model reasons that it needs the order,
+    beat: A turn label Turn 1 appears; Reason pulses
+  - text: calls the order lookup,
+    beat: The marker moves to Call a tool; the tile get_order(8812) appears
+  - text: and reads back that SKU forty-two is on backorder.
+    beat: The marker moves to Read the result; the tile SKU-42 backordered appears
+  - text: That was a thought, a request and a result,
+    beat: The marker moves to Decide
+  - text: and the loop goes round again.
+    beat: The marker returns to Reason
+  - text: On the second turn, with a stock problem in hand,
+    beat: The label changes to Turn 2; Reason pulses
+  - text: the model reasons that a delay needs a cause,
+    beat: The first turn's tiles dim
+  - text: asks the supplier lookup about that SKU,
+    beat: The marker moves to Call a tool; the tile get_supplier_eta(SKU-42) appears
+  - text: and reads a forty-eight hour customs delay.
+    beat: The marker moves to Read the result; the tile 48-hour customs delay appears
+  - text: On the third turn it holds both facts and sees nothing more it needs,
+    beat: The label changes to Turn 3; both result tiles light; the marker moves to Decide
+  - text: so it writes a short note on the root cause.
+    beat: The marker moves to Stop and a Root-cause note tile appears
+  - text: It asked for no tool, and that is how it stopped.
+    beat: The Stop pill lights green
+  - text: 'Reason, call a tool, read the result, decide the next step, stop:'
+    beat: The five stops light one after another
+  - text: those five steps repeat until the answer comes.
+    beat: The loop arrow glows once
+  - text: Three turns, two tool calls, one answer.
+    beat: 'Three chips appear: 3 turns, 2 tool calls, 1 answer'
+  - text: A run ends when the model answers without asking for a tool.
+    beat: The sentence about stopping fades in under the loop
+  sources:
+  - claim: 'Order 8812 inventory triage example (get_order, SKU-42 backordered, get_supplier_eta, 48-hour
+
+      customs delay, root-cause note); the brief frames it as an example to picture
+
+      '
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+    date: 2026-12-15
+  - claim: 'The tool-calling flow is request with tools, tool call from the model, run the tool, send the
+
+      output back, final response or more calls; the loop ends when the model replies without a tool
+
+      call
+
+      '
+    refs:
+    - research-brief-openai
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: 2026-12-15
+- layout: excerpt
+  title: The loop in code
+  tagline: Fifteen lines carry the whole run
+  idea: 'About fifteen lines of the loop in a code panel, with one callout per line group; a MONITOR
+
+    caption on the model ID
+
+    '
+  labels:
+  - Step limit
+  - Model's turn
+  - Stop decision
+  - Our code runs it
+  - Result goes back
+  narration: >
+    That same run fits in about fifteen lines of Python. The first thing to read is the step limit,
+
+    the for statement, which caps the run at ten turns so that a loop that never settles still ends.
+
+    Inside it, the model call sends the messages list with the tool catalogue, and the reply joins
+
+    the list straight away. Then comes the stop decision: when the stop reason is anything other
+
+    than a tool request, the model has answered and the loop breaks. Otherwise our code walks
+
+    through each requested tool and runs it. If a tool throws an exception, we turn it into an error
+
+    result, so the model can read what went wrong. An analyst's SQL agent does this when a query
+
+    names a missing column: it reads the error, asks for the table layout, and tries again. Last,
+
+    the results go back as the next message, and the loop goes round. Should we write this ourselves
+
+    or use an SDK? Anthropic suggests starting with direct API calls, since frameworks can obscure
+
+    the underlying prompts and responses, while SDK loops bring turn limits and tracing built in.
+  cues:
+  - text: That same run fits in about fifteen lines of Python.
+    beat: The code panel appears with every line dimmed
+  - text: The first thing to read is the step limit,
+    beat: The for line lights; the callout Step limit appears
+  - text: the for statement, which caps the run at ten turns
+    beat: The step limit group stays lit
+  - text: so that a loop that never settles still ends.
+    beat: The for line stays lit
+  - text: Inside it, the model call sends the messages list
+    beat: The model call lines light; the callout Model's turn appears
+  - text: with the tool catalogue,
+    beat: The model call group stays lit
+  - text: and the reply joins the list straight away.
+    beat: The append line lights
+  - text: 'Then comes the stop decision:'
+    beat: The stop check lines light; the callout Stop decision appears
+  - text: when the stop reason is anything other than a tool request,
+    beat: The stop check group stays lit
+  - text: the model has answered and the loop breaks.
+    beat: The break line lights
+  - text: Otherwise our code walks through each requested tool and runs it.
+    beat: The inner loop lines light; the callout Our code runs it appears
+  - text: If a tool throws an exception,
+    beat: The except line lights
+  - text: we turn it into an error result,
+    beat: The error handling lines stay lit
+  - text: so the model can read what went wrong.
+    beat: The error handling lines stay lit
+  - text: 'An analyst''s SQL agent does this when a query names a missing column:'
+    beat: A small tile Missing column error appears under the panel
+  - text: it reads the error, asks for the table layout,
+    beat: A second tile Ask for table layout appears
+  - text: and tries again.
+    beat: A third tile Query again appears
+  - text: Last, the results go back as the next message,
+    beat: The last append line lights; the callout Result goes back appears
+  - text: and the loop goes round.
+    beat: A loop arrow returns from the last line to the for line
+  - text: Should we write this ourselves or use an SDK?
+    beat: 'The three small tiles fade out; two options appear: Write the loop and Use an SDK'
+  - text: Anthropic suggests starting with direct API calls,
+    beat: The option Write the loop lights with a Start here tag
+  - text: since frameworks can obscure the underlying prompts and responses,
+    beat: The tag stays lit
+  - text: while SDK loops bring turn limits and tracing built in.
+    beat: 'The option Use an SDK lights with two tags: Turn limits and Tracing'
+  sources:
+  - claim: 'Loop pattern follows Anthropic''s tool-call handling (stop_reason of tool_use, tool_result blocks
+
+      with is_error, repeat while the model asks for tools)
+
+      '
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: 2026-12-15
+  - claim: Code excerpt uses the model ID claude-sonnet-5-5, a step limit of 10 and max_tokens 2048
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/models/overview
+    date: 2026-12-15
+    monitor: true
+  - claim: 'Analyst SQL agent reads a missing-column error, calls a schema tool and reruns the corrected
+
+      query
+
+      '
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: 2026-12-15
+  - claim: 'Anthropic suggests starting with LLM APIs directly because frameworks "can obscure the
+
+      underlying prompts and responses"; SDK loops such as OpenAI''s Runner give turn limits, tracing
+
+      and guardrails
+
+      '
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+- layout: comparison
+  title: How loops fail
+  tagline: Grounding trades invented facts for repeated steps
+  idea: 'Two columns, reasoning alone against ReAct, build row by row with bars showing the share of
+
+    failures of each kind; a takeaway tile closes
+
+    '
+  labels:
+  - Reasoning alone
+  - ReAct
+  - Hallucination
+  - Reasoning errors
+  - Empty results
+  narration: >
+    Grounding fixes the invented facts, so we might ship it and move on. Why hold back? Because the
+
+    same loop fails in new ways, and one well-known study counted them. Researchers at Princeton and
+
+    Google Research, led by Shunyu Yao, presented ReAct at the ICLR conference in twenty
+
+    twenty-three. They tested multi-hop question answering on HotpotQA, comparing a model that
+
+    reasons alone with one that mixes reasoning and Wikipedia searches. Among the failures of
+
+    reasoning alone, fifty-six percent came from hallucinated facts. Among the failures of ReAct,
+
+    none did. That is the gain. But the gap filled with something else. Reasoning errors, including
+
+    repeated steps, grew from sixteen percent of failures to forty-seven percent, and twenty-three
+
+    percent of ReAct's failures were searches that returned nothing useful, a failure reasoning
+
+    alone never had. So grounding removes invented facts and adds loops that repeat or read nothing
+
+    useful. That is one benchmark, so a strong hint about the pattern, and the remedy is practical:
+
+    a cap on turns, and a habit of counting the turns in a saved run.
+  cues:
+  - text: Grounding fixes the invented facts, so we might ship it and move on.
+    beat: Two empty cards appear facing each other
+  - text: Why hold back?
+    beat: The cards pulse once
+  - text: Because the same loop fails in new ways,
+    beat: The card headings Reasoning alone and ReAct appear
+  - text: and one well-known study counted them.
+    beat: The headings pulse once
+  - text: Researchers at Princeton and Google Research, led by Shunyu Yao,
+    beat: A paper tag appears above the cards with the names Yao et al. and ICLR 2023 and HotpotQA
+  - text: presented ReAct at the ICLR conference in twenty twenty-three.
+    beat: The tag glows
+  - text: They tested multi-hop question answering on HotpotQA,
+    beat: Two empty bot slots appear in the cards
+  - text: comparing a model that reasons alone
+    beat: A small bot with a thought bubble appears in the first card
+  - text: with one that mixes reasoning and Wikipedia searches.
+    beat: A small bot with a search icon appears in the second card
+  - text: Among the failures of reasoning alone,
+    beat: The row label Hallucination appears in both cards
+  - text: fifty-six percent came from hallucinated facts.
+    beat: The first card's bar grows to 56%
+  - text: Among the failures of ReAct, none did.
+    beat: The second card's bar stays at 0% and a green badge appears
+  - text: That is the gain.
+    beat: The row glows once
+  - text: But the gap filled with something else.
+    beat: The row label Reasoning errors appears in both cards
+  - text: Reasoning errors, including repeated steps,
+    beat: The bars begin to grow
+  - text: grew from sixteen percent of failures to forty-seven percent,
+    beat: Bars settle at 16% and 47%; a yellow warning badge appears on the second
+  - text: and twenty-three percent of ReAct's failures were searches
+    beat: The row label Empty results appears in both cards
+  - text: that returned nothing useful, a failure reasoning alone never had.
+    beat: Bars settle at 0% and 23%
+  - text: So grounding removes invented facts
+    beat: The takeaway tile fades in
+  - text: and adds loops that repeat or read nothing useful.
+    beat: The tile stays lit
+  - text: That is one benchmark, so a strong hint about the pattern,
+    beat: The tile stays; the cards dim a little
+  - text: 'and the remedy is practical: a cap on turns,'
+    beat: A chip Cap the turns appears beside the tile
+  - text: and a habit of counting the turns in a saved run.
+    beat: A chip Count the turns appears beside it
+  sources:
+  - claim: ReAct, Yao et al., Princeton and Google Research, ICLR 2023
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://arxiv.org/html/2210.03629v3
+    date: 2026-12-15
+  - claim: 'On HotpotQA, hallucination was 56% of failures for reasoning alone and 0% for ReAct; reasoning
+
+      errors including repeated steps 16% against 47%; empty or unhelpful search results none against
+
+      23%
+
+      '
+    refs:
+    - research-brief-gemini
+    url: https://arxiv.org/pdf/2210.03629
+    date: 2026-12-15
+- layout: summary
+  title: What we established
+  tagline: Five points, in the order we met them
+  idea: 'Five points build one per line in the order taught, with the order 8812 doc as a small anchor,
+
+    then all light for the hand-off
+
+    '
+  labels:
+  - Order 8812
+  - Three turns
+  - Tool definition
+  bullets:
+  - Chat answers once, workflows follow steps, agents choose
+  - A fluent answer is a guess until checked
+  - Use the simplest design that passes tests
+  - Model asks, our code acts, messages carry on
+  - Grounded loops invent less but need a cap
+  narration: >
+    Let's recap what we covered, starting with three designs. A chat answers once, a fixed workflow
+
+    follows steps we wrote, and an agent chooses its own next move. A fluent answer is the likeliest
+
+    words, which makes it a guess until something checks it. The simplest design that passes a test
+
+    is the one to use, as every rung adds time and money. Inside the loop, the model asks, our code
+
+    acts, and the messages list carries what happened from turn to turn. Grounded loops invent less,
+
+    and they need a cap, since they can repeat or read nothing useful. One habit follows from all
+
+    that: count the turns in one saved run before trusting its answer. And what the model is told
+
+    about each tool decides how well it asks, which is where the next segment begins.
+  cues:
+  - text: Let's recap what we covered, starting with three designs.
+    beat: The anchor doc appears
+  - text: A chat answers once, a fixed workflow follows steps we wrote,
+    beat: Point 1 appears
+  - text: and an agent chooses its own next move.
+    beat: Point 1 lights
+  - text: A fluent answer is the likeliest words,
+    beat: Point 2 appears
+  - text: which makes it a guess until something checks it.
+    beat: Point 2 lights
+  - text: The simplest design that passes a test is the one to use,
+    beat: Point 3 appears
+  - text: as every rung adds time and money.
+    beat: Point 3 lights
+  - text: Inside the loop, the model asks, our code acts,
+    beat: Point 4 appears
+  - text: and the messages list carries what happened from turn to turn.
+    beat: Point 4 lights
+  - text: Grounded loops invent less, and they need a cap,
+    beat: Point 5 appears
+  - text: since they can repeat or read nothing useful.
+    beat: Point 5 lights
+  - text: 'One habit follows from all that:'
+    beat: All five points stay lit
+  - text: count the turns in one saved run before trusting its answer.
+    beat: A turn counter chip appears on the anchor doc
+  - text: And what the model is told about each tool decides how well it asks,
+    beat: A dotted arrow leaves the doc toward a Tool definition tile
+  - text: which is where the next segment begins.
+    beat: The tile lights
+  sources:
+  - claim: Recap of the claims made in the earlier scenes of this segment
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    - research-brief-openai

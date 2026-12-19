@@ -1,0 +1,80 @@
+{
+  "title": "Foundations and Prompting for Agents: Tiers and Prices: outro",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 9,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Tiers and Prices",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A model tier trades capability for price and speed.",
+          "dur": 4.1,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "We compare models on the cost of each finished task,",
+          "dur": 4.5,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "so a cheap model that needs reruns and a human fix costs more.",
+          "dur": 5.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc4",
+          "text": "Easy items go down to a small model, and hard ones go up.",
+          "dur": 5.8,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "And a smaller model is enough when our own test set says so.",
+          "dur": 5.8,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "We priced the ticket sorter on three tiers,",
+          "dur": 3.7,
+          "beat": "The known card (The ticket sorter) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and the same sum works for any model choice.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any model choice"
+        },
+        {
+          "id": "outroc8",
+          "text": "We know what a month costs before the bill says so.",
+          "dur": 4.9,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "Claude": "clawd",
+    "Fable": "fay bull",
+    "Opus": "oh pus",
+    "Haiku": "high koo",
+    "FrugalGPT": "frugal G P T",
+    "GPT-4": "G P T four",
+    "BCG": "B C G"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}
