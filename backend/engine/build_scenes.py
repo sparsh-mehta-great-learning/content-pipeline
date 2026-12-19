@@ -15,14 +15,14 @@ From `segment{N}/segment{N}.yaml` it writes:
     segment{N}/Segment{N}_video_provenance.md
 
 (Distinct names, so an animated build never overwrites a slide pipeline's Segment{N}_narration.md or provenance file.)
-    segment{N}/scenes/voice.json       the Edge voice per scene (scripts/edge_voice.py), embedded in the page
+    segment{N}/scenes/voice.json       the Edge voice per scene (backend/engine/edge_voice.py), embedded in the page
     segment{N}/Segment{N}_video.html   the self-contained player: plays with the voice, exports MP4 (voice embedded) + SRT
 
 With segment{N}/intro_outro/Segment{N}_intro.txt and intro_outro/outro.yaml (references/intro-outro.md) the one video
 runs: a blank silent intro slot (the speaker is laid over it later), the segment, then the voiced "Key principles"
 outro with the gray avatar PIP box bottom right. Their animation goes to scenes/intro_outro.js (generated).
 
-The spec is described in assets/segment-spec.md. The top-level `profile` names the program profile
+The spec is described in knowledge/templates/segment-spec.md. The top-level `profile` names the program profile
 (profiles/<name>/profile.yaml), which supplies the voice defaults. Optional fields:
 
     top level   motif: one word the whole segment is built around (checked in the first and last scene)
@@ -47,7 +47,8 @@ import yaml
 import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine_paths as EP  # noqa: E402
 SKILL = EP.BACKEND
-from profile import ProfileError, load as load_profile  # noqa: E402
+from program_profile import ProfileError, load as load_profile  # noqa: E402
+from tts_common import rate_problem  # noqa: E402
 MAXCH = 70
 WPS = 2.4                       # keep in sync with player/player.js and check_script.py
 # Scene kinds (references/scene-kinds.md): each scene is one visual idea. The first five are the segment frame; the rest are
@@ -207,7 +208,12 @@ def slide_text(s):
     return " ".join(out)
 
 
+RESERVED_IDS = {"intro", "outro"}       # the build adds these two scenes itself (add_intro_outro)
+
+
 def validate(spec):
+    if not isinstance(spec, dict):
+        raise SpecError("the spec must be a YAML mapping (profile, module, segment, title, slides, ...)")
     for key in ("profile", "module", "segment", "title", "slides"):
         if key not in spec:
             raise SpecError(f"spec needs top-level '{key}'")
@@ -226,10 +232,15 @@ def validate(spec):
     pr = spec.get("pronounce") or {}
     if not isinstance(pr, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in pr.items()):
         raise SpecError("'pronounce' must be a map of written form to spoken form, both strings")
-    if not spec["slides"]:
-        raise SpecError("no slides")
+    if not spec["slides"] or not isinstance(spec["slides"], list):
+        raise SpecError("'slides' must be a non-empty list")
+    rate = spec.get("edge_rate") or spec["_profile"]["voice"]["edge_rate"]
+    if rate_problem(rate):
+        raise SpecError(rate_problem(rate))
     ids = set()
     for i, s in enumerate(spec["slides"], 1):
+        if not isinstance(s, dict):
+            raise SpecError(f"slide {i}: must be a mapping (layout, title, narration, ...), got {type(s).__name__}")
         lay = s.get("layout")
         if lay not in LAYOUTS:
             raise SpecError(f"slide {i}: unknown scene kind '{lay}'. Known: {', '.join(sorted(KINDS))}")
@@ -247,6 +258,8 @@ def validate(spec):
             raise SpecError(f"slide {i}: scene_id '{sid}' must be a JavaScript identifier")
         if sid in ids:
             raise SpecError(f"slide {i}: scene_id '{sid}' is used twice")
+        if sid in RESERVED_IDS:
+            raise SpecError(f"slide {i}: scene_id '{sid}' is reserved for the intro and outro the build adds")
         ids.add(sid)
         s["scene_id"] = sid
         srcs = s.get("sources") or []
@@ -326,9 +339,9 @@ SCENES.intro = { build(h) { return {}; }, update(h, s) { } };
 def add_intro_outro(spec, folder, script, proj):
     """One video: blank intro + the segment + outro, when <segment>/intro_outro/ holds the intro text and outro.yaml.
 
-    intro  Segment{N}_intro.txt (assets/intro-template.txt): a blank white scene, silent and without subtitles, as long
+    intro  Segment{N}_intro.txt (knowledge/templates/intro-template.txt): a blank white scene, silent and without subtitles, as long
            as its SCRIPT block takes to say at the profile's pace plus INTRO_PAD. The editor lays the speaker over it.
-    outro  outro.yaml (assets/outro-example.yaml): the "Key principles" scene with the Edge voice and the gray avatar
+    outro  outro.yaml (knowledge/templates/outro-example.yaml): the "Key principles" scene with the Edge voice and the gray avatar
            PIP box bottom right, appended after the summary.
     The animation of both goes to scenes/intro_outro.js (generated; scenes.js stays the worker's file).
     Returns a list of problems (empty when all is well)."""
@@ -396,7 +409,7 @@ def merge_player_edits(new, old_path):
 
 STUB = """/* scenes.js for {title}
  * One SCENES.<id> per scene in script.json. Rules: SKILL.md ("Scenes") and references/animation-patterns.md.
- * The helper kit (tile, pill, docCard, ap, drawIn ...) comes from assets/project_template/scenes.js: copy what you use.
+ * The helper kit (tile, pill, docCard, ap, drawIn ...) comes from knowledge/examples/project_template/scenes.js: copy what you use.
  * STUB: every scene below shows only its title. Replace each one.
  */
 (function () {{

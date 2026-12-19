@@ -1,6 +1,6 @@
 # Module inputs: {Unit} {N}, {UNIT NAME}
 
-Profile: {profile}. Copy this file to `{unit}/module-inputs.md` when the programme has no master sheet (otherwise `scripts/intake.py sheet` writes it from the sheet row) and fill every section. Replace "Week" in the headings with the profile's `unit` when it differs. Delete the guidance lines in braces as you fill them. Check the result with `python scripts/intake.py check --profile {profile} {unit}/module-inputs.md`.
+Profile: {profile}. Copy this file to `{unit}/module-inputs.md` when the programme has no master sheet (otherwise `backend/engine/intake.py sheet` writes it from the sheet row) and fill every section. Replace "Week" in the headings with the profile's `unit` when it differs. Delete the guidance lines in braces as you fill them. Check the result with `python backend/engine/intake.py check --profile {profile} {unit}/module-inputs.md`.
 
 This file is the source of truth for the run. The plan follows it, never the sheet or the briefs. When a gate decision changes an outcome or a topic, the skill proposes the edit to this file and makes it once approved.
 

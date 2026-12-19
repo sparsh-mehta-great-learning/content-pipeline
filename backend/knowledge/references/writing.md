@@ -1,6 +1,6 @@
 # Writing guide
 
-> **Shared by every program.** This is the narration style for every module this skill builds, whatever the program. How the narration teaches (task first, build in versions, failure beat, definition after the example, questions answered at once, endings) is in `narration-style.md`, read after this file. A program adds only its own vocabulary and examples, in `profiles/<name>/writing.md`. In the animated pipeline each planned slide is one scene: read "slide" as the scene, and "slide text" as the scene's on-screen text (its title, tagline, labels, cards and captions). `scripts/check_animate.py` applies the narration rules; the on-screen rules are checked by eye on the contact sheets (`visual-qa.md`).
+> **Shared by every program.** This is the narration style for every module this skill builds, whatever the program. How the narration teaches (task first, build in versions, failure beat, definition after the example, questions answered at once, endings) is in `narration-style.md`, read after this file. A program adds only its own vocabulary and examples, in `profiles/<name>/writing.md`. In the animated pipeline each planned slide is one scene: read "slide" as the scene, and "slide text" as the scene's on-screen text (its title, tagline, labels, cards and captions). `backend/engine/check_animate.py` applies the narration rules; the on-screen rules are checked by eye on the contact sheets (`visual-qa.md`).
 
 Every word this skill produces follows this guide: the reconciliation file, the segment plan, the review sheet, on-screen text, narration, provenance notes, and prose replies to the user. The first section applies to all of them. The later sections apply to on-screen text and to narration, which are read by two different people: a reader who sees the slide with the sound off, and a listener who hears the narration and looks wherever they like. Each half must work for its reader alone.
 
@@ -156,7 +156,7 @@ Each segment's last sentence, the end of its summary narration, points forward i
 
 ## What the checker enforces
 
-`scripts/check_animate.py` scans the spec's narration and on-screen text, and runs `scripts/check_script.py` over the subtitle lines. The scan is case-insensitive and applies inside quotations too. When a practitioner's exact quote contains a banned word, paraphrase it and mark the paraphrase in the provenance row, or pick a different quote. The check exits 1 on any error; the worker also clears every warning or justifies it in the report.
+`backend/engine/check_animate.py` scans the spec's narration and on-screen text, and runs `backend/engine/check_script.py` over the subtitle lines. The scan is case-insensitive and applies inside quotations too. When a practitioner's exact quote contains a banned word, paraphrase it and mark the paraphrase in the provenance row, or pick a different quote. The check exits 1 on any error; the worker also clears every warning or justifies it in the report.
 
 | Rule | Level | Applies to | Section |
 |---|---|---|---|
@@ -184,4 +184,4 @@ Each segment's last sentence, the end of its summary narration, points forward i
 | Content scene over 90 seconds; `agenda`, `summary` or `landing` over 60 (there is no minimum length) | warning | narration | Voice, "Shape" |
 | Digits anywhere in narration | warning | narration | Spoken forms |
 
-`scripts/build_scenes.py` refuses, before anything is built, a scene with digits and no `sources`, cue texts that do not join to the narration, and a spec without a known `profile`.
+`backend/engine/build_scenes.py` refuses, before anything is built, a scene with digits and no `sources`, cue texts that do not join to the narration, and a spec without a known `profile`.

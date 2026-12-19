@@ -8,7 +8,7 @@ Read every brief in full, as free text. Deep research tools do not follow strict
 
 ## Step 0: inputs
 
-`{unit}/module-inputs.md` is required. It is written from the unit's row in the program's master sheet (`scripts/intake.py sheet`) or by hand from `assets/module-inputs-template.md`; `scripts/intake.py check` reads both the same way. If it is missing and the profile has no sheet, the run stops before anything else happens. It holds: the unit number and name, learning outcomes, conceptual topics with their subtopics, tools, and the deferred sections the profile names (hands-on exercises, case studies, take-home), of which planning reads only the titles. A topic line such as "Goal versus task: literal instruction following in tasks; stopping conditions and hand-back triggers in goals; the reversible-versus-shared rule; the one-question test" names its subtopics after the colon, separated by semicolons or commas. A topic with no colon, such as "Introduction to AI and generative AI", has its subtopics drawn from the briefs' section for it (the definitions, the mechanism, the worked example, the misreadings), and the plan lists them.
+`{unit}/module-inputs.md` is required. It is written from the unit's row in the program's master sheet (`backend/engine/intake.py sheet`) or by hand from `knowledge/templates/module-inputs-template.md`; `backend/engine/intake.py check` reads both the same way. If it is missing and the profile has no sheet, the run stops before anything else happens. It holds: the unit number and name, learning outcomes, conceptual topics with their subtopics, tools, and the deferred sections the profile names (hands-on exercises, case studies, take-home), of which planning reads only the titles. A topic line such as "Goal versus task: literal instruction following in tasks; stopping conditions and hand-back triggers in goals; the reversible-versus-shared rule; the one-question test" names its subtopics after the colon, separated by semicolons or commas. A topic with no colon, such as "Introduction to AI and generative AI", has its subtopics drawn from the briefs' section for it (the definitions, the mechanism, the worked example, the misreadings), and the plan lists them.
 
 The module title is the unit name. There is no hook and no value proposition.
 
@@ -96,7 +96,7 @@ The final segment carries the module-close block: the big idea in one sentence, 
 
 ## Step 5: write the plan
 
-Use `assets/module-plan-template.md` for the module-level plan (`plan/segment-plan.md`) and `assets/segment-plan-template.md` for each segment (`plan/segment_plans/segment{M}.md`). A segment plan holds only its own segment, plus the few facts it needs from the module-level plan, so a worker reads one file and not the whole module. The plans go to the user for approval before any segment folder exists.
+Use `knowledge/templates/module-plan-template.md` for the module-level plan (`plan/segment-plan.md`) and `knowledge/templates/segment-plan-template.md` for each segment (`plan/segment_plans/segment{M}.md`). A segment plan holds only its own segment, plus the few facts it needs from the module-level plan, so a worker reads one file and not the whole module. The plans go to the user for approval before any segment folder exists.
 
 ## Validity checks before presenting the plan
 

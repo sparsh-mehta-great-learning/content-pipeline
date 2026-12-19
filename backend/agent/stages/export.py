@@ -5,6 +5,7 @@ voice.engine: edge (free) or openai (paid, needs OPENAI_API_KEY). Renders run on
 from __future__ import annotations
 
 import shutil
+import time
 
 from ..engine import run_engine
 from .sources import StageError
@@ -27,8 +28,11 @@ def run(run_, ctx) -> None:
     failed = []
     for n in run_.segments():
         seg = run_.out / f"segment{n}"
+        started = time.time()
         code, log = run_engine(run_, "generate_scene_video.py", seg, *args, timeout=7200)
-        files = [p for p in seg.rglob("*") if p.suffix.lower() in (".mp4", ".srt") and "_build" not in p.parts]
+        # only files this render wrote: an MP4 left from an earlier export must not pass for a new one
+        files = [p for p in seg.rglob("*") if p.suffix.lower() in (".mp4", ".srt") and "_build" not in p.parts
+                 and p.stat().st_mtime >= started - 1]
         for p in files:
             shutil.copy2(p, out / p.name)
         run_.event("exported", segment=n, exit=code, files=[p.name for p in files])

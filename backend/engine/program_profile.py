@@ -1,7 +1,7 @@
-"""profile.py: load a program profile (profiles/<name>/profile.yaml) with the defaults filled in.
+"""program_profile.py: load a program profile (profiles/<name>/profile.yaml) with the defaults filled in.
 
-    python profile.py                 # list the profiles
-    python profile.py ainp            # print one profile, defaults filled in, as JSON
+    python program_profile.py                 # list the profiles
+    python program_profile.py ainp            # print one profile, defaults filled in, as JSON
 
 A profile holds everything that differs between programs: how the master sheet maps onto module-inputs.md, the
 audience, the readers the module close addresses, what gets no scene, the narration rule packs, runtime limits and
@@ -16,6 +16,7 @@ import yaml
 
 import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine_paths as EP  # noqa: E402
+from tts_common import rate_problem  # noqa: E402
 SKILL = EP.BACKEND
 PROFILES = EP.PROFILES
 
@@ -84,6 +85,8 @@ def load(name):
         raise ProfileError(f"{path}: unknown rule pack(s) {', '.join(sorted(bad))}. Known: {', '.join(sorted(KNOWN_PACKS))}")
     if not prof["module_close_readers"] or len(prof["module_close_readers"]) != 3:
         raise ProfileError(f"{path}: module_close_readers needs exactly three lines")
+    if rate_problem(prof["voice"]["edge_rate"]):
+        raise ProfileError(f"{path}: voice.{rate_problem(prof['voice']['edge_rate'])}")
     prof["folder"] = str(path.parent)
     return prof
 

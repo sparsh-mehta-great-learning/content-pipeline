@@ -1,4 +1,5 @@
-/* Video Pipeline Studio. Colours from the video player's GL palette (backend/player/lib.js). */
+/* Video Pipeline Studio. The brand colours below are fallbacks: at start-up app.js replaces them with the values in
+   brand/brand.yaml (GET /api/brand), so the studio always matches the videos. */
 :root {
   --navy: #0E39A9; --blue: #1974D2; --ink: #222222; --grey: #7A8499;
   --red: #D93025; --green: #1E9E5A; --yellow: #B78800;

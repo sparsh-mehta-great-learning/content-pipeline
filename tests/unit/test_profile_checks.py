@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parents[2] / "backend" / "engine"
 sys.path.insert(0, str(HERE))
 import build_scenes as B  # noqa: E402
 import check_animate as C  # noqa: E402
-from profile import ProfileError, load  # noqa: E402
+from program_profile import ProfileError, load  # noqa: E402
 
 FAILS = []
 NAR = ("We have all watched a careful plan fall apart on the second day, and the reason is rarely the plan itself. "

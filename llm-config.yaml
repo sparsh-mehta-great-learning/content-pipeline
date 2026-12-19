@@ -8,17 +8,18 @@ defaults:
 stages:
   research:                 # three independent briefs, run in parallel
     providers:
-      - name: anthropic
+      - name: anthropic       # model, effort and max_output_tokens here apply to this brief only
         model: claude-opus-5-5
         effort: high
         web_search: true
+        max_searches: 20
       - name: openai
         model: gpt-6.2-sol  # via the OPENAI_BASE_URL gateway in .env
         web_search: true
       - name: gemini
         model: SET-ME       # pin the Gemini model ID
         web_search: true
-    max_output_tokens: 16000
+    max_output_tokens: 64000   # includes thinking; streamed, so a high limit is safe
 
   reconcile:
     provider: anthropic
@@ -37,11 +38,6 @@ stages:
     concurrency: 4          # segments built at once
     max_turns: 80           # tool-call turns per segment agent before it must stop
 
-  review:
-    provider: anthropic
-    model: claude-sonnet-5-5
-    effort: medium
-
 voice:                      # the user picks one per run in the studio
   default_engine: edge
   engines:
@@ -51,6 +47,3 @@ voice:                      # the user picks one per run in the studio
     openai:                 # paid, needs OPENAI_API_KEY
       model: gpt-4o-mini-tts
       voice: cedar
-
-export:
-  concurrency: 1            # Playwright + ffmpeg are heavy; render one video at a time

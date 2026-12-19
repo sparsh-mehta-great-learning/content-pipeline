@@ -1,6 +1,6 @@
 # Visual QA checklist (animated)
 
-`scripts/check_animate.py` catches narration, subtitle and build defects; `scripts/verify.py check` catches overlaps, anything outside `GL.AREA` and scene errors by sampling the whole video every 0.1 s. This list covers what only eyes catch. Run it on every contact sheet (`verify.py sheets`, one sheet per scene, the middle and end of every line) after every build, and fix at the source (the yaml or `scenes.js`), never in the HTML.
+`backend/engine/check_animate.py` catches narration, subtitle and build defects; `backend/engine/verify.py check` catches overlaps, anything outside `GL.AREA` and scene errors by sampling the whole video every 0.1 s. This list covers what only eyes catch. Run it on every contact sheet (`verify.py sheets`, one sheet per scene, the middle and end of every line) after every build, and fix at the source (the yaml or `scenes.js`), never in the HTML.
 
 For each scene sheet:
 
@@ -15,7 +15,7 @@ For each scene sheet:
 - Arrows meet their boxes without piercing them; arrow heads sit clear of the pill at the end of a path.
 - Red, green and yellow only as stop, success, warning. No orange, no decorative colour, no emoji.
 - MONITOR caption, when the slide carries one, visible for the whole scene at the bottom of the area.
-- Fonts render as Montserrat (embedded). A serif or fallback sans means a font name slipped into `scenes.js`.
+- Fonts render as the brand font (backend/brand/brand.yaml, embedded). A serif or fallback sans means a font name slipped into `scenes.js`; use `h.FONT` or leave the font to `h.label`.
 
 For anything that slides, swaps, counts up or cross-fades, grab mid-motion frames with `verify.py at ... scene:line:offset` and check that no two texts overlap at any moment of the move.
 

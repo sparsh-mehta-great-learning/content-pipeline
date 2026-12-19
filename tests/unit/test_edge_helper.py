@@ -1,4 +1,4 @@
-"""Test of scripts/edge_tts_helper.py with a STAND-IN for Microsoft's speech service (no network, no account).
+"""Test of backend/engine/edge_tts_helper.py with a STAND-IN for Microsoft's speech service (no network, no account).
 
     python test_edge_helper.py        (needs: pip install edge-tts ; ffmpeg on the PATH to make a sample MP3)
 

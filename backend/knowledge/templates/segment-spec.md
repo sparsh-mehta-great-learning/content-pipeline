@@ -1,6 +1,6 @@
 # The segment spec (animated)
 
-A worker writes one YAML file per segment, `segment{N}/segment{N}.yaml`, and never touches the generated files by hand. `scripts/build_scenes.py` turns the spec into `scenes/script.json` (one scene per slide, one subtitle line per cue), `Segment{N}_video_script.md`, `Segment{N}_video_provenance.md` and the player, `Segment{N}_video.html`, which bundles `scenes/scenes.js` (the animation, written by the worker). `assets/example-segment.yaml` shows every scene kind once (a gallery, so it breaks the frame's caps on purpose); a real segment follows the frame in `references/segment-planning.md`. `references/scene-design.md` says how each kind becomes a scene.
+A worker writes one YAML file per segment, `segment{N}/segment{N}.yaml`, and never touches the generated files by hand. `backend/engine/build_scenes.py` turns the spec into `scenes/script.json` (one scene per slide, one subtitle line per cue), `Segment{N}_video_script.md`, `Segment{N}_video_provenance.md` and the player, `Segment{N}_video.html`, which bundles `scenes/scenes.js` (the animation, written by the worker). `knowledge/templates/example-segment.yaml` shows every scene kind once (a gallery, so it breaks the frame's caps on purpose); a real segment follows the frame in `references/segment-planning.md`. `references/scene-design.md` says how each kind becomes a scene.
 
 ## Fields for the animation and the voice
 
@@ -94,11 +94,11 @@ The rules for on-screen text are in `references/writing.md`, "On-screen text". T
 ## Build and check
 
 ```
-python <skill>/scripts/build_scenes.py  segment2 --suggest
-python <skill>/scripts/build_scenes.py  segment2
-python <skill>/scripts/check_animate.py segment2 --review
-python <skill>/scripts/verify.py check  segment2/Segment2_video.html segment2/scenes/script.json
-python <skill>/scripts/verify.py sheets segment2/Segment2_video.html segment2/scenes/script.json segment2/_build/sheets
+python backend/engine/build_scenes.py  segment2 --suggest
+python backend/engine/build_scenes.py  segment2
+python backend/engine/check_animate.py segment2 --review
+python backend/engine/verify.py check  segment2/Segment2_video.html segment2/scenes/script.json
+python backend/engine/verify.py sheets segment2/Segment2_video.html segment2/scenes/script.json segment2/_build/sheets
 ```
 
 `<skill>` is the skill folder (for example `.claude/skills/module-animator`) from the repository root. `check_animate.py` prints JSON and exits 1 on any error. Look at every sheet after every build.

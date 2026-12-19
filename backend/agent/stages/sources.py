@@ -46,7 +46,7 @@ def _fetch(url: str) -> tuple[str, str]:
 
 def run(run_, ctx) -> None:
     m = run_.manifest()
-    code, out = run_engine(run_, "profile.py", m["profile"])
+    code, out = run_engine(run_, "program_profile.py", m["profile"])
     if code != 0:
         raise StageError(f"profile {m['profile']!r} does not load:\n{out[-1500:]}")
 

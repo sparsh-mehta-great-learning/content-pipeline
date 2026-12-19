@@ -125,7 +125,7 @@ A precondition failure raises `GateError`. The caller (API) then calls `start(ru
 
 ### 6.1 sources (`stages/sources.py`)
 
-- Runs `engine/profile.py <profile>`; non-zero exit fails the stage.
+- Runs `engine/program_profile.py <profile>`; non-zero exit fails the stage.
 - Runs `engine/intake.py check --profile <profile> input/module-inputs.md`; any entry in its `errors` fails the
   stage with the list. Writes the parsed result to `input/inputs.json`.
 - Fetches each link with httpx (60 s timeout, redirects followed). PDFs (by content type or `.pdf`) go through pypdf
@@ -275,7 +275,7 @@ Writes go through `Run.update()` under a process-wide lock.
 | `voice.default_engine`, `voice.engines` | run creation, studio display | `edge` |
 
 `.env` (gitignored, loaded by the orchestrator and the API): `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`,
-`OPENAI_BASE_URL`, `GEMINI_API_KEY`, `STUDIO_HOST`, `STUDIO_PORT`. Existing environment variables win.
+`OPENAI_BASE_URL`, `GEMINI_API_KEY` (the studio's host and port are uvicorn arguments). Existing environment variables win.
 
 ## 8. API
 
@@ -348,7 +348,6 @@ a time (Chromium and ffmpeg are heavy; about 4 s of wall time per second of vide
 | Engine units | `python tests/unit/test_check_script.py`, `test_profile_checks.py`, `test_edge_helper.py`, `test_tts_common.py`, `test_mux.py` | Subtitle checker, profiles and intake, Edge helper, voice settings, MP4 muxer (`test_mux` needs Node.js) |
 | Regression fixture | `tests/regression/README.md` | Rebuild of the one-segment fixture through the engine |
 | Studio demo data | `tests/regression/seed_demo_runs.py <folder>` | Runs at gate 1, gate 2, failed and done, for studio work |
-| Agent evals | `tests/agentevals/` | Not built. LLM-judged plan and narration quality from `feedback/` cases. |
 
 No test calls a live model API.
 
@@ -358,11 +357,9 @@ No test calls a live model API.
 2. **OpenAI model blocked.** The gateway returns "Model: gpt-6.2-sol is not allowed" for the current key on both API routes. The provider is skipped until the gateway enables it. Gemini has no model or key set.
 3. **Claude-only judgment stages.** Reconcile, plan and the segment agent call Claude only. Running them on GPT needs an OpenAI structured-output path and an OpenAI tool loop.
 4. **Cross-segment checks missing.** v1's step 8 checks that need judgment (one running example across segments, hand-off lines between segments, distinct titles) are not implemented; review covers per-segment mechanical checks only.
-5. **Reference docs name v1 paths.** `backend/knowledge/references/*.md` and `integrations/claude-code/.../SKILL.md` name `scripts/...` and `assets/...`. The segment agent's system prompt maps them; the docs are not rewritten.
-6. **Claude Code skill not rewired** to the API.
-7. **Config keys not read by code:** `export.concurrency` (export is always sequential), `stages.review` (review has no model call), and per-provider `effort` under research (Anthropic research uses the stage-level effort, default `high`).
-8. **Template versus profile.** The studio's template uses "Week" headings; profiles with `unit: Module` need them renamed, or intake fails.
-9. **Cost for non-Claude providers** is not priced in the log (tokens only).
-10. **Single process.** Runs live in API threads; no queue, no multi-worker deployment, no authentication.
-11. **Engine is one flat folder.** Splitting into `voice/`, `render/`, `checks/` waits for broader tests.
-12. **Framework choice.** The orchestrator is hand-written. LangGraph was considered and deferred: it would not change model cost; revisit if model swapping, hosted tracing or branching flows become needs.
+5. **No Claude Code entry point.** The v1 `/module-animator` skill was removed (it named the v1 layout); the studio is the way to run the pipeline.
+6. **Template versus profile.** The studio's template uses "Week" headings; profiles with `unit: Module` need them renamed, or intake fails.
+7. **Cost for non-Claude providers** is not priced in the log (tokens only).
+8. **Single process.** Runs live in API threads; no queue, no multi-worker deployment, no authentication.
+9. **Engine is one flat folder.** Splitting into `voice/`, `render/`, `checks/` waits for broader tests.
+10. **Framework choice.** The orchestrator is hand-written. LangGraph was considered and deferred: it would not change model cost; revisit if model swapping, hosted tracing or branching flows become needs.

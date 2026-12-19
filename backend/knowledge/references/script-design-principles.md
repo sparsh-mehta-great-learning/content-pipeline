@@ -849,7 +849,7 @@ and the single idea per scene. If the request does not give a running example or
 | Output `{id, text, dur}` | every cue has `id`, `text` and `dur` (seconds, rule 25)                                                                                                                                                                      |
 | Beat list (4)              | every cue also has `"beat": "what appears / moves / changes"`. The player ignores it; it is the contract between this script and `scenes.js`: the animation code anchors that beat to this line with `h.seg(lineIndex, ...)` |
 | Scene shape (1, Part 0)    | required `"move"` on every cue: `ground`, `deliver`, `show` or `follow`. The player ignores it; `check_humanized.py` checks the order                                                                                  |
-| Motif (23)                 | top-level `"motif": "<one word>"`; `scripts/check_script.py` checks it is in the first and last scene                                                                                                                          |
+| Motif (23)                 | top-level `"motif": "<one word>"`; `backend/engine/check_script.py` checks it is in the first and last scene                                                                                                                          |
 | Taglines (24)              | each scene’s `tagline` reuses the narration’s key words; it never repeats the `title`                                                                                                                                        |
 | `dur` (25, 26)           | `dur` = max(words / 2.4 + 0.3, seconds the beat needs), x1.3 to 1.5 in dense scenes. Round up to 0.1 s. It is a floor: never write a `dur` below words / 2.4 + 0.3                                                             |
 | Pacing (27, 28)            | already built into the player: 0.5 s before and 1.0 s after each scene, a pause after every voiced line (longer at a sentence end), final state held. In `scenes.js`, fade the old text fully out before the new one fades in    |
@@ -866,7 +866,7 @@ because of it. `check_humanized.py` is the length gate.
 so write it to be read aloud (rule 33).
 
 **Run the checks before building.** First `python check_humanized.py project/script.json`: fix every ERROR by adding
-what is missing, never by deleting cues. Then `python scripts/check_script.py project --review`, which enforces rules 17,
+what is missing, never by deleting cues. Then `python backend/engine/check_script.py project --review`, which enforces rules 17,
 21 and 22 (connector opener), 23, 25 and 29 and the beat requirement: fix its ERRORs except line-length ones (see above). Then read the script aloud once for what a
 machine cannot check: the four moves in every scene, a reason for every step, plain-words glosses, one example
 throughout, a shared rhythm for repeated steps, and whether the last line of each scene really opens the gap the next

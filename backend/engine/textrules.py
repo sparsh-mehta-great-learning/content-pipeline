@@ -1,59 +1,19 @@
 """
-textrules.py: the text rules build_segment.py and check_segment.py share.
+textrules.py: narration rules shared by check_animate.py and narrationrules.py.
 
-Two families:
-
-  Slide text stands alone. A reader with the sound off must understand every band,
-  body line, callout, milestone label and stat caption without the narration.
-  `sentence_problem` returns the reason a piece of slide text fails, or None.
-
-  Narration never directs the eye. The listener is told what is true, never where on
-  the slide to look. `scan_deixis` returns every match with a short name.
-
-Both are pure functions over strings so test_checks.py can exercise them without a deck.
+Narration never directs the eye: the listener is told what is true, never where on the screen to look
+(`scan_deixis`). Also: voice counts (we / you), self-corrections, contrastive constructions and evaluative filler.
+All are pure functions over strings, so the unit tests can exercise them directly.
 """
 import re
 
-# ---------------------------------------------------------------------------
-# Slide text stands alone
-# ---------------------------------------------------------------------------
-def label_colon(text, words=4):
-    """A leading label of up to `words` words followed by a colon ("What changes: ...")."""
-    return re.match(r"^(\S+\s+){0,%d}\S+:\s" % (words - 1), text) is not None
-BARE_QUOTE = re.compile(r"^[\"“][^\"”]+[\"”][.!?]?$|:\s*[\"“][^\"”]+[\"”][.!?]?$")
-SENT_END = re.compile(r"[.!?][\"”')]?$")
-UPPER_START = re.compile(r"^[A-Z0-9\"“(]")
+# Curly apostrophes (’ ‘) as straight ones, so a rule written "isn'?t" also catches "isn’t". One character for one,
+# so match positions and snippets stay the same.
+_APOSTROPHES = str.maketrans({"\u2019": "'", "\u2018": "'"})
 
 
-def sentence_problem(text, *, min_words=0, need_upper=True, allow_label=False, label_words=4):
-    """Why `text` does not read as a standalone sentence, or None when it does.
-
-    min_words   floor on the word count (0 disables)
-    need_upper  require a capital, digit, quote or bracket at the start
-    allow_label permit a leading 'Label: ' (never for bands or bodies)
-    label_words how long a leading label may be before its colon counts (bands use 8)
-    """
-    t = str(text).strip()
-    if not t:
-        return "empty"
-    if not SENT_END.search(t):
-        return "does not end with . ! or ?"
-    if need_upper and not UPPER_START.match(t):
-        return "does not start with a capital letter"
-    if not allow_label and label_colon(t, label_words) and not t.startswith("MONITOR"):
-        return "opens with a label and a colon; write one sentence instead"
-    if BARE_QUOTE.match(t):
-        return "is a bare quote; say who said it and what follows from it in the same sentence"
-    if min_words and len(t.split()) < min_words:
-        return f"has {len(t.split())} words, under the floor of {min_words}"
-    return None
-
-
-def body_lines(text):
-    """Split a body field (string or list) into the lines the builder will draw."""
-    if isinstance(text, (list, tuple)):
-        return [str(x) for x in text]
-    return str(text).split("\n")
+def straight(text):
+    return str(text).translate(_APOSTROPHES)
 
 
 # ---------------------------------------------------------------------------
@@ -100,7 +60,7 @@ EYE_OPENER = re.compile(
 
 def scan_deixis(text):
     """Every eye-direction match in a narration paragraph: list of (name, matched text)."""
-    low = text.lower()
+    low = straight(text).lower()
     hits, seen = [], set()
     for pat, name in DEIXIS:
         for m in pat.finditer(low):
@@ -122,6 +82,7 @@ QUOTED = re.compile(r"[\"“][^\"”]{0,300}[\"”]")
 
 def voice_counts(nar):
     """(first-person-plural matches, second-person matches outside quotation marks)."""
+    nar = straight(nar)
     return len(WE.findall(nar)), len(YOU.findall(QUOTED.sub(" ", nar)))
 
 
@@ -140,7 +101,7 @@ SELF_CORRECTION = [
 
 def scan_self_correction(nar):
     """Every self-correction or filler marker in a narration paragraph: list of (name, matched text)."""
-    hits = []
+    nar, hits = straight(nar), []
     for pat, name in SELF_CORRECTION:
         for m in pat.finditer(nar):
             hits.append((name, nar[max(0, m.start() - 20):m.end() + 20].strip()))
@@ -150,7 +111,7 @@ def scan_self_correction(nar):
 # ---------------------------------------------------------------------------
 # Every deliverable: dashes, contrastive constructions, evaluative filler
 # (writing.md, "Every deliverable"). Other skills keep their own copy of these lists, for example
-# scripts/guiderules.py; a change here is made there too.
+# guiderules.py; a change here is made there too.
 # ---------------------------------------------------------------------------
 CONTRASTIVE = [
     (r"\bnot (just|only|merely|simply)\b", "not just / not only"),
@@ -165,27 +126,3 @@ EVALUATIVE = [
     "cutting-edge", "cutting edge", "game-changing", "game changer", "revolutionary", "remarkable",
     "incredible", "stunning", "groundbreaking", "unprecedented", "breathtaking", "amazing",
 ]
-
-
-def scan_prose(text):
-    """Every "Every deliverable" violation in a block of prose: list of (name, matched text).
-
-    Dashes, contrastive constructions and evaluative filler. The caller decides whether a hit
-    is an error or a warning, and is responsible for stripping anything exempt (a pasted prompt,
-    a quoted practitioner) before calling.
-    """
-    hits = []
-    for ch, name in (("—", "em dash"), ("–", "en dash")):
-        idx = text.find(ch)
-        if idx >= 0:
-            hits.append((name, text[max(0, idx - 25):idx + 25].strip()))
-    low = text.lower()
-    for pat, name in CONTRASTIVE:
-        m = re.search(pat, low)
-        if m:
-            hits.append((f"contrastive construction ({name})", text[max(0, m.start() - 10):m.end() + 10].strip()))
-    for w in EVALUATIVE:
-        m = re.search(rf"\b{re.escape(w)}\b", low)
-        if m:
-            hits.append((f"evaluative filler '{w}'", text[max(0, m.start() - 20):m.end() + 20].strip()))
-    return hits

@@ -29,7 +29,7 @@ Each move has one rule and one thing it means for a scene. They apply to every c
 
 ## One talk, cut into scenes
 
-Write the whole segment as one continuous talk, then cut it at the scenes. Each scene carries on from the one before; the first sentence of a scene continues the thought the last one ended on. Hand over between topics inside the speech ("And once the line is drawn, someone has to act on it."), never with a label or a number. Before a segment is reported, read all its narration in order as one talk (`python {SKILL}/scripts/monologue.py {segment}`) and fix every join that sounds like a new report paragraph, a slide caption or a list, the same word three times running, the same idea closing one scene and opening the next, two scenes opening on the same word, and any sentence nobody would say to a class.
+Write the whole segment as one continuous talk, then cut it at the scenes. Each scene carries on from the one before; the first sentence of a scene continues the thought the last one ended on. Hand over between topics inside the speech ("And once the line is drawn, someone has to act on it."), never with a label or a number. Before a segment is reported, read all its narration in order as one talk (`python backend/engine/monologue.py {segment}`) and fix every join that sounds like a new report paragraph, a slide caption or a list, the same word three times running, the same idea closing one scene and opening the next, two scenes opening on the same word, and any sentence nobody would say to a class.
 
 ## Banned, because it sounds generated
 

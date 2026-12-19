@@ -62,7 +62,7 @@ The narration stays one paragraph per slide and stays the source of truth: prove
         beat: "Four empty rungs of a ladder fade in to the right of the padlock"
 ```
 
-- `python <skill>/scripts/build_scenes.py segment{M} --suggest` prints a `cues` block per slide, split automatically at sentence ends, then semicolons, commas and conjunctions, every line 70 characters or fewer. Paste it under each slide's narration and write the beats. Move a break when a line splits a name or a number from its noun.
+- `python backend/engine/build_scenes.py segment{M} --suggest` prints a `cues` block per slide, split automatically at sentence ends, then semicolons, commas and conjunctions, every line 70 characters or fewer. Paste it under each slide's narration and write the beats. Move a break when a line splits a name or a number from its noun.
 - The cue texts joined with single spaces must equal the narration. To change the words, change the narration and the cue together; the builder refuses a mismatch and shows the first difference.
 - `dur` on a cue is optional: the floor (words / 2.4 + 0.3 s) is computed. Set it only when a visual needs longer than the line takes to say. With a voice, the voice sets every line's length anyway.
 - A line ending in a comma is fine: the free voices speak it as part of the sentence. Keep the split where a speaker would breathe.
@@ -75,4 +75,4 @@ The narration stays one paragraph per slide and stays the source of truth: prove
 ## Motif and pronunciation
 
 - `motif` (top level, optional): the one word the segment is built around. When set, the subtitle checker requires it in the first scene and in the last scene's lines.
-- `pronounce` (top level, optional): a map from the written form to the spoken form, for every name the voice notes say is read differently: `{SpaceXSI: "Space X S I", 1Password: "one password", GitHub: "git hub"}`. The page applies it to every voice (Edge, the default; Kokoro; OpenAI) and `module-animator/pipelines/generate_scene_video.py` applies it too; the subtitle keeps the written form. Edge reads no instructions, so the map is the only way to fix a name: every respelling in `voice_notes` belongs in it. Spell the spoken form the way Edge reads plain English (`toe mah so ner ven ya`), and listen to it once.
+- `pronounce` (top level, optional): a map from the written form to the spoken form, for every name the voice notes say is read differently: `{SpaceXSI: "Space X S I", 1Password: "one password", GitHub: "git hub"}`. The page applies it to every voice (Edge, the default; Kokoro; OpenAI) and `backend/engine/generate_scene_video.py` applies it too; the subtitle keeps the written form. Edge reads no instructions, so the map is the only way to fix a name: every respelling in `voice_notes` belongs in it. Spell the spoken form the way Edge reads plain English (`toe mah so ner ven ya`), and listen to it once.

@@ -10,7 +10,7 @@ STRUCTURE
 SCRIPT (as spoken)
 <Parts 1 to 3 joined into one paragraph, exactly as the speaker says it. 65 to 88 words.>
 
-Check it: python <skill>/scripts/intro_outro.py check-intro <this file>
+Check it: python backend/engine/intro_outro.py check-intro <this file>
 Rules: references/intro-outro.md. Example, shipped for "Version Control with Git":
 
   Hi everyone. Most of us have a folder like this somewhere: report, report final, report final two, and one called

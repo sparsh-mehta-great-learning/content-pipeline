@@ -53,6 +53,6 @@ An `excerpt` of code is allowed only when the profile allows it (a profile's `wr
 | `tagline` | one grey line, 65 characters or fewer, in the narration's words |
 | `idea` | one line: the one visual idea (what moves, what the learner sees); audit only, never drawn |
 | `labels` | the on-screen labels, one to four words each |
-| `narration`, `cues`, `sources` | as in `assets/segment-spec.md` |
+| `narration`, `cues`, `sources` | as in `knowledge/templates/segment-spec.md` |
 
 The slide layouts of the slide pipeline (`bullets`, `two_card`, `three_column`, `grid_2x2`, `numbered_list`, `table`, `stat_hero`, `two_number`, `pivotal_moment`, `timeline`, `flow`, `artifact`) are still accepted so a segment converted from slides builds unchanged. Never plan a new module with them.

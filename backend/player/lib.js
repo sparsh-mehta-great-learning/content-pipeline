@@ -8,12 +8,21 @@
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
 
-  const C = {
+  // Colours and font come from backend/brand/brand.yaml (build_preview.py puts them in window.__BRAND__).
+  // The values below are only fallbacks for a page built without it.
+  const BRAND = window.__BRAND__ || {};
+  const C = Object.assign({
     navy: '#0E39A9', blue: '#1974D2', black: '#000000', ink: '#222222', grey: '#7A8499',
     tint1: '#EEF4FD', tint2: '#D5E4F8', tint3: '#A9C6EE', white: '#FFFFFF',
     // Semantic only: use where the colour carries meaning (stop / go / warning).
     red: '#D93025', green: '#1E9E5A', yellow: '#F5B800'
-  };
+  }, BRAND.colors || {});
+  const FONT = `${BRAND.font || 'Montserrat'}, Arial, sans-serif`;
+  // The brand font travels inside the page (window.__FONT_CSS__): use it for the live stage too, so the preview
+  // needs no internet and shows exactly the font the exported MP4 frames use.
+  if (window.__FONT_CSS__) {
+    const st = document.createElement('style'); st.textContent = window.__FONT_CSS__; document.head.appendChild(st);
+  }
   // Fixed content area: below the title block, above the copyright line.
   const AREA = { x: 84, y: 190, w: 1752, h: 830 };
 
@@ -30,7 +39,7 @@
 
   function makeHelpers(g, root) {
     const h = {
-      C, AREA, clamp, lerp, ease, g, root,
+      C, FONT, AREA, clamp, lerp, ease, g, root,
       t: 0, dur: 0, cues: [], speed: 1,
 
       cue(i) {
@@ -84,7 +93,7 @@
       label(text, cx, cy, o = {}) {
         const t = h.el('text', {
           x: cx, y: cy, 'text-anchor': o.anchor || 'middle', 'dominant-baseline': 'central',
-          'font-family': 'Montserrat, Arial, sans-serif', 'font-size': o.size || 30,
+          'font-family': FONT, 'font-size': o.size || 30,
           'font-weight': o.weight || 600, 'font-style': o.italic ? 'italic' : null, fill: o.color || C.ink
         }, o.parent || g);
         t.textContent = text;
@@ -172,10 +181,10 @@
     if (svg.querySelector('#gl-soft')) return;
     const defs = document.createElementNS(NS, 'defs');
     defs.innerHTML = '<filter id="gl-soft" x="-50%" y="-50%" width="200%" height="230%">' +
-      '<feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0E39A9" flood-opacity="0.18"/></filter>';
+      '<feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="' + C.navy + '" flood-opacity="0.18"/></filter>';
     svg.insertBefore(defs, svg.firstChild);
   }
 
-  window.GL = { C, AREA, ease, clamp, lerp, makeHelpers, installDefs };
+  window.GL = { C, FONT, AREA, ease, clamp, lerp, makeHelpers, installDefs };
   window.SCENES = window.SCENES || {};
 })();
