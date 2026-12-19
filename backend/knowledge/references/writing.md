@@ -6,7 +6,7 @@ Every word this skill produces follows this guide: the reconciliation file, the 
 
 ## Every deliverable
 
-**Dashes.** Em dashes are banned everywhere, for any reason. En dashes are banned in normal writing; the one permitted use is a spaced last resort when a structural break cannot be resolved by commas, semicolons, colons or parentheses, and then it has exactly one space on each side. Hyphens are for compound words only (well-being, tool-agnostic), never to separate clauses, add emphasis or mark a break in thought. Prefer restructuring the sentence to any dash. Commas, semicolons, colons and parentheses do the jobs dashes used to do.
+**Dashes.** Em dashes are banned everywhere, for any reason. En dashes are banned everywhere in narration, subtitles and on-screen text, with no exception; the checker fails them. In the other deliverables (plans, notes, replies) the one permitted use is a spaced last resort when a structural break cannot be resolved by commas, semicolons, colons or parentheses, and then it has exactly one space on each side. Hyphens are for compound words only (well-being, tool-agnostic), never to separate clauses, add emphasis or mark a break in thought. Prefer restructuring the sentence to any dash. Commas, semicolons, colons and parentheses do the jobs dashes used to do.
 
 **Active voice**, unless it is grammatically impossible.
 
@@ -21,7 +21,7 @@ Every word this skill produces follows this guide: the reconciliation file, the 
 
 **No rhetorical feints.** No set-ups, throat-clearing or phrases that dress a statement before delivering it.
 
-**No evaluative filler.** No subjective qualifiers or value judgments unless directly quoting someone. The checker fails on: impressive, powerful, robust, seamless, seamlessly, transformative, exciting, cutting-edge, game-changing, game changer, revolutionary, remarkable, incredible, stunning, groundbreaking, unprecedented, breathtaking, amazing. Replace the adjective with the fact that earned it.
+**No evaluative filler.** No subjective qualifiers or value judgments unless directly quoting someone. The checker fails on: impressive, powerful, robust, seamless, seamlessly, transformative, exciting, cutting-edge, game-changing, game changer, revolutionary, remarkable, incredible, stunning, groundbreaking, unprecedented, breathtaking, amazing, innovative. It warns on great, terrific, fantastic and best-in-class, which are sometimes plain description. Replace the adjective with the fact that earned it. The lists live in one place, `backend/engine/textrules.py` (`EVALUATIVE`, `EVALUATIVE_SOFT`, and `MACHINE_WORDS` for the machine-sounding words in `narration-style.md`, "Banned"), so every checker gives a word the same severity.
 
 **No framing of the reader's input.** Never open a reply with a phrase that frames the user's idea as significant, thought-provoking or novel. Engage with the content.
 
@@ -49,13 +49,23 @@ A reader with the sound off must follow every scene from its title, tagline, lab
 - **Never "Label: value"** on screen (the MONITOR caption is the one place a label and a colon are allowed). Name the object with a label and let the narration give the value, or draw the value as the object.
 - **Never a bare quote.** A quotation carries, in the same sentence, who said it and what follows from it: "Anthropic's advice is to show the prompt to a colleague with little context, because a confused colleague means a confused model."
 - **A takeaway tile**, when a scene has one, is one complete sentence of six words or more, about 100 characters at most, that a reader understands alone.
-- **A table or list holds at most five rows,** every cell a phrase of one line.
+- **A table or list holds at most five rows** (six for the module objectives list), every cell a phrase of one line.
 - **Numbers on screen** may use digits ("3 billion", "8 September 2026"). Any scene that carries a digit in its text or narration needs a `sources` list (see `provenance.md`).
 - **Dates** are "March 2025" or "8 September 2026", with no ordinal suffixes.
 - **Model and product names** appear exactly as the vendor writes them.
 - **MONITOR captions** start with the word MONITOR. The worker draws the caption in `scenes.js` (`scene-design.md`); check it on the sheets. Before release, each MONITOR caption is either rewritten as a learner-facing caption starting "Note:" (set in blue), keeping only what helps the learner, or removed when nothing in it does; the full flag stays in provenance.
 - **The agenda names its terms.** An agenda item that promises definitions names every term it will define, so a reader with the sound off knows what is coming: "Define foundation model, token, next-token prediction and hallucination." Never "Define four terms the explanation depends on". The other items name their object the same way: "Compare ChatGPT, Claude and Gemini on memory", never "Compare the tools".
+- **No stale text.** Everything on screen belongs to what the voice is saying now or to the picture being built, in the narration's words; what the voice has finished with is dimmed or gone; no template or placeholder text (`scene-design.md`, "No stale text").
 - **Captions and notes carry a fact.** A caption gives a source, a date, a caveat or a MONITOR flag that a reader needs. It never exists to say where a rule came from inside the program; delete that caption, and leave the slot empty when nothing else belongs there.
+
+## Subtitles
+
+The subtitle lines are the narration, cut for reading. The cues of a scene, joined in order, are its narration word for word.
+
+- **Each cue is one subtitle line of 70 characters or fewer**; the checker fails a longer one. Cut at a sentence or clause break, never mid-phrase, and never shorten a sentence to make it fit: split it into two lines instead.
+- **Every line carries a beat**, the visual change it triggers, so the picture moves with the voice.
+- **Typographic quotes and apostrophes** (’ “ ”), never straight ones; no arrow glyphs; no dashes.
+- **Spoken forms**: numbers, dates and currency are spelled as the voice says them (see "Spoken forms"), because the subtitle shows what the voice says.
 
 ## Narration: openers
 
@@ -141,6 +151,7 @@ The learner has the video and nothing else. Not the briefs, not the plan, not th
 - Product names: write them as spoken and add a pronunciation line to the voice notes: "GPT-5.6 Sol is read G P T five point six Sol". Names such as Sonnet, Opus or Gems that are ordinary words need a line saying so.
 - Currency: "fifteen hundred dollars a month", "eight cents per session hour".
 - Acronyms: spelled out on first use in the module, then the acronym as letters if it is spoken that way in practice.
+- Pace: 170 words a minute is the planning and runtime figure (the profile's `limits.wpm`; segment caps and scene ceilings use it). Two point four words a second (words / 2.4 + 0.3 s a line) is the subtitle timing floor, the shortest a line may stay up; it is not the speaking rate.
 
 ## Voice notes block
 
@@ -152,7 +163,7 @@ Every spec carries `voice_notes`, two lines or more. Edge reads no instructions,
 
 ## Hand-offs
 
-Each segment's last sentence, the end of its summary narration, points forward in one clause without announcing ("which is where the next segment starts" is fine; "in the next segment we will" is not). It refers to the next segment by content or title, never by number. The module's last segment ends on the landing, with no forward pointer.
+Each segment's last sentence, the end of its summary narration, points forward in one clause without announcing ("which is where the next segment starts" is fine; "in the next segment we will" is not). It refers to the next segment by content or title, never by number. Segments in a module play in order, so this pointer is allowed. The module's last segment ends on the landing, with no forward pointer. The intro and outro text are different: they carry no pointer to another video (`intro-outro.md`).
 
 ## What the checker enforces
 
@@ -163,7 +174,7 @@ Each segment's last sentence, the end of its summary narration, points forward i
 | Segment frame: cover, agenda, content, summary; final segment summary, module close, landing; content scenes over the cap | error | the spec | `segment-planning.md`, "The segment frame" |
 | Em dash or en dash | error | narration and subtitles | Every deliverable |
 | Contrastive construction ("not just X", "isn't X, it's Y", "rather than just", "not about X but Y", "less about X, more about Y") | error | narration | Every deliverable |
-| Evaluative filler, the listed words | error | narration | Every deliverable |
+| Evaluative filler, the listed words (the softer words warn) | error | narration and subtitles | Every deliverable |
 | Production vocabulary (brief, the reconciliation file, provenance, MONITOR, verify as an instruction, before publishing, publish date, flag on this slide, the production build) | error | narration | What the listener has |
 | Generic source reference ("one report says", "the primary sources", "one of them says", "the record says", "unreconciled", "single-source") | error | narration | What the listener has |
 | Arc vocabulary spoken as a name ("the click for this segment", "that is the landing", "the hand-off", "the module close") | error | narration | What the listener has |
@@ -172,16 +183,17 @@ Each segment's last sentence, the end of its summary narration, points forward i
 | "hands-on" or "hands on" | error | narration | What the listener has |
 | A rule-pack hit (the profile's `rule_packs`) | error | narration and on-screen text | Program rules |
 | Two scenes open with the same five words | error | narration | Openers |
-| Segment over the profile's cap (default eight minutes at 170 words per minute) | error | narration | Voice, "Shape" |
-| Subtitle line over 70 characters, straight quotes, a line without a beat, logic flow (an answer with no question before it) | error | subtitles | `script-design-principles.md` |
+| Segment over the profile's cap (default eight minutes at 170 words per minute) | error | narration | Spoken forms (pace); the profile's `limits` |
+| Subtitle line over 70 characters, straight quotes, logic flow (an answer with no question before it) | error | subtitles | Subtitles; `script-design-principles.md`, "Logic flow" |
+| A line without a beat | warning | subtitles | Subtitles |
 | First person singular outside a quotation; a machine or marketing word; a generated-sounding phrase or shape (`narration-style.md`, "Banned") | error | narration | `narration-style.md` |
 | Passive voice, "instead of" or "the point is", a vocal filler, sentences averaging over 24 or under 9 words, marker overuse ("in other words", "simply"), fewer than half the content scenes posing a question | warning | narration | `narration-style.md` |
 | A date, "currently", "today" or a forecast, when the profile switches on the `evergreen` pack | error | narration and on-screen text | `narration-style.md`, "Evergreen" |
 | Opener under eight words, ending with a colon, a topic announcement, or an eye-direction opener | warning | narration | Openers |
-| Self-correction or restart marker ("sorry", "or rather", "let me be exact", mid-sentence "well,", an ellipsis) | warning | narration | Voice, "Register" |
-| First-person plural absent from half the scenes | warning | narration | Voice |
-| "you" or "your" three or more times in one scene, outside quotation marks | warning | narration | Voice |
-| Content scene over 90 seconds; `agenda`, `summary` or `landing` over 60 (there is no minimum length) | warning | narration | Voice, "Shape" |
+| Self-correction or restart marker ("sorry", "or rather", "let me be exact", mid-sentence "well,", an ellipsis) | warning | narration | `narration-style.md`, "The voice" |
+| First-person plural absent from half the scenes | warning | narration | `narration-style.md`, "The voice" |
+| "you" or "your" three or more times in one scene, outside quotation marks | warning | narration | `narration-style.md`, "The voice" |
+| Content scene over 90 seconds; `agenda`, `summary` or `landing` over 60 (there is no minimum length) | warning | narration | Spoken forms (pace); the profile's `limits` |
 | Digits anywhere in narration | warning | narration | Spoken forms |
 
 `backend/engine/build_scenes.py` refuses, before anything is built, a scene with digits and no `sources`, cue texts that do not join to the narration, and a spec without a known `profile`.

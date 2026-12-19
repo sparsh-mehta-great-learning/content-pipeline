@@ -78,6 +78,8 @@ e, _ = errors_of(spec(["cover", "agenda", "two_card", "summary", "flow", "landin
 check("final segment without a close scene fails", any("`close`" in x for x in e))
 e, _ = errors_of(spec(["cover", "agenda"] + ["two_card"] * 6 + ["summary"]))
 check("seven content scenes fail the cap of six", any("7 content scenes" in x for x in e))
+e, _ = errors_of(spec(["cover", "agenda", "list"] + ["definition"] * 5 + ["summary"]))
+check("the module objectives list does not count toward the cap", not any("content scenes" in x for x in e))
 
 # Scene kinds (scene-kinds.md): the frame accepts `close`, and a bad kind is refused with the known kinds
 new_final = ["cover", "agenda", "definition", "summary", "close", "landing"]
@@ -165,7 +167,7 @@ check("script.json carries profile voice", B.to_script(sp)["edge_voice"] == load
 # intake.py check on a hand-written file
 with tempfile.TemporaryDirectory() as d:
     f = Path(d) / "module-inputs.md"
-    f.write_text("# Module inputs\n\n## Week\n\n3\n\n## Week name\n\nTest Week\n\n## Learning outcomes\n\n"
+    f.write_text("# Module inputs\n\n## Week\n\n3\n\n## Week name\n\nTest Week\n\n## Prerequisites\n\n- How an agent calls tools\n\n## Learning outcomes\n\n"
                  "1 - Do one thing.\n2 - Do another.\n\n## Conceptual topics\n\n1 - First: a; b\n2 - Second\n\n"
                  "## Tools\n\nClaude, ChatGPT\n\n## Hands-on exercises\n\n1. An exercise\nFunction: Finance\n", encoding="utf-8")
     r = subprocess.run([sys.executable, str(HERE / "intake.py"), "check", "--profile", "ainp_sample", str(f)],
@@ -177,6 +179,50 @@ with tempfile.TemporaryDirectory() as d:
     r = subprocess.run([sys.executable, str(HERE / "intake.py"), "check", "--profile", "ainp_sample", str(f)],
                        capture_output=True, text=True, encoding="utf-8")
     check("intake check fails a file missing sections", r.returncode == 1)
+
+# Storyline, stale text, prerequisites (references/narrative-arc.md, scene-design.md "No stale text")
+def story(sp):
+    e, w = [], []
+    C.story_checks(sp, e, w)
+    return e, w
+
+
+ST = {"follows": "a planning team", "situation": "a plan that falls apart", "anchors": ["careful plan", "the plan"]}
+e, w = story(spec(good))
+check("a spec without a storyline is an error", any("storyline" in x for x in e))
+e, w = story(spec(good, storyline=ST))
+check("every story scene naming an anchor passes", not e and not [x for x in w if "storyline" in x])
+sp = spec(good, storyline=ST)
+sp["slides"][3]["narration"] = "An agent reads the ticket and decides which tool to call before it answers anyone."
+e, w = story(sp)
+check("a story scene that drops the storyline warns", any("scene 4" in x and "storyline drops out" in x for x in w))
+sp = spec(good, storyline=ST)
+sp["slides"][1]["narration"] = "An agenda narration with no anchor at all, which is fine for a frame scene like this one."
+e, w = story(sp)
+check("the agenda is not held to the storyline", not [x for x in w if "scene 2" in x])
+try:
+    spec(good, storyline={"follows": "x", "situation": "y", "anchors": []})
+    check("a storyline without anchors is refused", False)
+except B.SpecError:
+    check("a storyline without anchors is refused", True)
+sp = spec(good, storyline=ST)
+sp["slides"][2]["labels"] = ["Careful plan", "Quarterly forecast"]
+e, w = story(sp)
+check("a label the narration never says warns", any("Quarterly forecast" in x for x in w) and not any("Careful plan" in x for x in w))
+sp = spec(good, storyline=ST)
+sp["slides"][2]["labels"] = ["{label}"]
+sp["slides"][3]["narration"] = NAR + " TODO: add the example here."
+e, w = story(sp)
+check("placeholder text on screen is an error", any("scene 3 on-screen" in x and "placeholder" in x for x in e))
+check("placeholder text in narration is an error", any("scene 4 narration" in x and "placeholder" in x for x in e))
+e, w = story(spec(good, storyline=ST, prerequisites="how an agent plans and calls tools"))
+check("segment 1 without the prerequisite line warns", any("already knows" in x for x in w))
+sp = spec(good, storyline=ST, prerequisites="how an agent plans and calls tools")
+sp["slides"][0]["narration"] = NAR + " We already know how an agent plans its steps and calls its tools, so we go straight on."
+e, w = story(sp)
+check("segment 1 with the prerequisite line passes", not any("already knows" in x for x in w))
+e, w = story(spec(good, storyline=ST, prerequisites="how an agent plans", segment=2))
+check("later segments are not asked to restate the prerequisites", not any("already knows" in x for x in w))
 
 print(f"\n{'all passed' if not FAILS else str(len(FAILS)) + ' failed'}")
 sys.exit(1 if FAILS else 0)

@@ -13,6 +13,10 @@ voice_notes:
   - Numbers and durations are spoken as words, "four hundred hours", "four weeks", "thirty percent".
 pronounce:
   "P&L": "P and L"
+storyline:
+  follows: a claims team lead and the finance lead reviewing the team's AI pilot
+  situation: the pilot reports four hundred hours saved a month, and finance asks where that shows up in the P and L
+  anchors: [claims team, team lead, finance lead, finance, the team]
 slides:
   - layout: cover
     title: Does It Pay Back

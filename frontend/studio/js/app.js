@@ -81,9 +81,9 @@
       inputs: h('textarea', { class: 'code', id: 'inputs', placeholder: '# Module inputs: ...' }),
       links: h('textarea', { id: 'links', placeholder: 'https://example.com/paper.pdf\nhttps://example.com/article' }),
       voiceName: h('input', { type: 'text', id: 'voice-name', placeholder: 'leave empty for the default' }),
-      rate: h('input', { type: 'text', id: 'voice-rate', placeholder: '+0%' }),
+      rate: h('input', { type: 'text', id: 'voice-rate', placeholder: '+0% (Edge only)' }),
     };
-    const engine = name => h('label', {}, h('input', { type: 'radio', name: 'engine', value: name, checked: name === 'edge' }),
+    const engine = name => h('label', {}, h('input', { type: 'radio', name: 'engine', value: name, checked: name === ((cfg.voice || {}).default_engine || 'edge') }),
       name === 'edge' ? h('span', {}, h('strong', {}, 'Edge'), ' — free, no key. ', h('span', { class: 'muted small' }, (voices.edge || {}).voice || ''))
                       : h('span', {}, h('strong', {}, 'OpenAI'), ' — paid, needs OPENAI_API_KEY. ', h('span', { class: 'muted small' }, (voices.openai || {}).voice || '')));
     const submit = h('button', { class: 'primary', type: 'submit' }, 'Start run');

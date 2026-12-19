@@ -5,7 +5,7 @@ Plain HTML, CSS and JavaScript, no build step. The API serves it at http://local
 | File | Does |
 |---|---|
 | `index.html` | page shell |
-| `css/studio.css` | styles; colours from the video player's GL palette |
+| `css/studio.css` | styles; colours come from `GET /api/brand` (`backend/brand/brand.yaml`); the values in the CSS are fallbacks |
 | `js/api.js` | every call to the backend (`/api/...`) |
 | `js/markdown.js` | safe markdown rendering for plans, briefs and review sheets (escapes everything; offline) |
 | `js/app.js` | routes `#/` runs, `#/new` new run, `#/run/<id>` run page, `#/run/<id>/files/<path>` files |

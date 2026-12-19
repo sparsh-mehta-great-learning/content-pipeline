@@ -1,14 +1,12 @@
 # Copy this folder to profiles/<program>/ and fill every line. Paths are relative to the repository root.
+# Limits are ceilings: the checks never enforce a minimum, so each range starts at 0.
 # Leave `sheet` out when the program has no master sheet: module-inputs.md is then written by hand.
 
 program: "{Program name}"
 unit: Week                             # what one module is called; headings in module-inputs.md use it
 
-research_glob: "research/research-brief-*.md"   # the documents planning reads, relative to the unit folder
-output_folder: animated-video
-
 sheet:
-  path: "{path/to/master-sheet.xlsx}"
+  path: "{path/to/master-sheet.xlsx}"   # read only by `engine/intake.py sheet`
   tab: "{sheet tab name}"
   header_row: 1                        # the row that holds the column names
   key: "{column that identifies the unit, e.g. Week #}"
@@ -27,6 +25,9 @@ inputs:
 audience: >
   {Who watches, in one or two sentences, and what they do not know.}
 
+prerequisites: >                       # what every learner has completed before these units; the videos never re-teach it
+  {e.g. They have finished the Agents course: they know how an agent plans its steps and calls tools.}
+
 module_close_readers:                  # exactly three; the final segment gives each one a one-line takeaway
   - "{reader} can"
   - "{reader} can"
@@ -35,16 +36,15 @@ module_close_readers:                  # exactly three; the final segment gives 
 limits:
   wpm: 170
   segment_minutes: [0, 8]      # a ceiling only: shorter is fine when every point is taught
-  content_scene_seconds: [45, 90]
-  short_scene_seconds: {agenda: [20, 60], summary: [20, 60], landing: [0, 60], list: [15, 60], close: [20, 60]}
+  content_scene_seconds: [0, 90]
+  short_scene_seconds: {agenda: [0, 60], summary: [0, 60], landing: [0, 60], list: [0, 60], close: [0, 60]}
   content_scenes_max: 6
 
 voice:
   edge_voice: en-US-AndrewMultilingualNeural
   edge_rate: "+0%"
 
-rule_packs: []                         # course_label, dev_format
+rule_packs: []                         # any of: course_label, dev_format, evergreen
 writing_additions: writing.md          # program-only narration rules and examples; delete the line if none
-research_prompt: research-prompt.md    # the program's research prompt template, if it has one
-seed_material: []
+research_prompt: research-prompt.md    # programme research rules added to the research stage; delete the line if none
 intro_outro: false

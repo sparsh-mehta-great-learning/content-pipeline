@@ -25,7 +25,7 @@ Each move has one rule and one thing it means for a scene. They apply to every c
 8. **Hedge where a claim is a rule of thumb.** "Very probably", "perhaps", "in most cases". Commit to the claim, then mark how firmly. Never hedge in the first person.
 9. **Call back with "Remember".** A new idea is hooked to something already built ("Remember the step limit?"). Modules stand alone, so the callback reaches only to earlier scenes of the same video.
 10. **Name the kind of evidence.** A study, a vendor's own figure, a staged rollout and an illustrative case are different things. Say which it was and what it does and does not show ("one randomised trial, so a strong hint rather than a rule"). An illustrative case is introduced as a case to picture, never as a reported event.
-11. **End on a limit, a thought or an invitation to try something.** Never a slogan, a flourish or a claim of mastery. Vary the recap opener from segment to segment ("So, to recap.", "Let's recap what we covered.", "So where have we got to?").
+11. **End on a limit, a thought or an invitation to try something.** Never a slogan, a flourish or a claim of mastery. Vary the recap opener from segment to segment, and make it a sentence of eight words or more that already carries content, never an announcement such as "So, to recap." ("So everything we built rests on one habit, checking an answer before we use it.", "Every check we added came from one invoice that looked right and was wrong.", "We started with forty customer emails and a noon deadline, and each one now has a rule.").
 
 ## One talk, cut into scenes
 
@@ -33,7 +33,7 @@ Write the whole segment as one continuous talk, then cut it at the scenes. Each 
 
 ## Banned, because it sounds generated
 
-The checker fails the build on these, in narration.
+The checker fails the build on these, in narration. The word list is shared by every checker (`backend/engine/textrules.py`, `MACHINE_WORDS`).
 
 - **Words:** leverage, empower, delve, holistic, synergy, paradigm, streamline, elevate, unpack, "deep dive", "dive into", game-changer, "navigate the landscape", "in today's fast-paced world", "in conclusion", "to sum up". (The evaluative words in `writing.md` stay banned too.)
 - **Phrases:** "here's the thing" and its kin, "the catch is", "the real question is", "notice that / notice how", quietly, surprisingly, "exactly why / what", "it turns out", "let that sink in", "the truth is".

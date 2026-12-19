@@ -33,15 +33,17 @@ import yaml
 
 import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine_paths as EP  # noqa: E402
-from textrules import straight  # noqa: E402
+from textrules import EVALUATIVE, scan_deixis, straight, word_hits  # noqa: E402
+from narrationrules import ARC, GENERIC_SOURCE, HANDS_ON, PRODUCTION, SEGMENT_NUMBER, scan_craft  # noqa: E402
+from check_script import META, META_RE  # noqa: E402
 SKILL = EP.BACKEND
 
 WORDS_MIN, WORDS_MAX = 65, 88          # about 30 s at the pipeline's pace
 FORWARD = r"\b(next video|next segment|next module|next lesson|up next|in the next|coming up|previous video|last video|earlier video)\b"
-FILLER = (r"\b(impressive|powerful|robust|seamless(ly)?|transformative|exciting|cutting-edge|game[- ]chang\w*|revolutionary|"
-          r"remarkable|incredible|stunning|groundbreaking|unprecedented|breathtaking|amazing)\b")
 CONTRAST = r"\bnot just\b|\brather than just\b|\bisn'?t\b[^.]*,\s*it'?s\b|\bnot about\b[^.]*\bbut\b"
-AI_TELLS = r"\b(the way through|here's the thing|let's dive|dive in|in today's|journey|unlock|harness|leverage|delve|game plan)\b"
+# Intro and outro tells on top of the shared narration rules (WARN). Machine words such as "leverage" and "delve" are
+# ERRORs through narrationrules.scan_craft; "harness" is allowed there, because a harness is a subject this skill teaches.
+AI_TELLS = r"\b(the way through|let's dive|dive in|in today's|journey|unlock|game plan)\b"
 BAD_OPENER = r"^(so|but|and|yes|no|now|then|that|this|it|that's|it's|here's)\b"
 
 
@@ -60,7 +62,8 @@ class Report:
 
 
 def lint_spoken(text, r, kind):
-    """Rules shared by the intro script and the outro voice-over."""
+    """Rules shared by the intro script and the outro voice-over (references/intro-outro.md, "Shared by both"): the
+    narration rules the segment's scenes get from check_animate.py, plus the length and stand-alone rules."""
     text = straight(text)                  # "isn’t" is checked like "isn't"
     words = len(text.split())
     if not WORDS_MIN <= words <= WORDS_MAX:
@@ -68,9 +71,27 @@ def lint_spoken(text, r, kind):
     if re.search(r"[—–]| - ", text): r.err(f"{kind}: dash; use a comma, colon or full stop")
     if re.search(r"\d", text): r.err(f"{kind}: digit; spell numbers as spoken")
     if re.search(FORWARD, text, re.I): r.err(f"{kind}: points to another video; intros and outros must stand alone")
-    for pat, name in ((FILLER, "evaluative filler"), (CONTRAST, "contrastive construction")):
-        m = re.search(pat, text, re.I)
-        if m: r.err(f"{kind}: {name} \"{m.group(0)}\"")
+    for w in word_hits(text, EVALUATIVE):
+        r.err(f"{kind}: evaluative filler \"{w}\"")
+    m = re.search(CONTRAST, text, re.I)
+    if m: r.err(f"{kind}: contrastive construction \"{m.group(0)}\"")
+    # the narration rules the segment's own scenes get (check_animate.py): eye direction, production and source
+    # vocabulary, first person, machine words, generated-sounding phrases, passive voice, sentence length
+    for name, hit in scan_deixis(text):
+        r.err(f"{kind}: directs the eye ({name}): \"{hit}\"")
+    low = text.lower()
+    for m in [m for m in META if m in low] + [name for rx, name in META_RE if rx.search(low)]:
+        r.err(f"{kind}: meta-commentary \"{m}\": say what happens instead")
+    for group, what in ((HANDS_ON, "hands-on exercise"), (PRODUCTION, "production vocabulary"),
+                        (GENERIC_SOURCE, "generic source reference"), (ARC, "arc vocabulary spoken"),
+                        (SEGMENT_NUMBER, "numbered segment")):
+        for pat, name in group:
+            m = re.search(pat, low)
+            if m:
+                r.err(f"{kind}: {what} ({name}): \"{text[max(0, m.start() - 12):m.end() + 12].strip()}\"")
+                break
+    for level, msg in scan_craft(text):
+        (r.err if level == "error" else r.warn)(f"{kind}: {msg}")
     m = re.search(AI_TELLS, text, re.I)
     if m: r.warn(f"{kind}: stock phrase \"{m.group(0)}\" reads as machine-written; say it plainly")
     you = len(re.findall(r"\byour?\b", text, re.I))

@@ -1,4 +1,4 @@
-# A gallery: it shows every scene kind once, so it breaks the frame's content cap and the runtime floor on purpose.
+# A gallery: it shows every scene kind once, so a real segment does not copy its choice of kinds.
 # A real segment follows references/segment-planning.md, "The segment frame". Narrations here are short stand-ins.
 profile: ainp_sample
 module: Fixture Module
@@ -11,14 +11,19 @@ learning_outcomes:
   - "Judge a vendor demo by what it leaves out (partly supported)"
 voice_notes:
   - Conversational pace, a host thinking aloud. Plain sentences, no rush.
-  - Read "Flare" and "Sunburst" as plain English words. Read dates in full spoken form.
+  - No product or model names in this segment. Numbers in words ("fifty percent"); dates in full spoken form.
+storyline:                            # the one story the whole video tells; every story scene names an anchor
+  follows: a designer and a legal reviewer with an approved product image
+  situation: legal wants one word in the headline changed, and the rest of the image must stay exactly as approved
+  anchors: [designer, legal reviewer, approved image, approved product image, headline]
+prerequisites: how an image model draws a picture from a prompt   # segment 1's cover says this in one sentence, then moves on
 slides:
   - layout: cover
     title: Every Scene Kind Once
     tagline: One word changed in an approved image
     idea: A designer, an approved image and a legal reviewer; a red outline lands on one word in the headline
     labels: [Designer, Approved image, Legal reviewer, One word]
-    narration: We have all sat in the meeting where the approved product image needs one word changed. The photography and layout are right, and legal wants a different word in the headline. For years that small request cost us a day, because the tools made a new picture and never left the old one alone. So what changed, and what did it cost the people who found out?
+    narration: We have all sat in the meeting where the designer brings the approved product image and it needs one word changed. The photography and layout are right, and the legal reviewer wants a different word in the headline. We already know how an image model draws a picture from a prompt, so we can start where that stops, with changing one small part and leaving the rest alone. For years that small request cost us a day, since the tools made a new picture and never left the old one alone. So what changed, and what did it cost the people who found out?
   - layout: agenda
     title: What this segment covers
     tagline: Three decisions, each tested against the evidence
@@ -28,41 +33,50 @@ slides:
       - Name the one problem the release set out to solve.
       - Explain how a regional edit is bounded in practice.
       - Judge a vendor demo by what it leaves out.
-    narration: That one changed word raises three questions, and each one is a decision we will have to make. We start with the problem the release set out to solve, because we cannot tell whether it is solved until we can name it. Then we look at how an edit is bounded in practice, and last at how to judge a demo by what it leaves out.
+    narration: That one changed word raises three questions, and each one is a decision we will have to make. We start with the problem the release set out to solve, since nobody can judge a fix for a problem they cannot name. Then we look at what bounds an edit in practice, and last at how to judge a demo by what it leaves out.
+  - layout: list
+    title: What we will be able to do
+    tagline: Two things a reviewer can do after this module
+    idea: Two outcome lines appear one per voice line beside numbered chips
+    labels: [Explain a bounded edit, Judge a vendor demo]
+    bullets:
+      - Explain how a regional edit is bounded in practice.
+      - Judge a vendor demo by what it leaves out.
+    narration: By the end of this module we will be able to explain how a regional edit is bounded in practice. We will also be able to judge a vendor demo by what it leaves out, which matters most when the demo looks finished.
   - layout: definition
     title: A regional edit
     tagline: Change one part and keep the rest
     idea: An image with a masked region; only the masked region redraws while the rest stays put
     labels: [Mask, Regional edit, Unchanged]
-    narration: Suppose we select only the headline of the approved image and ask for one word to change. The tool redraws that region and leaves every other pixel where it was. That is what we call a regional edit, and it is the whole point of the release, because the approved parts stay approved.
+    narration: Suppose the designer draws a mask over only the headline of the approved image and asks for one word to change. The tool redraws that masked region and leaves every other pixel unchanged. That is what we call a regional edit. Why does it matter so much to the legal reviewer? The approved parts stay approved, so nobody signs off twice.
   - layout: comparison
     title: Old pattern and new pattern
     tagline: A fresh picture against the same picture, edited
     idea: Two cards face each other; the old one replaces the image whole, the new one edits it in place
     labels: [Old pattern, New pattern, New picture, Same picture]
-    narration: Under the old pattern one request made one picture, and a small change meant a fresh generation that rarely kept what we had signed off. Under the new pattern the same request runs as an edit on the picture we already approved. So the old pattern restarted every approval, and the new one keeps them.
+    narration: Under the old pattern the designer's one request made one new picture, and a small change meant a fresh generation that rarely kept what we had signed off. Under the new pattern the same request runs as an edit on the approved image, so the picture stays the same picture. What does that save the legal reviewer? Every approval already given, since the old pattern restarted each one.
   - layout: process
     title: One edit, step by step
     tagline: Select, instruct, redraw, check
     idea: An image travels a dotted path through four stops; the last stop is a check that can send it back
     labels: [Select, Instruct, Redraw, Check]
-    narration: First we select the region, then we write the instruction for it. The tool redraws only that region, and then we check the edges, because the boundary is softer than the marketing suggests. If the edge is wrong, the image goes back one step.
+    narration: Every edit the designer runs follows the same four steps, starting with the region we select. Then we write the instruction for it, and the tool redraws only that region. Is the job done at that point? Not yet, since the boundary is softer than the marketing suggests, so we check the edges of the headline. If an edge is wrong, the image goes back one step.
   - layout: number
     title: A vendor's own figure
     tagline: Latency, as the vendor reports it
     idea: One large percentage counts up with its label beneath it and a small caveat caption
     labels: [Lower latency]
-    narration: The vendor reports up to fifty percent lower latency than the prior release. That is the vendor's own number, measured on its own workloads, so it stays the vendor's number until someone repeats it.
+    narration: The vendor reports up to fifty percent lower latency than the prior release, which would mean the designer waits half as long for each headline edit. That is the vendor's own number, measured on its own workloads, so it stays the vendor's number until someone repeats it.
     sources:
       - claim: Up to 50 percent lower latency than the prior release
-        refs: [research-brief-claude]
+        refs: [research-brief-anthropic]
         date: 2026-09-08
   - layout: excerpt
     title: What the request says
     tagline: The instruction names the region
     idea: A five-line request in a panel; callouts mark the region, the change and the limit
     labels: [Region, Change, Limit]
-    narration: The request has three parts. It names the region to change, it says what the change is, and it says what must stay the same. A request without that last part leaves the boundary to the tool.
+    narration: A request that keeps the boundary in the designer's hands always carries three parts. It names the region to change, it says what the change is, and it sets the limit, what must stay the same. What happens when that limit is missing? The tool decides the boundary, and the legal reviewer finds out when the approved image has moved.
   - layout: summary
     title: What we established
     tagline: Three points, in the order we met them
@@ -72,15 +86,16 @@ slides:
       - The release solves one problem, which is changing a region without redoing the picture.
       - A regional edit is bounded by the mask we draw and the limit we state.
       - A demo shows what works, so we judge it by what it leaves out.
-    narration: So the release solves one problem, which is changing a region without redoing the picture. A regional edit is bounded by the mask we draw and the limit we state, and a demo shows only what works. Which is why the next question is what a demo leaves out.
+    narration: We started with the designer's one problem, a changed word in the headline, and the release answers it by changing a region without redoing the picture. The mask we draw and the limit we state bound every regional edit, and a demo shows only what works. Which is why the next question is what a demo leaves out.
   - layout: close
     title: What each of us takes away
-    tagline: One takeaway for each reader
+    tagline: One habit for each reader
     idea: Three columns build one per reader on the line that addresses that reader
     labels: [Designer, Reviewer, Lead]
-    narration: For the designer, the takeaway is to state the limit of every edit. For the reviewer, it is to check the edges before the colours. For the lead, it is to ask what the demo left out.
+    narration: Each of the three people in that meeting leaves with one habit. The designer states the limit of every edit. The reviewer checks the edges before the colours. The lead asks what the demo left out.
   - layout: landing
     title: One thing to keep
+    tagline: Name what stays before asking what changes
     idea: The closing sentence builds clause by clause, then holds
     text: Name what must stay the same before asking for a change.
     narration: Before we ask for a change, we name what must stay the same.

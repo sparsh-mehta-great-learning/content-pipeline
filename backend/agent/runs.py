@@ -2,13 +2,14 @@
 
 Layout of a run folder:
     manifest.json            status, stage, inputs summary, gate notes, errors
-    input/                   module-inputs.md, links.json (snapshot of what the user gave)
+    input/                   module-inputs.md, links.json, inputs.json (snapshot of what the user gave)
     sources/                 fetched link text + sources.json
-    research/                one brief per provider (+ raw responses)
-    animated-video/plan/     reconciliation.md, segment-plan.md, segment_plans/segmentN.md
+    research/                research-brief-<provider>.md, one per provider
+    animated-video/plan/     reconciliation.md, segment-plan.md, segment_plans/segmentN.md, review-sheet.md
+    feedback/                notes sent from the studio, 001.json ...
     animated-video/segmentN/ the engine's segment folder (spec, scenes.js, generated video)
     output/                  exported MP4 + SRT
-    logs/                    events.jsonl, llm.jsonl, tools.jsonl
+    logs/                    events.jsonl, llm.jsonl, tools.jsonl, errors.jsonl
 """
 from __future__ import annotations
 
@@ -120,7 +121,7 @@ def create(profile: str, unit_name: str, module_inputs: str, links: list[str] | 
     (inp / "links.json").write_text(json.dumps(links or [], indent=2), encoding="utf-8")
     _write_atomic(run.manifest_path, json.dumps({
         "id": run.id, "profile": profile, "unit_name": unit_name,
-        "voice": voice or {"engine": config.voice_settings().get("default_engine", "edge")},
+        "voice": {"engine": config.voice_settings().get("default_engine", "edge"), **(voice or {})},
         "status": "queued", "stage": STAGES[0], "gate_notes": {}, "errors": [],
         "created_at": _now(), "updated_at": _now(),
     }, indent=2, ensure_ascii=False))

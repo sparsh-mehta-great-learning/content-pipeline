@@ -1,11 +1,9 @@
 # AI for Business Value (leadership audience). Paths are relative to the repository root.
-# No master sheet: ai-business-value/module-inputs.md is written by hand from knowledge/templates/module-inputs-template.md.
+# No master sheet: module-inputs.md is written by hand from backend/knowledge/templates/module-inputs-template.md
+# (the studio's new-run form starts from it).
 
 program: AI for Business Value
 unit: Module
-
-research_glob: "research/research-brief-*.md"
-output_folder: animated-video
 
 inputs:
   required: [Module, Module name, Learning outcomes, Conceptual topics]
@@ -16,6 +14,8 @@ audience: >
   CMO), and directors who own a P&L or a transformation programme. They have used chat assistants and sat
   through vendor demos. They do not build models or write code, and they want to know which AI bets pay back,
   how to measure them, and what it takes to move from a pilot to a result on the P&L.
+
+prerequisites: ""     # what every learner has completed first (never re-taught; segment 1 says it in one sentence). Fill in.
 
 module_close_readers:
   - a CEO or business-unit head can decide
@@ -36,5 +36,4 @@ voice:
 # course_label and dev_format: leaders never see code, JSON or file formats on screen.
 rule_packs: [course_label, dev_format]
 writing_additions: writing.md
-seed_material: []
 intro_outro: true

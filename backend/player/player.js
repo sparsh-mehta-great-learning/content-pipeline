@@ -5,7 +5,7 @@
   const EXPORT = Q.has('export');
   document.body.classList.add(EXPORT ? 'export' : 'editable');
 
-  // Timing rules (keep in sync with SKILL.md)
+  // Timing rules (keep in sync with WPS in engine/build_scenes.py and engine/check_script.py)
   // EMB = the voice was made at build time (Edge TTS) and travels inside the page (window.__VOICE__). Its lines are
   // cut from one continuous reading per scene; after each line comes the pause edge_voice.py chose for it (`gaps`: longer
   // at a sentence end), so the listener has time to read the line and watch what it built. A cue's own `gap` (set by

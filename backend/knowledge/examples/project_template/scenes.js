@@ -1,4 +1,4 @@
-/* Scene animations for this video. Rules: see SKILL.md ("scenes.js API") and references/animation-patterns.md.
+/* Scene animations for this video. Rules: see prompts/segment_agent.md ("The scenes.js API") and references/animation-patterns.md.
  *
  * Build objects at their FINAL resting place in build(); in update() move/fade them relative to that
  * using h.set(el, {x, y, s, r, o}). Anchor every action to a subtitle line with h.seg(lineIndex, offset, duration),

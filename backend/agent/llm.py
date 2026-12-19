@@ -75,7 +75,7 @@ class Claude:
         if output_format:
             params["output_config"]["format"] = output_format
         client = self.client.with_options(timeout=float(cfg.get("timeout_seconds", 600)),
-                                          max_retries=int(cfg.get("retries", 2)))
+                                          max_retries=int(cfg.get("retries", 3)))
         t0 = time.monotonic()
         with client.beta.messages.stream(**params) as stream:
             message = stream.get_final_message()

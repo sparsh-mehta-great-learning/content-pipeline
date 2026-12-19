@@ -9,14 +9,14 @@ Each slide's `sources` list holds one entry per claim that a listener could disp
 | Field | Required | Meaning |
 |---|---|---|
 | `claim` | yes | the claim in one line, as it appears on the slide or in narration |
-| `refs` | yes | which documents carry it, each named by its file name without the extension, exactly as it appears in the research folder (for `research-brief-claude.md`, write `research-brief-claude`). Older specs call this field `briefs`; both are read |
+| `refs` | yes | which documents carry it, each named by its file name without the extension, exactly as it appears in the run's research folder (for `research-brief-anthropic.md`, write `research-brief-anthropic`). Older specs call this field `briefs`; both are read |
 | `url` | when the brief cites one | the source URL exactly as the brief cites it |
 | `date` | when the brief cites one | the accessed or published date the brief gives |
 | `contradiction` | when briefs disagree | the other reading, verbatim from the brief |
 | `side_taken` | when a contradiction exists | which reading the slide and narration use and why, in one line. The narration states that reading plainly; the other reading goes in the MONITOR caption, never into speech ("26 August in narration; the caption carries 27 August") |
 | `monitor` | when time-sensitive | `true` for pricing, limits, availability, benchmark figures, anything a brief flagged |
 
-A slide that carries digits and lists no sources fails the build. A source marked `monitor: true` forces a MONITOR caption onto the slide.
+A slide that carries digits and lists no sources fails the build. A source marked `monitor: true` requires the worker to draw a MONITOR caption on the slide in `scenes.js` (`scene-design.md`); nothing draws it automatically, so check it on the contact sheets.
 
 Two top-level spec fields feed the last section: `topic`, the conceptual topic in the inputs' wording, and `learning_outcomes`, the outcomes this segment serves, each with its status from `plan/reconciliation.md`, section 7.
 

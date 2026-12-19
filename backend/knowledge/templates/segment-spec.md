@@ -1,16 +1,18 @@
 # The segment spec (animated)
 
-A worker writes one YAML file per segment, `segment{N}/segment{N}.yaml`, and never touches the generated files by hand. `backend/engine/build_scenes.py` turns the spec into `scenes/script.json` (one scene per slide, one subtitle line per cue), `Segment{N}_video_script.md`, `Segment{N}_video_provenance.md` and the player, `Segment{N}_video.html`, which bundles `scenes/scenes.js` (the animation, written by the worker). `knowledge/templates/example-segment.yaml` shows every scene kind once (a gallery, so it breaks the frame's caps on purpose); a real segment follows the frame in `references/segment-planning.md`. `references/scene-design.md` says how each kind becomes a scene.
+A worker writes one YAML file per segment, `segment{N}/segment{N}.yaml`, and never touches the generated files by hand. `backend/engine/build_scenes.py` turns the spec into `scenes/script.json` (one scene per slide, one subtitle line per cue), `Segment{N}_video_script.md`, `Segment{N}_video_provenance.md` and the player, `Segment{N}_video.html`, which bundles `scenes/scenes.js` (the animation, written by the worker). `knowledge/templates/example-segment.yaml` shows every scene kind once (a gallery, so its choice of kinds is not a model); a real segment follows the frame in `references/segment-planning.md`. `references/scene-design.md` says how each kind becomes a scene.
 
 ## Fields for the animation and the voice
 
 | Where | Field | Meaning |
 |---|---|---|
-| top level | `motif` | optional; one word the segment is built around, required in the first scene and the last scene's lines when set |
+| top level | `motif` | optional; one word the segment is built around, required in the first scene and the last scene's lines when set. Without one the subtitle checker warns, and the worker justifies the missing motif in its report |
+| top level | `storyline` | required: `follows` (who the story is about), `situation` (what they are trying to do and the problem they hit), `anchors` (the names the narration keeps using). Every story scene (cover, teaching scenes, summary) names an anchor; `check_animate.py` fails a spec without a storyline and warns on a scene without an anchor (`references/narrative-arc.md`, "The storyline") |
+| top level | `prerequisites` | optional; what the learner already knows, from the plan. In segment 1 the cover says it in one sentence with "already" (the checker warns otherwise) |
 | top level | `edge_rate` | optional; Edge speaking rate (default: the profile's `voice.edge_rate`, `+0%`, Edge's natural pace); a negative rate stretches the audio and sounds slowed down, so use it only for one hard passage |
 | top level | `edge_voice` | optional; the Edge voice for this segment (default: the profile's `voice.edge_voice`); keep it the same across a module |
 | top level | `pronounce` | optional map, written form to spoken form (`SpaceXSI: "Space X S I"`); every voice reads the spoken form, the subtitle shows the written one |
-| slide | `tagline` | grey line under the scene title, 65 characters or fewer |
+| slide | `tagline` | required on every scene, the `landing` included: grey line under the scene title, 65 characters or fewer; `check_script.py` fails a scene without one |
 | slide | `idea` | optional; one line saying the one visual idea (what moves, what the learner sees); audit only, never drawn |
 | slide | `labels` | optional; the scene's on-screen labels, one to four words each; the checker warns on a longer one |
 | slide | `cues` | list of `{text, beat, dur?}`: the narration split into subtitle lines of 70 characters or fewer, each with the visual beat it triggers. Joined with spaces, the texts must equal the narration. `build_scenes.py <folder> --suggest` writes a first split |
@@ -46,21 +48,21 @@ slides:
     idea: Two pictures face each other; the old one is replaced whole, the new one is edited in place
     labels: [Old version, New version, New picture, Same picture]
     narration: >
-      One paragraph. No line breaks inside it. The first eight words are distinctive
-      and contain no digits. Numbers and dates are spelled out as spoken.
+      One paragraph. No line breaks inside it. The first sentence is a complete spoken
+      sentence of at least eight words. Numbers and dates are spelled out as spoken.
     sources:                          # required whenever the slide or narration carries a number, date, name or quote
       - claim: Up to 50 percent lower latency than the prior release
-        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        refs: [research-brief-openai, research-brief-anthropic, research-brief-gemini]
         url: https://openai.com/index/...        # as cited in the brief
         date: 2026-09-08
       - claim: Two to four times faster in one customer test
         refs: [research-brief-gemini]
         contradiction: One brief reports the vendor figure as "up to 50 percent", a different measurement.
-        side_taken: kept both figures and explained that they measure different things
-        monitor: true                 # forces a MONITOR caption onto the slide
+        side_taken: the narration gives the vendor's fifty percent figure, which three briefs carry; the MONITOR caption carries the customer test
+        monitor: true                 # requires the worker to draw a MONITOR caption in scenes.js
 ```
 
-`narration` and `layout` (the scene kind) are required on every scene. `title` is required on every kind except `landing` (where it defaults to "One thing to keep") and `cover` (where it is the segment title). `sources` is required on any scene that carries digits anywhere (on-screen text or narration); the build fails without it. A scene has no fixed content fields: the objects and labels are drawn in `scenes.js`, and the spec records them in `labels`.
+`narration` and `layout` (the scene kind) are required on every scene. `title` is required on every kind except `landing` (where it defaults to "One thing to keep"); the `cover` needs one too, usually the segment title. `tagline` is required on every scene. `sources` is required on any scene that carries digits anywhere (on-screen text or narration); the build fails without it. A scene has no fixed content fields: the objects and labels are drawn in `scenes.js`, and the spec records them in `labels`.
 
 ## On-screen text stands alone
 
@@ -101,4 +103,4 @@ python backend/engine/verify.py check  segment2/Segment2_video.html segment2/sce
 python backend/engine/verify.py sheets segment2/Segment2_video.html segment2/scenes/script.json segment2/_build/sheets
 ```
 
-`<skill>` is the skill folder (for example `.claude/skills/module-animator`) from the repository root. `check_animate.py` prints JSON and exits 1 on any error. Look at every sheet after every build.
+Inside a run the segment agent runs these as its `suggest_cues`, `build`, `check_review`, `verify_check` and `make_sheets` actions. `check_animate.py` prints JSON and exits 1 on any error. Look at every sheet after every build.

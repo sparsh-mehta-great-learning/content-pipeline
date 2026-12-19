@@ -1,8 +1,8 @@
 """Look at, and machine-check, a built preview.html before handing it over.
 
-    python verify.py check  preview.html project/script.json [--step 0.1]
-    python verify.py sheets preview.html project/script.json outdir [scene_id ...]
-    python verify.py at     preview.html project/script.json out.png  scene:line:offset [scene:line:offset ...]
+    python verify.py check  preview.html segment/scenes/script.json [--step 0.1]
+    python verify.py sheets preview.html segment/scenes/script.json outdir [scene_id ...]
+    python verify.py at     preview.html segment/scenes/script.json out.png  scene:line:offset [scene:line:offset ...]
 
 check   Samples the whole video every --step seconds (default 0.1) and reports, once per problem:
           OUT OF AREA    a visible shape or text outside GL.AREA (x 84-1836, y 190-1020)

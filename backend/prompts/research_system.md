@@ -8,7 +8,9 @@ The programme's profile (audience, unit naming, limits):
 {{profile_yaml}}
 </profile>
 
-The programme's own research instructions, which take precedence where they are more specific:
+The programme's own research rules. They take precedence on content and sources (audience, what to emphasise,
+source preferences, recency). The output format of the brief is fixed by the research prompt that follows, and these
+rules never change it:
 
 <program_research_prompt>
 {{program_research_prompt}}

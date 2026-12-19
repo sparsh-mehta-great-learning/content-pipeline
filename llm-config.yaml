@@ -38,6 +38,11 @@ stages:
     concurrency: 4          # segments built at once
     max_turns: 80           # tool-call turns per segment agent before it must stop
 
+  eval:                     # evals/judge_segment.py: model-graded review of finished segments (not a run stage)
+    provider: anthropic
+    model: claude-opus-5-5
+    effort: high
+
 voice:                      # the user picks one per run in the studio
   default_engine: edge
   engines:

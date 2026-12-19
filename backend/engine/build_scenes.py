@@ -27,7 +27,12 @@ The spec is described in knowledge/templates/segment-spec.md. The top-level `pro
 
     top level   motif: one word the whole segment is built around (checked in the first and last scene)
                 pronounce: {written: spoken} map; rewrites the text the voice reads, never the subtitle
-    per slide   tagline: grey line under the scene title (default: subheader, cover subtitle or takeaway when short)
+                storyline: {follows, situation, anchors: [...]} the one story the whole video tells (required
+                           by check_animate.py; every story scene's narration names one of the anchors)
+                prerequisites: what the learner already knows (from the plan); segment 1's cover says it in one
+                               sentence and the video never re-teaches it
+    per slide   tagline: grey line under the scene title (default: subheader, cover subtitle or takeaway when short);
+                         every scene needs one, the landing included: check_script.py fails a scene without one
                 scene_id: JS identifier for SCENES.<id> (default s01, s02, ...)
                 cues: list of {text, beat, dur?}. The texts joined with spaces must equal the narration exactly
                       (after whitespace and quote normalisation): the narration stays the source of truth for
@@ -232,6 +237,15 @@ def validate(spec):
     pr = spec.get("pronounce") or {}
     if not isinstance(pr, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in pr.items()):
         raise SpecError("'pronounce' must be a map of written form to spoken form, both strings")
+    st = spec.get("storyline")
+    if st is not None:
+        if not isinstance(st, dict) or not all(isinstance(st.get(k), str) and st[k].strip() for k in ("follows", "situation")):
+            raise SpecError("'storyline' needs 'follows' (who the story is about) and 'situation' (what they are trying to do), both text")
+        an = st.get("anchors")
+        if not (isinstance(an, list) and an and all(isinstance(x, str) and x.strip() for x in an)):
+            raise SpecError("'storyline.anchors' must list the names the narration keeps using (people, team, document)")
+    if spec.get("prerequisites") is not None and not isinstance(spec["prerequisites"], str):
+        raise SpecError("'prerequisites' must be text")
     if not spec["slides"] or not isinstance(spec["slides"], list):
         raise SpecError("'slides' must be a non-empty list")
     rate = spec.get("edge_rate") or spec["_profile"]["voice"]["edge_rate"]
@@ -408,7 +422,7 @@ def merge_player_edits(new, old_path):
 
 
 STUB = """/* scenes.js for {title}
- * One SCENES.<id> per scene in script.json. Rules: SKILL.md ("Scenes") and references/animation-patterns.md.
+ * One SCENES.<id> per scene in script.json. Rules: prompts/segment_agent.md ("The scenes.js API") and references/animation-patterns.md.
  * The helper kit (tile, pill, docCard, ap, drawIn ...) comes from knowledge/examples/project_template/scenes.js: copy what you use.
  * STUB: every scene below shows only its title. Replace each one.
  */
