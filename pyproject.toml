@@ -1,0 +1,13 @@
+[project]
+name = "video-content-pipeline"
+version = "2.0.0"
+description = "Turns one unit of a programme into narrated, animated videos: research, plan, build, check, export."
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6", "openpyxl>=3.1", "edge-tts>=6.1", "playwright>=1.40", "Pillow>=10",
+  "openai>=1.40", "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+agent = ["anthropic", "google-genai", "httpx", "trafilatura", "pypdf"]
+api = ["fastapi", "uvicorn[standard]"]

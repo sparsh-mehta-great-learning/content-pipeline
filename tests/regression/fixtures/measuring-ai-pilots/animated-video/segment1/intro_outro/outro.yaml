@@ -1,0 +1,29 @@
+video_title: Does It Pay Back
+points:
+  - head: Baseline first
+    body: Four weeks of numbers before the pilot give us the baseline.
+  - head: Cost includes review
+    body: Cost per task adds tool fees and the staff time to check the output.
+  - head: Hours are not cash
+    body: Saved hours reach the P and L only when a hire or contract changes.
+  - head: Name the owner
+    body: Someone has to own the decision the freed hours allow.
+known: Claims team pilot
+unknown: Any AI pilot
+pronounce: {}
+cues:
+  - text: Hours saved mean little until we know what the work cost before,
+  - text: so four weeks of numbers give us the baseline.
+    show: p1
+  - text: Cost per task adds tool fees and the staff time to review.
+    show: p2
+  - text: Saved hours reach the P and L only when a hire or contract changes,
+    show: p3
+  - text: and someone has to own the decision the freed hours allow.
+    show: p4
+  - text: We worked all of this out on one claims team,
+    show: known
+  - text: and it holds for any pilot.
+    show: unknown
+  - text: Whatever pilot comes next, we know the three numbers to ask for.
+    show: output

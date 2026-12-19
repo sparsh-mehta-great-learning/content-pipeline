@@ -1,0 +1,11 @@
+INTRO: Does It Pay Back
+Format: speaker full screen, talking to camera. About 30 seconds (80 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A pilot review where the team reports four hundred hours saved and the finance lead asks where that shows up. Nobody has an answer, and the next round of funding looks shaky.
+3. The easy way through: Three numbers settle the question: a baseline, the cost of each task, and a check on whether the saved hours changed anything. The worked example is one claims team.
+
+SCRIPT (as spoken)
+Hi everyone. Most of us have sat in a pilot review where a team reports four hundred hours saved a month, and the finance lead asks where that shows up in the numbers. Nobody has an answer, and the next round of funding looks shaky. Three numbers settle it. We take a baseline, work out the cost of each task, and check whether the saved hours changed anything finance can see. A claims team shows us how.

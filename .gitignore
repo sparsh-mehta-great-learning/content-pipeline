@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Runs are outputs: inputs snapshot, plans, videos, logs. Never committed.
+backend/runs/*
+!backend/runs/.gitkeep
+
+# Build caches (voice, renders, contact sheets): rebuilt on demand
+_build/
+
+# OS / editor
+.DS_Store
+Thumbs.db

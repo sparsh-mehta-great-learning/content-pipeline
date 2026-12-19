@@ -1,0 +1,404 @@
+profile: ai_business_value
+module: Measuring AI Pilots
+segment: 1
+title: Does It Pay Back
+description: Baseline, cost per task, and why hours saved are not cash saved, told on one claims team.
+topic: "Does the pilot pay back: baseline; cost per task; hours saved versus cash saved"
+learning_outcomes:
+  - "Name the three numbers that show whether an AI pilot is paying back (Supported)"
+  - "Explain why a pilot that saves time may still not reach the P&L (Supported)"
+voice_notes:
+  - Conversational pace, a host thinking it through with the listener. Plain sentences, no rush.
+  - '"P&L" is read "P and L"; the narration writes it as "P and L" and the pronounce map covers the written form.'
+  - Numbers and durations are spoken as words, "four hundred hours", "four weeks", "thirty percent".
+pronounce:
+  "P&L": "P and L"
+slides:
+  - layout: cover
+    title: Does It Pay Back
+    tagline: A pilot saved hours; finance asks where the money went
+    idea: A manager card reads 400 hours saved; a finance card beside it shows a flat line and a question mark
+    labels: [Pilot review, Hours saved, Finance]
+    narration: >
+      Say a claims team reviews its AI pilot, and the team lead puts up one number, four hundred hours saved a month, and everyone nods. Then the finance lead asks a plain question: where does that show up in the P and L? That is the profit and loss statement, the page of figures a business unit head answers for. The hours are real, and nobody can point to a line that moved. Most of us have sat in that review on one side of the table or the other. So when an AI pilot reports hours saved, how do we know whether it has paid back? We work that out on this one claims team, from the first week to the final decision.
+    sources:
+      - claim: A team that saves 400 hours a month (case to picture)
+        refs: [research-brief-1]
+    cues:
+      - text: "Say a claims team reviews its AI pilot,"
+        beat: "A navy pill, Pilot review, fades in at the top"
+      - text: "and the team lead puts up one number,"
+        beat: "A person labelled Team lead appears at the left"
+      - text: "four hundred hours saved a month, and everyone nods."
+        beat: "A card beside the person counts up to 400 under the label Hours saved"
+      - text: "Then the finance lead asks a plain question:"
+        beat: "A second person labelled Finance appears at the right"
+      - text: "where does that show up in the P and L?"
+        beat: "A finance card appears with a large question mark"
+      - text: "That is the profit and loss statement,"
+        beat: "A small P&L tag lands on top of the finance card"
+      - text: "the page of figures a business unit head answers for."
+        beat: "A dotted link fades in between the two cards"
+      - text: "The hours are real, and nobody can point to a line that moved."
+        beat: "A flat line draws across the finance card; a dot travels the link and stalls"
+      - text: "Most of us have sat in that review on one side of the table"
+        beat: "The hours card gets a blue outline; the dot rests at the finance card"
+      - text: "or the other."
+        beat: "The finance card gets a navy outline; both stay lit"
+      - text: "So when an AI pilot reports hours saved,"
+        beat: "The hours card brightens, the finance card stays still"
+      - text: "how do we know whether it has paid back?"
+        beat: "A navy circle with a question mark lands on the link"
+      - text: "We work that out on this one claims team,"
+        beat: "A tile labelled Claims team appears below the two cards"
+      - text: "from the first week to the final decision."
+        beat: "A dotted line runs under the tile from First week to Decision"
+
+  - layout: agenda
+    title: What this segment covers
+    tagline: Four steps from hours saved to a decision
+    idea: Numbered chips appear as each item is spoken; the definitions item lists its two terms as pills
+    labels: [Define terms, Measure one task, Compare hours with cash, Name three numbers]
+    bullets:
+      - Define baseline and cost per task.
+      - Measure one task end to end.
+      - Compare hours saved with cash saved.
+      - Name the three numbers.
+    narration: >
+      That finance question has an answer, and it comes in four steps. First we define the two terms the answer leans on, baseline and cost per task. Then we measure one task from start to finish, so the cost includes everything it should. Next we compare hours saved with cash saved, which is where the finance lead's question gets its answer. Last we name the three numbers that decide whether a pilot pays back. Each step needs the one before it, so we take them in this order.
+    cues:
+      - text: "That finance question has an answer, and it comes in four steps."
+        beat: "A pill, Finance question, appears above the chips"
+      - text: "First we define the two terms the answer leans on,"
+        beat: "Chip 1 appears with Define terms"
+      - text: "baseline and cost per task."
+        beat: "Two pills, Baseline and Cost per task, appear beside chip 1"
+      - text: "Then we measure one task from start to finish,"
+        beat: "Chip 2 appears with Measure one task"
+      - text: "so the cost includes everything it should."
+        beat: "An underline draws under row 2"
+      - text: "Next we compare hours saved with cash saved,"
+        beat: "Chip 3 appears with Compare hours with cash"
+      - text: "which is where the finance lead's question gets its answer."
+        beat: "An underline draws under row 3"
+      - text: "Last we name the three numbers that decide whether a pilot pays back."
+        beat: "Chip 4 appears with Name three numbers"
+      - text: "Each step needs the one before it, so we take them in this order."
+        beat: "A blue ring lights every chip together"
+
+  - layout: list
+    title: What we will be able to do
+    tagline: Two outcomes for any pilot review
+    idea: Two outcome lines appear, one per voice line
+    labels: [Name the three numbers, Explain time versus cash]
+    bullets:
+      - Name the three numbers that show a pilot is paying back.
+      - Explain why saved time may not reach the P&L.
+    narration: >
+      By the end of this video we should be able to do two things. We should be able to name the three numbers that show whether an AI pilot is paying back. And we should be able to explain why a pilot that saves time may still not reach the P and L. Those are the questions the finance lead was really asking, and a leader who can answer them can decide whether to fund, stop or scale the pilot.
+    sources:
+      - claim: Three numbers that show whether a pilot pays back
+        refs: [research-brief-1]
+    cues:
+      - text: "By the end of this video we should be able to do two things."
+        beat: "A pill, Two outcomes, appears at the top"
+      - text: "We should be able to name the three numbers"
+        beat: "Chip 1 and its line, Name the three numbers, appear"
+      - text: "that show whether an AI pilot is paying back."
+        beat: "Three circles with question marks appear beside it"
+      - text: "And we should be able to explain why a pilot"
+        beat: "Chip 2 and its line, Explain time versus cash, appear"
+      - text: "that saves time may still not reach the P and L."
+        beat: "A Hours saved tile, a dotted path and a P&L tile appear; a warning badge lands on the path"
+      - text: "Those are the questions the finance lead was really asking,"
+        beat: "Both chips get a blue ring"
+      - text: "and a leader who can answer them can decide whether to fund,"
+        beat: "A pill, Fund, appears at the bottom"
+      - text: "stop or scale the pilot."
+        beat: "Pills Stop and Scale appear beside it"
+
+  - layout: definition
+    title: Baseline
+    tagline: Four weeks of numbers taken before the pilot starts
+    idea: A claims team ticks four weeks on a counter while a handling-time bar fills; then the label Baseline lands
+    labels: [Claims team, Four weeks, Baseline]
+    narration: >
+      The claims team is about to start its pilot, with the tool still switched off. Suppose they spend four weeks recording how long each claim takes to handle and what each claim costs. That is a quiet month, and every later claim leans on it. When the pilot ends and someone says claims are thirty percent faster, those four weeks are what the figure stands on. Without them the team compares the pilot with a guess, and a guess will agree with whatever we hoped to find. So we call those four weeks of numbers the baseline. A baseline is what the work cost before the pilot, measured before the pilot. Could the team build one after the tool is live? In most cases the old way of working is gone by then, so the comparison has nothing left to stand on.
+    sources:
+      - claim: A claims team measured four weeks of handling time and cost per claim before the pilot began
+        refs: [research-brief-1]
+      - claim: A later "30 percent faster" would have had nothing to stand on without the baseline
+        refs: [research-brief-1]
+      - claim: Teams that skip the baseline end up comparing the pilot to a guess
+        refs: [research-brief-1]
+    cues:
+      - text: "The claims team is about to start its pilot,"
+        beat: "A person labelled Claims team appears at the left"
+      - text: "with the tool still switched off."
+        beat: "A grey bot labelled Tool off appears at the right"
+      - text: "Suppose they spend four weeks recording how long each claim takes"
+        beat: "Four week tiles appear and tick one by one; a handling-time bar fills"
+      - text: "to handle and what each claim costs."
+        beat: "A second bar, cost per claim, fills under the first"
+      - text: "That is a quiet month, and every later claim leans on it."
+        beat: "A blue bracket outlines the four weeks and both bars"
+      - text: "When the pilot ends and someone says claims are thirty percent faster,"
+        beat: "A pill, 30% faster, appears at the top right"
+      - text: "those four weeks are what the figure stands on."
+        beat: "A dotted arrow draws from the four weeks to the pill"
+      - text: "Without them the team compares the pilot with a guess,"
+        beat: "The whole picture fades out; a pill, 30% faster, and a dashed card, Guess, appear"
+      - text: "and a guess will agree with whatever we hoped to find."
+        beat: "A warning badge lands on the dashed card"
+      - text: "So we call those four weeks of numbers the baseline."
+        beat: "The picture fades; the four week tiles return in a row and the word Baseline lands large"
+      - text: "A baseline is what the work cost before the pilot,"
+        beat: "The label Cost before the pilot appears under the word"
+      - text: "measured before the pilot."
+        beat: "The label Measured first appears beside it"
+      - text: "Could the team build one after the tool is live?"
+        beat: "A bot labelled Tool live appears at the right"
+      - text: "In most cases the old way of working is gone by then,"
+        beat: "A stop badge lands on a label, Old way gone"
+      - text: "so the comparison has nothing left to stand on."
+        beat: "The four week tiles dim and a question mark circle appears over the gap"
+
+  - layout: process
+    title: Cost per task
+    tagline: Tool fees plus review time, divided by tasks completed
+    idea: A draft card travels a dotted path through the tool fee and a review desk; the two-minute and six-minute bars sit on the path; Cost per task lands at the end
+    labels: [Tool fee, Review time, Cost per task]
+    narration: >
+      Once the baseline exists, the team needs one unit to compare before and after, and the unit that travels well is the cost of a single task. Say the tool drafts a reply to a claim. The licence and usage fees go into the cost first. Then a person reviews the draft before it goes out, and that staff time goes in too. We add the two and divide by the tasks completed. That is what we call cost per task. Now suppose the tool drafts a reply in two minutes but the review takes six. Counting only the drafting makes it look like a two-minute job. Counting the review makes it eight minutes of somebody's time, with the tool fee on top. So review time stays in the number, because a cost per task that leaves it out flatters the tool.
+    sources:
+      - claim: Cost per task is licence and usage fees plus the staff time to review the output, divided by the tasks completed
+        refs: [research-brief-1]
+      - claim: A tool that drafts a reply in two minutes but needs six minutes of checking has not cut the cost per task
+        refs: [research-brief-1]
+      - claim: Eight minutes is the sum of two minutes of drafting and six minutes of review (derived)
+        refs: [research-brief-1]
+    cues:
+      - text: "Once the baseline exists,"
+        beat: "A pill, Baseline, appears at the top"
+      - text: "the team needs one unit to compare before and after,"
+        beat: "A dotted path with three stops fades in"
+      - text: "and the unit that travels well is the cost of a single task."
+        beat: "A document card, One task, appears at the start of the path"
+      - text: "Say the tool drafts a reply to a claim."
+        beat: "A bot appears above the document and the card relabels as Reply"
+      - text: "The licence and usage fees go into the cost first."
+        beat: "The card travels to a tile, Tool fee"
+      - text: "Then a person reviews the draft before it goes out,"
+        beat: "The card travels on to a tile, Review time, with a person"
+      - text: "and that staff time goes in too."
+        beat: "The review tile glows"
+      - text: "We add the two and divide by the tasks completed."
+        beat: "An arrow draws to an empty result tile; the label Tasks completed appears under it"
+      - text: "That is what we call cost per task."
+        beat: "The words Cost per task land in the result tile"
+      - text: "Now suppose the tool drafts a reply in two minutes"
+        beat: "The picture fades; a blue bar, Drafting, 2 min, grows"
+      - text: "but the review takes six."
+        beat: "A navy bar, Review, 6 min, grows after it"
+      - text: "Counting only the drafting makes it look like a two-minute job."
+        beat: "A bracket under the drafting bar with the label Drafting only"
+      - text: "Counting the review makes it eight minutes of somebody's time,"
+        beat: "A longer bracket under both bars with the label 8 minutes"
+      - text: "with the tool fee on top."
+        beat: "A dashed block, Tool fee, appears at the end of the bar"
+      - text: "So review time stays in the number, because a cost per task"
+        beat: "The review bar gets a navy outline"
+      - text: "that leaves it out flatters the tool."
+        beat: "A warning badge lands on the short bracket; one takeaway sentence appears"
+
+  - layout: comparison
+    title: Hours saved and cash saved
+    tagline: Hours reach the P&L only when something changes
+    idea: The left card, 400 hours saved, glows then dims; the right card, payroll unchanged, stays flat; a thin line joins them on the comparing line
+    labels: [Hours saved, Cash saved, Same headcount]
+    narration: >
+      Back to the claims team and its four hundred hours. Those hours are a real gain in time, and the finance lead has good reason to ask what they turned into. Hours become cash only when something changes. That can be fewer hires, less overtime, more work through the same team, or a cancelled contract. Suppose the team keeps the same headcount and the same output. Then payroll has not moved, output has not moved, and the P and L shows nothing. The four hundred hours are a time gain on a slide and no change in the numbers. So the figure that looks like a win in the pilot review is often not yet a result. Where did the hours go? Very probably into the same team doing the same work at an easier pace, and that is worth having, though it is not cash until one of those four changes happens.
+    sources:
+      - claim: "Hours saved become cash only when something changes: fewer hires, less overtime, more work through the same team, or a cancelled contract"
+        refs: [research-brief-1]
+      - claim: A team that saves 400 hours a month but keeps the same headcount and the same output has no change on the P&L
+        refs: [research-brief-1]
+      - claim: The number that looks like a win in the pilot review is often not yet a result
+        refs: [research-brief-1]
+    cues:
+      - text: "Back to the claims team and its four hundred hours."
+        beat: "The left card, Hours saved, appears with 400 counting up"
+      - text: "Those hours are a real gain in time,"
+        beat: "The left card gets a blue outline"
+      - text: "and the finance lead has good reason to ask what they turned into."
+        beat: "The right card, Cash saved, appears with a question mark; a dotted bridge joins the cards"
+      - text: "Hours become cash only when something changes."
+        beat: "The bridge dims and the question mark pulses"
+      - text: "That can be fewer hires, less overtime,"
+        beat: "The question mark gives way to rows Fewer hires and Less overtime"
+      - text: "more work through the same team, or a cancelled contract."
+        beat: "Rows More output and Cancelled contract appear"
+      - text: "Suppose the team keeps the same headcount and the same output."
+        beat: "The four rows fade out; a pill, Same headcount, appears in the right card"
+      - text: "Then payroll has not moved, output has not moved,"
+        beat: "A flat line draws across the right card with the label Payroll unchanged"
+      - text: "and the P and L shows nothing."
+        beat: "A pill, P&L, appears below the right card with a dotted link"
+      - text: "The four hundred hours are a time gain on a slide"
+        beat: "The left card dims"
+      - text: "and no change in the numbers."
+        beat: "The bridge turns solid; both cards stay"
+      - text: "So the figure that looks like a win in the pilot review"
+        beat: "A tile, Not yet a result, appears under the right card"
+      - text: "is often not yet a result."
+        beat: "The tile gets a warning badge"
+      - text: "Where did the hours go?"
+        beat: "The left card lights again; a dotted arrow draws down from it"
+      - text: "Very probably into the same team doing the same work"
+        beat: "A tile, Same team, easier pace, appears at the end of the arrow"
+      - text: "at an easier pace, and that is worth having,"
+        beat: "The tile gets a blue outline"
+      - text: "though it is not cash until one of those four changes happens."
+        beat: "A warning badge lands on the bridge"
+
+  - layout: process
+    title: The three numbers
+    tagline: Two costs and a decision with an owner
+    idea: Three cards light one by one, baseline cost, pilot cost, the decision; the last card shows an empty owner tag
+    labels: [Baseline cost, Pilot cost, Owner of the decision]
+    narration: >
+      Answering the finance lead takes three numbers, and each one is something we can collect. The first is the baseline cost per task, the figure from the four weeks before the pilot. The second is the pilot cost per task, with review time counted. The gap between them shows whether the tool made the work cheaper. The third is the decision the freed hours allow, such as a hire not made, overtime not paid, more claims through the same team, or a contract cancelled. Who owns that decision? The leader whose budget or headcount moves. If the third number has no owner, the first two never reach the P and L, because nobody turns the saving into a change.
+    sources:
+      - claim: The three numbers are baseline cost per task, pilot cost per task, and the decision the freed hours allow
+        refs: [research-brief-1]
+      - claim: If the third number has no owner, the first two do not reach the P&L
+        refs: [research-brief-1]
+    cues:
+      - text: "Answering the finance lead takes three numbers,"
+        beat: "A pill, Finance question, appears at the top"
+      - text: "and each one is something we can collect."
+        beat: "Three empty cards appear in a row, numbered one to three"
+      - text: "The first is the baseline cost per task,"
+        beat: "Card 1 fills with the title Baseline cost"
+      - text: "the figure from the four weeks before the pilot."
+        beat: "A chip, Four weeks, appears in card 1"
+      - text: "The second is the pilot cost per task, with review time counted."
+        beat: "Card 2 fills with Pilot cost and a chip, Review counted"
+      - text: "The gap between them shows whether the tool made the work cheaper."
+        beat: "A bracket joins cards 1 and 2 with the label The gap"
+      - text: "The third is the decision the freed hours allow,"
+        beat: "Card 3 fills with the title Decision"
+      - text: "such as a hire not made, overtime not paid,"
+        beat: "Rows Hire not made and Overtime not paid appear in card 3"
+      - text: "more claims through the same team, or a contract cancelled."
+        beat: "Rows More claims and Contract cancelled appear"
+      - text: "Who owns that decision?"
+        beat: "An empty tag, Owner of the decision, appears under card 3"
+      - text: "The leader whose budget or headcount moves."
+        beat: "A person lands in the tag and it fills"
+      - text: "If the third number has no owner, the first two never reach"
+        beat: "The tag empties and takes a red outline"
+      - text: "the P and L, because nobody turns the saving into a change."
+        beat: "A dotted link draws from the bracket down to a P&L pill; a stop badge lands on the link"
+
+  - layout: summary
+    title: What we established
+    tagline: Four points, in the order we met them
+    idea: The four points build one per line, then all stay lit; the claims team card sits small beside them
+    labels: [Baseline first, Cost includes review, Hours are not cash, Three numbers]
+    bullets:
+      - Measure the baseline before the pilot starts.
+      - Cost per task includes review time.
+      - Hours saved are not cash saved.
+      - Three numbers carry the decision.
+    narration: >
+      Let's recap what the claims team showed us about the finance lead's question. We judge a pilot against a baseline, four weeks of numbers taken before anyone switches the tool on. Cost per task counts the fees and the review time, because checking is part of the work. Hours saved turn into cash only when a hire, overtime, output or a contract changes. And three numbers carry the decision: the baseline cost per task, the pilot cost per task, and the decision the freed hours allow, with a named owner for the third. That leaves one question for the next pilot review: which of the three do we already have?
+    sources:
+      - claim: Four weeks of baseline, cost per task, hours versus cash, and three numbers (recap of earlier scenes)
+        refs: [research-brief-1]
+    cues:
+      - text: "Let's recap what the claims team showed us"
+        beat: "A person labelled Claims team appears at the right"
+      - text: "about the finance lead's question."
+        beat: "The Claims team card appears under the person"
+      - text: "We judge a pilot against a baseline,"
+        beat: "Tile 1, Baseline first, appears"
+      - text: "four weeks of numbers taken before anyone switches the tool on."
+        beat: "Tile 1 gets a blue outline"
+      - text: "Cost per task counts the fees and the review time, because"
+        beat: "Tile 2, Cost includes review, appears"
+      - text: "checking is part of the work."
+        beat: "Tile 2 gets a blue outline"
+      - text: "Hours saved turn into cash only when a hire,"
+        beat: "Tile 3, Hours are not cash, appears"
+      - text: "overtime, output or a contract changes."
+        beat: "Tile 3 gets a blue outline"
+      - text: "And three numbers carry the decision: the baseline cost per task,"
+        beat: "Tile 4, Three numbers, appears"
+      - text: "the pilot cost per task, and the decision the freed hours allow,"
+        beat: "Tile 4 gets a blue outline"
+      - text: "with a named owner for the third."
+        beat: "A small tag, Named owner, lands on tile 4"
+      - text: "That leaves one question for the next pilot review:"
+        beat: "All four tiles light together"
+      - text: "which of the three do we already have?"
+        beat: "A question mark circle lands on the Claims team card"
+
+  - layout: close
+    title: What each of us takes away
+    tagline: One takeaway for each reader
+    idea: Three columns build one per reader on the line that addresses that reader
+    labels: [CEO or unit head, Functional leader, Technology leader]
+    narration: >
+      Each of us at the table takes something different from this. For a chief executive or business unit head, three numbers are enough to decide whether to fund, stop or scale a pilot. For a functional leader, such as the head of claims, the work starts before the pilot: set the baseline first and name who owns the freed hours. For a technology or transformation leader, the job is to compare pilots on cost per task, which carries review time, and to leave hours saved out of the ranking. Under all three sits one idea. A pilot pays back only when the freed time changes something the P and L can see.
+    sources:
+      - claim: Three numbers decide fund, stop or scale; a pilot pays back when freed time changes something the P&L can see
+        refs: [research-brief-1]
+    cues:
+      - text: "Each of us at the table takes something different from this."
+        beat: "Three people appear in columns"
+      - text: "For a chief executive or business unit head, three numbers are enough"
+        beat: "Column 1 head, CEO or unit head, appears"
+      - text: "to decide whether to fund, stop or scale a pilot."
+        beat: "Column 1 takeaway appears"
+      - text: "For a functional leader, such as the head of claims,"
+        beat: "Column 2 head, Functional leader, appears"
+      - text: "the work starts before the pilot:"
+        beat: "Column 2 person lights"
+      - text: "set the baseline first and name who owns the freed hours."
+        beat: "Column 2 takeaway appears"
+      - text: "For a technology or transformation leader,"
+        beat: "Column 3 head, Technology leader, appears"
+      - text: "the job is to compare pilots on cost per task,"
+        beat: "Column 3 takeaway appears"
+      - text: "which carries review time,"
+        beat: "Column 3 takeaway gets a blue outline"
+      - text: "and to leave hours saved out of the ranking."
+        beat: "A grey pill, Hours saved, with a stop badge appears under column 3"
+      - text: "Under all three sits one idea."
+        beat: "A navy line draws under all three columns"
+      - text: "A pilot pays back only when the freed time"
+        beat: "One sentence tile appears under the line"
+      - text: "changes something the P and L can see."
+        beat: "The tile gets a blue outline and holds"
+
+  - layout: landing
+    title: One thing to keep
+    tagline: Four weeks of measuring come before the switch
+    text: Measure four weeks before switching anything on.
+    idea: One sentence builds clause by clause and holds
+    labels: []
+    narration: >
+      Before anyone switches the tool on, we measure four weeks of how the work runs. Those four weeks are what every later claim of savings has to stand on.
+    sources:
+      - claim: Four weeks of handling time and cost per claim measured before the pilot began
+        refs: [research-brief-1]
+    cues:
+      - text: "Before anyone switches the tool on,"
+        beat: "A switch labelled Tool off appears, switched off"
+      - text: "we measure four weeks of how the work runs."
+        beat: "Four week tiles tick one by one"
+      - text: "Those four weeks are what every later"
+        beat: "The tiles join into a block labelled Baseline"
+      - text: "claim of savings has to stand on."
+        beat: "The sentence Measure four weeks before switching anything on. appears and holds"
