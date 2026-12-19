@@ -8,14 +8,15 @@ Endpoints:
 
 | Method | Path | Does |
 |---|---|---|
+| GET | `/health` | `{ok, version}` |
 | GET | `/profiles` | list programme profiles |
 | GET | `/brand` | colours and font from `backend/brand/brand.yaml` (the studio uses them) |
 | GET | `/templates/module-inputs` | the module-inputs.md template for the new-run form |
-| POST | `/runs` | start a run: profile, unit inputs, links, voice engine |
+| POST | `/runs` | start a run: profile, unit name, unit inputs, links, voice (engine defaults to `llm-config.yaml` `voice.default_engine`) |
 | GET | `/runs`, `/runs/{id}` | list runs; one run's manifest and stage |
 | GET | `/runs/{id}/events?since=N` | the run's events as JSON |
 | GET | `/runs/{id}/stream` | live progress (server-sent events; resumes after `Last-Event-ID`) |
-| GET | `/runs/{id}/usage` | tokens and estimated cost per stage |
+| GET | `/runs/{id}/usage` | calls, tokens, cache reads, estimated cost and seconds per stage, plus totals |
 | POST | `/runs/{id}/resume` | retry a failed stage, or restart after a server restart |
 | GET | `/config` | model and voice settings (no secrets) |
 | GET | `/runs/{id}/files?path=...` | a folder listing, or one file (plans, videos, provenance, review sheet) |

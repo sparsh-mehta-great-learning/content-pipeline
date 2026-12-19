@@ -1,12 +1,10 @@
-# AINP v2 (AI-native Professional). Paths are relative to the repository root, the folder the skill runs from.
+# AINP v2 (AI-native Professional). A sample profile. Paths are relative to the repository root.
 
 program: AI-native Professional v2
 unit: Week
 
-research_glob: "research/research-brief-*.md"
-output_folder: animated-video          # ainp-module writes video-content/; this keeps the two apart
-
-# The master sheet: one row per week. Each module-inputs.md section is copied from one column.
+# The master sheet: one row per week. Each module-inputs.md section is copied from one column by `engine/intake.py sheet`.
+# The workbook is not in this repository: put it at this path before running that command.
 sheet:
   path: program-documents/AINP v2 proposals September 2026.xlsx
   tab: v2 to replace existing AINP
@@ -30,6 +28,8 @@ audience: >
   Working professionals in functional roles (finance, marketing, HR, operations, sales) inside large
   organisations, comfortable with enterprise tools, who do not write code.
 
+prerequisites: ""     # what every learner has completed first (never re-taught; segment 1 says it in one sentence). Fill in.
+
 module_close_readers:
   - an individual professional can, in their own work
   - a team lead or manager can decide for their team
@@ -38,8 +38,8 @@ module_close_readers:
 limits:
   wpm: 170
   segment_minutes: [0, 8]      # a ceiling only: shorter is fine when every point is taught
-  content_scene_seconds: [45, 90]
-  short_scene_seconds: {agenda: [20, 60], summary: [20, 60], landing: [0, 60], list: [15, 60], close: [20, 60]}
+  content_scene_seconds: [0, 90]
+  short_scene_seconds: {agenda: [0, 60], summary: [0, 60], landing: [0, 60], list: [0, 60], close: [0, 60]}
   content_scenes_max: 6
 
 voice:
@@ -49,6 +49,4 @@ voice:
 rule_packs: [course_label, dev_format]
 writing_additions: writing.md
 research_prompt: research-prompt.md
-seed_material:
-  - research-for-exposition/AINP v2 Prompt Template.md
 intro_outro: false

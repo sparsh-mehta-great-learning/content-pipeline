@@ -1,4 +1,4 @@
-/* Scene helper library. Scenes in a project's scenes.js use this API (see SKILL.md).
+/* Scene helper library. Scenes in a project's scenes.js use this API (see knowledge/references/animation-patterns.md and scene-design.md).
  *
  * Contract: each scene is { build(h) { ...create elements at their FINAL resting place...; return state },
  *                           update(h, state) { ...position things for the current moment... } }

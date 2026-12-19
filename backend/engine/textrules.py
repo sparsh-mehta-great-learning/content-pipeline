@@ -87,7 +87,7 @@ def voice_counts(nar):
 
 
 # ---------------------------------------------------------------------------
-# Voice: no self-corrections, restarts or fillers (writing.md, "Register")
+# Voice: no self-corrections, restarts or fillers (narration-style.md, "The voice")
 # ---------------------------------------------------------------------------
 SELF_CORRECTION = [
     (re.compile(r",\s*sorry\b", re.I), "sorry"),
@@ -121,8 +121,24 @@ CONTRASTIVE = [
     (r"\bless about\b[^.]{1,60}\bmore about\b", "less about X, more about Y"),
 ]
 
+# The one shared list of banned words. check_animate.py, narrationrules.py, check_script.py and intro_outro.py all read
+# these, so a word has the same severity everywhere it is checked.
+# ERROR: evaluative filler (writing.md, "No evaluative filler").
 EVALUATIVE = [
     "impressive", "powerful", "robust", "seamless", "seamlessly", "transformative", "exciting",
     "cutting-edge", "cutting edge", "game-changing", "game changer", "revolutionary", "remarkable",
-    "incredible", "stunning", "groundbreaking", "unprecedented", "breathtaking", "amazing",
+    "incredible", "stunning", "groundbreaking", "unprecedented", "breathtaking", "amazing", "innovative",
 ]
+# WARN: evaluative words that are sometimes plain description ("a great deal", "best-in-class" quoted from a vendor).
+EVALUATIVE_SOFT = ["best-in-class", "great", "terrific", "fantastic"]
+# ERROR: words that read as machine-written or as marketing (narration-style.md, "Banned"). "harness" and "unlock" are
+# left out on purpose: a harness is a subject this skill teaches.
+MACHINE_WORDS = ["leverage", "leveraging", "empower", "delve", "holistic", "synergy", "paradigm", "streamline", "elevate",
+                 "unpack", "deep dive", "dive into", "game-changer", "navigate the landscape", "fast-paced world",
+                 "in conclusion", "to sum up"]
+
+
+def word_hits(text, words):
+    """The words from `words` that occur in `text` as whole words, case-insensitive, in list order."""
+    low = straight(text).lower()
+    return [w for w in words if re.search(r"\b" + re.escape(w) + r"\b", low)]

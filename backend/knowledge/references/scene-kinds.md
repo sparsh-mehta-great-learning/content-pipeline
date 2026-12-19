@@ -6,7 +6,7 @@
 
 Each scene teaches **one idea** and shows it as **one picture that builds**: objects that act (a person, a document, a bot, a server), a dotted path they travel along, two cards that face each other, one large number. The viewer should be able to say what the scene showed in a sentence, with the sound off, from its title, its tagline, its few labels and its subtitles. A scene that needs a table, a column of sentences or four cards to be understood has two ideas in it: split it, or move one into the narration.
 
-A content scene is as long as its idea needs to be taught fully (introduce it, explain it with its reason, show it on an example, follow up), usually under a minute and never padded. Up to about 190 words; longer than 90 seconds, split it.
+A content scene is as long as its idea needs to be taught fully (introduce it, explain it with its reason, show it on an example, follow up): about 60 to 70 seconds (about 170 to 190 words), never padded; over 90 seconds, split it.
 
 ## The frame (fixed positions)
 
@@ -14,7 +14,7 @@ A content scene is as long as its idea needs to be taught fully (introduce it, e
 |---|---|---|---|
 | `cover` | scene 1 | the situation the learner recognises, as a small sequence of objects; the question it raises | up to about 190 words |
 | `agenda` | scene 2 | three to five numbered chips, one appearing as each is spoken; the definitions item lists its terms as small pills | up to about 110 words, at most 60 s |
-| `list` | segment 1, scene 3 | the module's outcomes as up to six short lines, one per voice line | up to about 100 words |
+| `list` | segment 1, scene 3 (does not count toward the profile's `content_scenes_max`) | the module's outcomes as up to six short lines, one per voice line | up to about 100 words |
 | `summary` | last | the points built one per line, in the order taught, then all lit for the hand-off; reuse the segment's running object as a small anchor | up to about 140 words |
 | `close` | final segment, after the summary | three columns, one takeaway per reader the profile names | up to about 150 words |
 | `landing` | the module's last scene | one small observation or tip, built clause by clause, then held | under 60 words |
@@ -37,7 +37,7 @@ An `excerpt` of code is allowed only when the profile allows it (a profile's `wr
 
 - **Labels are one to four words** and reuse the narration's own key words, so the picture and the voice name a thing the same way. A label sits under or beside the object it names. List them in the scene's `labels` field; the checker warns on a label over four words.
 - **The list kinds (`agenda`, `list`, `summary`, `close`) hold short phrases of up to eight words,** one per line, because each line names its object (the agenda's definitions item names every term it defines). They still hold at most five lines (six for `list`).
-- **A table or list on screen holds at most five rows.**
+- **A table or list on screen holds at most five rows** (six for the module objectives list).
 - **At most one sentence besides the subtitle**: a takeaway tile, a short quote, or a caption. Never a paragraph. A quotation carries its speaker in the same sentence.
 - **The subtitle carries the sentences.** The scene does not repeat the narration in captions.
 - **No icons or emoji.** The kit's flat objects (`person bot server doc badge`) are diagram elements, used the way a diagram uses a box, each labelled with its name.

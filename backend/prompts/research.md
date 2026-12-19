@@ -22,10 +22,14 @@ SUCCESS CRITERIA
 
 1. Every conceptual topic and every subtopic in the inputs has its own section, in the inputs' order.
 2. Every factual claim names its source: a supplied source by id (S1) with page or passage where you can, or a web
-   source by title and URL. A claim you could not source is marked UNSOURCED.
+   source by title and URL. A claim you could not source is marked UNSOURCED. Where sources disagree, give each
+   reading with its source.
 3. Every figure, price, limit, benchmark or product capability that may change within a year is marked MONITOR.
 4. Each topic has at least one worked example told in full (who, what happened, the number, what it cost), and
    illustrative scenarios you invent are labelled as illustrative.
 5. A final section, "Claim audit", lists each learning outcome as Supported, Partly supported or Not supported by
    the evidence, with one line of reason.
-6. Delivery: markdown only, no preamble; plain prose and short lists; no em dashes.
+6. Depth goes to the topic itself. What the learner already knows (the inputs' Prerequisites section, the
+   programme's prerequisites) gets no section and no explanation, only a line where a topic builds on it.
+7. Delivery: markdown only, no preamble; plain prose and short lists; no em dashes. This prompt owns the brief's
+   format: the sections, citation form, markers and claim audit above hold whatever the programme's rules say.

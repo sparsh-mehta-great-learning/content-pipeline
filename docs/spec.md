@@ -1,7 +1,8 @@
 # Video content pipeline v2.0.0: engineering spec
 
 Status: describes the code as of 19 December 2026. Where the code and this file disagree, the code wins; fix this
-file in the same change.
+file in the same change. This file is the command centre: when a step of the build order (section 13) is built and
+tested, mark it with the date and time; write a new build order here before building it.
 
 ## 1. Purpose and scope
 
@@ -24,6 +25,12 @@ Out of scope:
 - Multi-user accounts, authentication, deployment beyond one machine.
 - Hands-on exercises, case studies, take-home work: a profile's deferred sections get no video.
 - Editing a video's words in the player: changes go through notes and a rebuild.
+
+**Inputs.** A programme profile (`backend/data/profiles/<name>/`), the unit's `module-inputs.md` text (learning
+outcomes, conceptual topics), optional research links, and the voice for the run.
+
+**Outputs.** In the run folder: three research briefs, a reconciliation, the module and segment plans, and per
+segment a video page, its script, provenance and agent report; after export, `SegmentN.mp4` and `SegmentN.srt`.
 
 ## 2. Glossary
 
@@ -169,7 +176,8 @@ One Claude structured-output call against `PLAN_SCHEMA`:
 
 ### 6.5 segments (`stages/segment.py`)
 
-Builds `manifest.rework` keys if set (gate 2 revise), otherwise every planned segment. Runs up to
+Builds `manifest.rework` keys if set (gate 2 revise), otherwise every planned segment that has not passed (a resumed
+run skips segments already built; if all passed, the stage does nothing). Runs up to
 `stages.segment.concurrency` (default 4) segments in parallel. Each segment: agent loop, then `acceptance()`.
 Clears `rework` at the end.
 
@@ -230,6 +238,7 @@ backend/runs/<YYYY-MM-DD_HHMMSS>_<profile>_<unit-slug>_<4 hex>/
   output/       SegmentN.mp4, SegmentN.srt
   feedback/     001.json ...
   logs/         events.jsonl, llm.jsonl, tools.jsonl, errors.jsonl
+  evals/        segmentN.json (only after `evals/judge_segment.py` runs)
 ```
 
 `backend/runs/` is gitignored. `PIPELINE_RUNS_DIR` moves it.
@@ -270,16 +279,19 @@ Writes go through `Run.update()` under a process-wide lock.
 | `stages.<stage>.model` | Claude calls | `claude-opus-5-5` |
 | `stages.<stage>.effort` | Claude calls (`output_config.effort`) | `high` |
 | `stages.<stage>.max_output_tokens` | Claude calls | 64,000 |
-| `stages.research.providers[]` | research | `name`, `model`, `web_search` |
+| `stages.research.providers[]` | research | `name`, `model`, `web_search`; optional `max_searches`, `effort`, `max_output_tokens`, `timeout_seconds` |
 | `stages.segment.concurrency`, `max_turns` | segments | 4, 80 |
-| `voice.default_engine`, `voice.engines` | run creation, studio display | `edge` |
+| `stages.eval` | `evals/judge_segment.py` | as other stages |
+| `voice.default_engine` | run creation (when the request names no engine), the studio's preselected engine | `edge` |
+| `voice.engines.<engine>` | studio display only | the voice actually used: `--voice` from the run, else the profile's `voice.edge_voice`/`edge_rate` (Edge) or `tts_common.py` (OpenAI) |
 
 `.env` (gitignored, loaded by the orchestrator and the API): `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`,
-`OPENAI_BASE_URL`, `GEMINI_API_KEY` (the studio's host and port are uvicorn arguments). Existing environment variables win.
+`OPENAI_BASE_URL` (also used by the OpenAI voice), `GEMINI_API_KEY` (the studio's host and port are uvicorn arguments). Existing environment variables win.
 
 ## 8. API
 
-Base `http://127.0.0.1:8575`. JSON in and out. Interactive docs at `/docs`. CORS allows the studio's own origin.
+Base `http://127.0.0.1:8575`. JSON in and out. Interactive docs at `/docs`. No CORS: the studio is served from the
+same origin, and POSTs carrying another `Origin` are refused (403).
 
 | Method | Path | Body / query | Success | Errors |
 |---|---|---|---|---|
@@ -287,13 +299,13 @@ Base `http://127.0.0.1:8575`. JSON in and out. Interactive docs at `/docs`. CORS
 | GET | `/api/profiles` | | `[{name, program, unit, intro_outro}]` (no `_` profiles) | |
 | GET | `/api/config` | | `{stages, voice}` from llm-config (no secrets) | |
 | GET | `/api/templates/module-inputs` | | `{text}` | |
-| POST | `/api/runs` | `{profile, unit_name (1-120), module_inputs (min 20), links[] (max 50), voice {engine edge\|openai, voice?, rate? "+N%"}, start=true}` | 201, run state | 400 unknown profile or non-http(s) link; 422 schema |
+| POST | `/api/runs` | `{profile, unit_name (1-120), module_inputs (min 20), links[] (max 50), voice {engine? edge\|openai (default `voice.default_engine`), voice?, rate? "+N%" (Edge only)}, start=true}` | 201, run state | 400 unknown profile or non-http(s) link; 422 schema |
 | GET | `/api/runs` | | manifests, newest first | |
 | GET | `/api/runs/{id}` | | manifest + `active`, `segments` | 404 |
 | GET | `/api/runs/{id}/events` | `since` (index) | events | 404 |
 | GET | `/api/runs/{id}/stream` | | SSE: `run_event` per event, `manifest` on change, 1 s poll | 404 |
 | GET | `/api/runs/{id}/files` | `path` | folder: `[{name, dir, size}]` (hides `_build`); file: the file | 400 outside the run; 404 |
-| GET | `/api/runs/{id}/usage` | | `{stages: {calls, tokens, cost_usd, seconds}, total}` | 404 |
+| GET | `/api/runs/{id}/usage` | | `{stages: {<stage>: {calls, input_tokens, output_tokens, cache_read, cost_usd, seconds}}, total: {input_tokens, output_tokens, cost_usd}}` | 404 |
 | POST | `/api/runs/{id}/gates/{n}/approve` | | run state | 409 not at that gate |
 | POST | `/api/runs/{id}/gates/{n}/revise` | `{notes, segments: {n: notes}}` | run state | 409 precondition (5.3) |
 | POST | `/api/runs/{id}/resume` | | run state | 409 already running, waiting or done |
@@ -342,24 +354,61 @@ a time (Chromium and ffmpeg are heavy; about 4 s of wall time per second of vide
 
 ## 11. Testing
 
+Run everything after every change: `.venv\Scripts\python tests/run_all.py` (add `--regression` to rebuild the
+fixture too). It runs the happy path first, then the unit tests, and exits non-zero on any failure.
+
 | Test | Command | Covers |
 |---|---|---|
-| Agent + API, offline | `.venv\Scripts\python tests/unit/test_agent_offline.py` | Full run through both gates and both revise paths with fake models and the fixture; failure and retry; agent sandbox and tool validation; prompts render; API validation and gate errors. 40 checks. |
+| Happy path: agent + API, offline | `.venv\Scripts\python tests/unit/test_agent_offline.py` | Full run through both gates and both revise paths with fake models and the fixture; failure and retry; agent sandbox and tool validation; prompts render; API validation and gate errors. 40 checks. |
 | Engine units | `python tests/unit/test_check_script.py`, `test_profile_checks.py`, `test_edge_helper.py`, `test_tts_common.py`, `test_mux.py` | Subtitle checker, profiles and intake, Edge helper, voice settings, MP4 muxer (`test_mux` needs Node.js) |
 | Regression fixture | `tests/regression/README.md` | Rebuild of the one-segment fixture through the engine |
 | Studio demo data | `tests/regression/seed_demo_runs.py <folder>` | Runs at gate 1, gate 2, failed and done, for studio work |
+| Evals, offline | `python tests/unit/test_evals_offline.py` | The segment judge's prompts render, scores pass or fail, results saved |
+
+Evals (`evals/`, model-graded, need a key): `evals/judge_segment.py <run>` judges each finished segment against its
+plan on six criteria. Its prompts are `backend/prompts/eval_segment_judge*.md`. See `evals/README.md`.
 
 No test calls a live model API.
 
 ## 12. Known gaps and open items
 
 1. **Not run against live APIs.** Every model path is tested with fakes only. The first real run should measure cost per stage and the cache hit rate.
-2. **OpenAI model blocked.** The gateway returns "Model: gpt-6.2-sol is not allowed" for the current key on both API routes. The provider is skipped until the gateway enables it. Gemini has no model or key set.
+2. **OpenAI model blocked.** The gateway returns "Model: gpt-6.2-sol is not allowed" for the current key on both API routes. The provider is skipped until the gateway enables it. Gemini has no model or key set (`model: SET-ME` in `llm-config.yaml`).
 3. **Claude-only judgment stages.** Reconcile, plan and the segment agent call Claude only. Running them on GPT needs an OpenAI structured-output path and an OpenAI tool loop.
-4. **Cross-segment checks missing.** v1's step 8 checks that need judgment (one running example across segments, hand-off lines between segments, distinct titles) are not implemented; review covers per-segment mechanical checks only.
+4. **Cross-segment checks missing.** v1's step 8 checks that need judgment (one running example across segments, hand-off lines between segments, distinct titles) are not implemented; review covers per-segment mechanical checks only. `evals/judge_segment.py` judges one segment at a time against its plan, run by hand.
 5. **No Claude Code entry point.** The v1 `/module-animator` skill was removed (it named the v1 layout); the studio is the way to run the pipeline.
 6. **Template versus profile.** The studio's template uses "Week" headings; profiles with `unit: Module` need them renamed, or intake fails.
 7. **Cost for non-Claude providers** is not priced in the log (tokens only).
 8. **Single process.** Runs live in API threads; no queue, no multi-worker deployment, no authentication.
 9. **Engine is one flat folder.** Splitting into `voice/`, `render/`, `checks/` waits for broader tests.
 10. **Framework choice.** The orchestrator is hand-written. LangGraph was considered and deferred: it would not change model cost; revisit if model swapping, hosted tracing or branching flows become needs.
+
+## 13. Build order
+
+Build one step at a time; after each step, run `tests/run_all.py`, read what changed, and mark the step here with
+the date and time it was built and tested. A new version's build order is written here before any of it is built.
+
+### V1: the pipeline end to end (done)
+
+| # | Step | Built and tested |
+|---|---|---|
+| 1 | Scaffold: backend (agent, API, engine, knowledge, prompts, profiles), frontend studio, tests, run folders | 2026-12-19 11:51 |
+| 2 | Engine from v1: build, voice, checks, verify, render; regression fixture | 2026-12-19 11:51 |
+| 3 | Agent: orchestrator, sources, research (three providers), reconcile, plan, gate 1 | 2026-12-19 11:51 |
+| 4 | Agent: segment agents in parallel, review, gate 2, export | 2026-12-19 11:51 |
+| 5 | API and studio: runs, live progress, gates, files, cost per stage | 2026-12-19 11:51 |
+| 6 | Branding in `backend/brand/`; review bug fixes; unused files removed | 2026-12-19 13:27 |
+| 7 | Instructions made consistent (guides, prompts, checkers, docs); voice defaults wired; one test command (`tests/run_all.py`); segment eval (`evals/`); this build order | 2026-12-19 14:14 |
+
+### V2: next (step 1 done)
+
+Taken from section 12. Order matters: each step needs the one before it.
+
+| # | Step | Built and tested |
+|---|---|---|
+| 1 | Clearer videos: one continuous storyline per video (`storyline` in the spec, checked per scene); no stale or placeholder text on screen; prerequisites assumed known (profile `prerequisites`, inputs' Prerequisites section; segment 1 says it in one sentence, nothing re-taught); eval criteria for all three | 2026-12-19 14:14 |
+| 2 | First live run on one small unit: measure cost per stage and the cache hit rate (gap 1); set the Gemini model (gap 2) | |
+| 3 | Run the segment eval on that run; tune `eval_segment_judge*.md` until its scores match a human review | |
+| 4 | Cross-segment checks: the same storyline people across segments, hand-off lines, distinct titles (gap 4), as an eval | |
+| 5 | Run the eval from the studio and compare two runs' scores | |
+| 6 | Price non-Claude providers in the log (gap 7) | |

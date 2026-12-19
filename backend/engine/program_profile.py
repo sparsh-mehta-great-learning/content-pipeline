@@ -1,7 +1,7 @@
 """program_profile.py: load a program profile (profiles/<name>/profile.yaml) with the defaults filled in.
 
     python program_profile.py                 # list the profiles
-    python program_profile.py ainp            # print one profile, defaults filled in, as JSON
+    python program_profile.py ainp_sample     # print one profile, defaults filled in, as JSON
 
 A profile holds everything that differs between programs: how the master sheet maps onto module-inputs.md, the
 audience, the readers the module close addresses, what gets no scene, the narration rule packs, runtime limits and
@@ -24,11 +24,10 @@ DEFAULTS = {
     "name": None,
     "program": None,
     "unit": "Unit",                       # what one module is called; inputs headings use it ("## Week", "## Week name")
-    "research_glob": "research/research-brief-*.md",
-    "output_folder": "animated-video",    # under the unit folder: plan/ and segment{M}/ go here
     "sheet": None,                        # {path, tab, header_row, key, sections: {inputs heading: sheet column}}
     "inputs": {"required": [], "deferred": []},
     "audience": "",
+    "prerequisites": "",                  # what every learner has completed before this programme's units: never re-taught
     "module_close_readers": [],
     "limits": {
         "wpm": 170,
@@ -40,11 +39,13 @@ DEFAULTS = {
     "voice": {"edge_voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+0%"},
     "rule_packs": [],
     "writing_additions": None,            # file in the profile folder, read after references/writing.md
-    "research_prompt": None,              # file in the profile folder: the program's research prompt template
-    "seed_material": [],
+    "research_prompt": None,              # file in the profile folder for the research stage (default research-prompt.md)
     "intro_outro": False,
 }
 KNOWN_PACKS = {"course_label", "dev_format", "evergreen"}
+# v1 keys the v2 pipeline does not read (the run folder fixes the briefs' and outputs' paths). Older profiles
+# that still carry them load; the values are dropped.
+RETIRED = {"research_glob", "output_folder", "seed_material"}
 
 
 class ProfileError(Exception):
@@ -75,6 +76,7 @@ def load(name):
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     except yaml.YAMLError as e:
         raise ProfileError(f"{path}: YAML does not parse: {e}") from None
+    raw = {k: v for k, v in raw.items() if k not in RETIRED}
     unknown = set(raw) - set(DEFAULTS)
     if unknown:
         raise ProfileError(f"{path}: unknown key(s) {', '.join(sorted(unknown))}")

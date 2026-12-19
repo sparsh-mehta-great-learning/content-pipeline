@@ -1,26 +1,27 @@
-"""Self-check a project's script.json against the script design principles (references/script-design-principles.md)
-and the team writing style guide (references/subtitle-writing.md).
+"""Self-check a project's script.json against the writing guide (references/writing.md), the narration style
+(references/narration-style.md) and the craft notes in references/script-design-principles.md.
 
     python check_script.py <project_dir | path/to/script.json> [--review]
 
 Checks the rules a machine can check. The rest (one idea per line, same example everywhere, same pattern for repeated
 steps, explain-don't-narrate, passive voice the heuristic missed, whether each opener really answers the closing line
-before it) still needs your own read-through: that is the REVIEW LOOP in SKILL.md. `--review` prints the flow sheet the
+before it) still needs your own read-through: that is the review loop in prompts/segment_agent.md. `--review` prints the flow sheet the
 read-through works from (every scene boundary as a closing line / opening line pair, every question and what follows it).
 Exit code 1 if any ERROR is found.
 
   ERROR   line over 70 characters; empty line; meta-commentary phrase; `dur` shorter than words / 2.4 + 0.3 s;
           straight quotes or apostrophes; arrow glyphs; missing title/tagline; motif missing from first or last scene;
           WRITING STYLE: em dash, en dash, a hyphen used as a dash, "not X, but Y" / "isn't X, it's Y" / "not just X",
-          evaluative filler (impressive, powerful, robust, seamless, cutting-edge, transformative, exciting, innovative);
+          evaluative filler and machine or marketing words (the shared lists textrules.EVALUATIVE and MACHINE_WORDS);
           LOGIC FLOW: a line that answers "Yes", "No", "Correct", "Exactly"... when the line before it is not a question,
           or is a what/why/how question (anywhere in the video, not only at a scene opener); the video opening with a
           connector (Yes, So, But, Then...) when nothing came before it.
-  WARN    a spoken line containing $ % & = + etc. (write the words); scene (after the first) whose first line has no
-          connector opener; line without a `beat`; tagline equal to the title; no top-level `motif` to check;
+  WARN    a spoken line containing $ % & = + etc. (write the words); line without a `beat`; tagline equal to the title;
+          no top-level `motif` to check;
           CONNECTOR VARIETY: "Yes:" opening more than two scenes, any connector opening more than two scenes, the same
           connector opening two scenes in a row;
-          WRITING STYLE: likely passive voice, ", not Y" contrast, throat-clearing phrases, other evaluative words;
+          WRITING STYLE: likely passive voice, ", not Y" contrast, throat-clearing phrases, the softer evaluative words
+          (textrules.EVALUATIVE_SOFT);
           LOGIC FLOW: "Yes"/"No" after a question that offers alternatives ("Does it plan or act?") or whose kind cannot be
           told; "Because" not after a why-question; two questions in a row (the first is never answered); the video ending
           on a question; the first line starting with a pronoun that has nothing to refer to; "Finally," opening a scene that
@@ -32,6 +33,9 @@ import re
 import sys
 from pathlib import Path
 
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+from textrules import EVALUATIVE, EVALUATIVE_SOFT, MACHINE_WORDS  # noqa: E402
+
 WPS = 2.4            # keep in sync with player/player.js
 MAXCH = 70
 META = ["here we see", "here you see", "as shown", "as you can see", "a simplified view", "this shows", "the screen shows",
@@ -39,23 +43,29 @@ META = ["here we see", "here you see", "as shown", "as you can see", "a simplifi
 # "we can see" directs the eye when it opens a clause ("We can see the agent...", "so we can see"),
 # not when it modifies a noun ("the cost we can see", "the only risk we can see").
 META_RE = [(re.compile(r"(^|[,.;:!?—–-]\s*|\b(?:here|now|so|and|then|as|where)\s+)we can see\b"), "we can see")]
-CONNECTORS = ("yes:", "yes,", "no:", "so ", "so,", "but ", "but,", "now ", "now,", "then ", "then,", "next,", "next ", "first,",
-              "finally,", "in practice,", "and so", "that is why", "that’s why", "which is why")
 # opener label used for the variety check
 OPENER = re.compile(r"^(yes:|yes,|no:|so\b|but\b|now\b|then\b|next\b|first\b|finally\b|in practice\b|and so\b|that is why|that’s why|which is why)", re.I)
 MAX_OPENER_REUSE = 2
 MAX_YES_OPENERS = 2
 
-# Writing style (references/subtitle-writing.md)
+# Writing style (references/writing.md, "Every deliverable"). The word lists are shared with check_animate.py and
+# intro_outro.py through textrules.py, so a word has the same severity everywhere.
 EM_DASH, EN_DASH = "\u2014", "\u2013"
 SPACED_HYPHEN = re.compile(r"(?<=\S) - (?=\S)")
-EVAL_BANNED = re.compile(r"\b(impressive|powerful|robust|seamless|cutting-edge|transformative|exciting|innovative)\b", re.I)
-EVAL_OTHER = re.compile(r"\b(amazing|incredible|revolutionary|game-changing|best-in-class|stunning|great|terrific|fantastic)\b", re.I)
+
+
+def _words_re(words):
+    return re.compile(r"\b(" + "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True)) + r")\b", re.I)
+
+
+EVAL_BANNED = _words_re(EVALUATIVE + MACHINE_WORDS)
+EVAL_OTHER = _words_re(EVALUATIVE_SOFT)
 CONTRAST = re.compile(r"\bnot just\b|\bnot only\b|\bnot\b[^.;:?!]{0,40}?,\s*(but|it[’']s|it is)\b|\b(isn[’']t|aren[’']t|is not|are not)\b[^.;:?!]{0,40}?[,;]\s*(but|it[’']s|it is)\b", re.I)
 SOFT_CONTRAST = re.compile(r"[a-z], not [a-z]", re.I)
 PASSIVE = re.compile(r"\b(is|are|was|were|be|been|being)\s+(\w+ed|built|made|set|given|used|run|sent|trained|called|released|written|chosen|shown|seen|done|taken|found|known|kept)\b", re.I)
 FEINT = re.compile(r"\b(at the end of the day|what this really comes down to|it is worth noting|it[’']s worth noting|here[’']s the thing|let me explain|that[’']s a great)\b", re.I)
-# Symbols a text-to-speech voice may read oddly. Spell money and percentages out: "400,000 dollars", "28 percent".
+# Symbols a text-to-speech voice may read oddly. Spell money and percentages out: "four hundred thousand dollars",
+# "twenty-eight percent".
 SYMBOLS = re.compile(r"[$\u20AC\u00A3\u20B9%&@#=+<>]")
 ARROWS = re.compile(r"[\u2190-\u21FF\u27F0-\u27FF\u2900-\u297F\u2B00-\u2BFF]")
 
@@ -243,12 +253,12 @@ def style_issues(text):
     if EM_DASH in text:
         e.append("em dash (banned): restructure with a comma, semicolon, colon or parentheses")
     if EN_DASH in text:
-        e.append("en dash (banned except as a spaced last resort): restructure the sentence")
+        e.append("en dash (banned in narration and subtitles): restructure with a comma, semicolon, colon or parentheses")
     if SPACED_HYPHEN.search(text):
         e.append("hyphen used as a dash (hyphens are for compound words only)")
     m = EVAL_BANNED.search(text)
     if m:
-        e.append(f"evaluative filler \"{m.group(0)}\": use factual, specific language")
+        e.append(f"evaluative filler or machine word \"{m.group(0)}\": use factual, specific language")
     m = EVAL_OTHER.search(text)
     if m:
         w.append(f"evaluative word \"{m.group(0)}\": use factual, specific language")
@@ -337,7 +347,8 @@ def main():
                 err(f"{tag}: straight quote or apostrophe; use typographic ones (’ “ ”)")
             if SYMBOLS.search(t):
                 warn(f"{tag}: symbol ({SYMBOLS.search(t).group(0)}) in a line that will be spoken; "
-                     f"write the words instead (\"400,000 dollars\", \"28 percent\"). Symbols are fine in on-screen labels: {t}")
+                     f"write the words instead (\"four hundred thousand dollars\", \"twenty-eight percent\"). "
+                     f"Symbols are fine in on-screen labels: {t}")
             if ARROWS.search(t):
                 err(f"{tag}: arrow glyph; the font may not have it. Write the word instead")
             se, sw = style_issues(t)
@@ -351,9 +362,6 @@ def main():
                 err(f"{tag}: dur {d} s is shorter than words/2.4+0.3 = {floor:.1f} s")
             if not (q.get("beat") or "").strip():
                 warn(f"{tag}: no \"beat\" (the visual action this line triggers)")
-            if ci == 1 and si > 1 and not low.startswith(CONNECTORS):
-                warn(f"{tag}: first line of a scene should open by answering the previous scene's last line, "
-                     f"with a connector (Yes: / So / But / Now): {t}")
 
     # connector variety across scene openers
     opens = []

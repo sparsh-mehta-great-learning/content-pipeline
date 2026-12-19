@@ -1,5 +1,9 @@
 /* Agentic RAG: scene animations (Emily's bank-loan question, end to end).
  * Every action is anchored to a subtitle line with h.seg(lineIndex, offset, duration, ease).
+ *
+ * Copy this file for its motion technique only, never its timings, layouts or narration: it predates the current
+ * rules. Some entrances here are faster than 0.5 s, some layouts use icons or four cards, and its script.json speaks
+ * numbers as digits. The rules are in references/scene-design.md, scene-kinds.md and animation-patterns.md.
  */
 (function () {
   const C = GL.C, clamp = GL.clamp;

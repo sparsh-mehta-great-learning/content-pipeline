@@ -9,19 +9,27 @@ Each line drives one visual action on screen.
 
 Write the way a good teacher talks to one person sitting beside them. A good
 teacher never just recites facts. They tell you where you are, give you a
-reason to care, make the point, show it on something real, and then point you
-at what comes next. They notice when something looks scary and reassure you.
-They tell you which bit matters most. They ask you a question so you lean in
-for the answer.
+reason to care, make the point, show it on something real, and then carry the
+thought into what comes next. They notice when something looks scary and
+reassure you. They tell you which bit matters most. They ask a question and
+answer it at once, so you lean in for the answer.
 
 That is the whole job. The rest of this document explains how to do it line by
 line, with examples taken from a real script.
 
 ---
 
-## PART 0: HARD REQUIREMENTS (read first; these override every other rule,
+## PART 0: PRECEDENCE AND HARD REQUIREMENTS
 
-## file or checker in this skill)
+**Precedence.** `writing.md` and `narration-style.md`, as enforced by the
+checkers (`check_animate.py` and `check_script.py`), win over this file. This
+file explains craft: how to shape a scene so it teaches. It grants no
+exceptions to those two guides; where an example here seems to disagree with
+them, follow them and treat the example as wrong.
+
+**Terms.** In this file a *line* is a cue: one subtitle line of 70 characters
+or fewer, with its beat. A *sentence* may run across two or three lines. A
+scene's narration is the lines joined in order.
 
 A script that breaks any of these is not finished. Do not build the video.
 
@@ -34,10 +42,11 @@ A script that breaks any of these is not finished. Do not build the video.
 2. Short must never mean skipped. Every scene still runs the full teaching arc
    below (ground, deliver with its reason, show on a real example, follow), and
    every segment still runs cover, agenda, definitions, mechanism with a worked
-   example, summary. A scene usually needs 4 to 8 cues to do that; one that
-   does it well in fewer is fine.
-3. Every cue has at most 60 words, in short spoken sentences, and is a full
-   spoken thought, never a clipped fragment.
+   example, summary. A scene usually needs four to eight sentences to do that;
+   one that does it well in fewer is fine.
+3. Every line is 70 characters or fewer (`check_script.py` fails a longer one).
+   Every sentence is a full spoken thought, never a clipped fragment, and may
+   run across several lines.
 4. The old script is a list of facts, not a length target. A rewrite turns each
    fact into taught speech (why it matters, the point, the example, what next),
    so it is usually longer than the original; it is never stretched beyond what
@@ -45,71 +54,98 @@ A script that breaks any of these is not finished. Do not build the video.
 
 **Shape**
 
-5. Every cue carries a `"move"` field: `ground`, `deliver`, `show` or `follow`.
-6. In every scene, the first cue is `ground`, the last cue is `follow`, and
-   there is at least one `deliver`. Add a `show` cue unless the point is
-   already concrete.
-7. A `ground` cue answers the previous scene’s question or sets up why this
-   scene matters, and names the running example. It never states the scene’s
-   key fact.
-8. A `deliver` cue gives one point and the reason for it. A point with no
+5. Every scene makes four moves in its narration: ground, deliver, show and
+   follow (Rule 1). They are a way of writing the scene, not a field in the
+   spec.
+6. The scene grounds first and follows last, and delivers at least one point
+   in between. Add a show move unless the point is already concrete.
+7. The ground move continues the thought the previous scene ended on, or sets
+   up why this scene matters, and names the running example. Its first
+   sentence is a complete sentence of at least eight words (`writing.md`,
+   "Narration: openers"). It never states the scene’s key fact.
+8. A deliver move gives one point and the reason for it. A point with no
    reason is not finished.
-9. A `show` cue applies the point to the running example with its real names
+9. A show move applies the point to the running example with its real names
    and numbers.
-10. A `follow` cue recaps the scene in a few words, then asks the question the
-    next scene answers.
+10. A follow move recaps the scene in a sentence and leads into what the next
+    scene picks up. Any question it asks is answered in the same breath
+    (`narration-style.md`, move 6).
 
 **Never shorten to pass a check**
 
-11. The old 70-character rule in `check_script.py` applies to subtitle frames
-    only. Never cut a line to satisfy it. Report those messages and move on.
-12. If any rule elsewhere in this skill pushes a line into a clipped fragment,
-    this part wins: a line is always a full spoken thought.
+11. When a sentence runs past 70 characters, cut it at a clause break into two
+    or more lines. Never clip the sentence itself to make it fit.
+12. If any rule elsewhere in this file pushes a sentence into a clipped
+    fragment, rewrite it as a full spoken sentence that still passes the
+    checker.
 
 **Gate**
 
-13. Run `python check_humanized.py project/script.json` before building. It
-    checks rules 1 to 6 and the style rules that a machine can see. Fix every
-    ERROR it reports by adding what is missing (ground, reason, example,
-    recap), never by deleting cues.
+13. Run the check (`python backend/engine/check_animate.py <segment>`, the
+    `check` action in a run) before building. It runs `check_script.py` over
+    the subtitle lines and the narration rules over each scene. Fix every
+    ERROR by adding what is missing (ground, reason, example, recap) or by
+    rewording, never by deleting the teaching.
 
-**Cue template**
+**Scene template**
 
-Fill in the brackets for each cue; then rewrite it in your own spoken words so
-it doesn’t read like a template.
+Fill in the brackets for each move; then rewrite it in your own spoken words
+so it doesn’t read like a template.
 
-    ground:  [Where we are / what the last scene left us with.] [Emma and
-             the thing on screen.] [Why it matters right now.]
-    deliver: [The point, said plainly.] [The reason, or what happens if you
-             skip it.] [Optional: a reaction or a short line that sums it up.]
+    ground:  [A full sentence that carries on from the last scene and names
+             Emma and the thing on screen.] [Why it matters right now.]
+    deliver: [The point, said plainly.] [The reason, or what happens if we
+             skip it.]
     show:    [The point on Emma’s script, with the real value or line.] [What
-             that tells us.] [Optional: a twist set up with a flat sentence
-             then "But".]
-    follow:  [A short recap of the scene.] [The question the next scene
-             answers.]
+             that tells us.] [Optional: a question answered in the same
+             breath.]
+    follow:  [A short recap of the scene.] [The thought the next scene picks
+             up.]
 
-**Gold-standard scene, as it should appear in script.json**
+**Model scene, as it appears in script.json**
 
     {"id": "kinds", "title": "Two kinds of bugs",
      "tagline": "The loud bug crashes; the quiet one prints a wrong total",
      "cues": [
-      {"id": "kin1", "move": "ground",
-       "text": "Let’s start with something simple. Emma has a small script that reads her expenses file and adds up everything she spent in November. Nothing fancy, just a total at the end.",
+      {"id": "kin1", "text": "Emma has a small script that reads her expenses file",
        "beat": "The script file and expenses.csv appear and join with an arrow"},
-      {"id": "kin2", "move": "deliver",
-       "text": "Now, when a script like this goes wrong, it usually goes wrong in one of two ways. The first is the loud way. The script crashes, stops halfway, and throws red error text at you. Annoying? Sure. But at least you know for sure that something broke.",
-       "beat": "Left card: a terminal with red error text and a red stop badge"},
-      {"id": "kin3", "move": "show",
-       "text": "The second way is sneakier. The script runs all the way through with no errors and gives you a total. It looks perfectly fine. But the total is wrong! And unless you go looking, you’d never notice.",
-       "beat": "Right card: a report with a total and a yellow warning badge"},
-      {"id": "kin4", "move": "follow",
-       "text": "So here’s the real question. Before Emma trusts that report, how does she catch both kinds of bugs, the loud one and the quiet one?",
-       "beat": "Both cards dim slightly and a question mark appears between them"}
+      {"id": "kin2", "text": "and adds up what she spent in November.",
+       "beat": "A total box appears under the script"},
+      {"id": "kin3", "text": "When a script like that goes wrong, it goes wrong in one of two ways.",
+       "beat": "Two empty cards slide in"},
+      {"id": "kin4", "text": "The first way is loud: the script crashes halfway",
+       "beat": "First card: a terminal with red error text"},
+      {"id": "kin5", "text": "and prints red error text.",
+       "beat": "A red stop badge lands on the first card"},
+      {"id": "kin6", "text": "That is annoying, but at least we know that something broke.",
+       "beat": "The stop badge pulses once"},
+      {"id": "kin7", "text": "The second way is quieter, and it costs more.",
+       "beat": "Second card: a report with a total"},
+      {"id": "kin8", "text": "The script runs to the end and prints a total",
+       "beat": "The run bar fills to the end"},
+      {"id": "kin9", "text": "of one thousand two hundred and fifty dollars.",
+       "beat": "The total 1,250 appears on the report"},
+      {"id": "kin10", "text": "Is that total right? The script counted every Food row twice,",
+       "beat": "Two Food rows light up with the same amount"},
+      {"id": "kin11", "text": "so it is eighty dollars too high.",
+       "beat": "A yellow warning badge lands on the total"},
+      {"id": "kin12", "text": "Nothing in the output warns us,",
+       "beat": "The report card stays calm and unmarked"},
+      {"id": "kin13", "text": "so the quiet bug is the one that ends up in the report.",
+       "beat": "The report card moves forward"},
+      {"id": "kin14", "text": "So before Emma trusts that report, she needs one habit",
+       "beat": "Both cards dim slightly"},
+      {"id": "kin15", "text": "that catches both the loud bug and the quiet one.",
+       "beat": "A ring forms around both cards"}
      ]}
 
-That scene has 151 words. Every scene in the video should look like this.
+The build sets each cue’s `dur` from the voice. That scene has 142 words and
+passes the checker: the opener is a full sentence, there is no stock
+signpost, the voice speaks as we and never instructs the viewer, every line
+is 70 characters or fewer, and every number is spelled out. Every scene in
+the video should look like this.
 
-## INPUTS (fill in)
+## INPUTS (from the profile and the segment plan)
 
 - Topic: <what the video explains></what>
 - Audience and their prior knowledge: <...>
@@ -117,7 +153,7 @@ That scene has 151 words. Every scene in the video should look like this.
 - Running example: <one concrete scenario to reuse in every scene></one>
 - Scenes: <for each scene, the single key idea and what appears on screen>
 - Target length per scene (seconds): <...>
-- Output format: <e.g. JSON with scenes, taglines and cues {id, text, dur}>
+- Output format: <e.g. JSON with scenes, taglines and cues {id, text, beat, dur}>
 
 ---
 
@@ -140,33 +176,34 @@ Every sentence here is correct. The audience still struggles, for four reasons:
    The facts are flat; every line carries the same weight.
 3. No breathing room. Each line is one dense sentence. The listener has no
    short sentence to rest on and no moment where the point lands.
-4. No voice. Nobody talks like this. A person would say "the loud way" and
-   "the sneaky way", would react ("Annoying? Sure."), and would let the twist
-   hit ("But the total is wrong!").
+4. No voice. Nobody talks like this. A person would say "the first way is
+   loud", would react ("That is annoying"), and would answer their own
+   question with the cause ("The script counted every Food row twice").
 
 Swapping in friendlier words does not fix this. The fix is structural: add
-the ground, add the reason, give the point room, and end on a pull forward.
+the ground, add the reason, give the point room, and carry the thought into
+the next scene.
 
 Here is the same scene, rewritten:
 
-    Let’s start with something simple. Emma has a small script that reads her
-    expenses file and adds up everything she spent in November. Nothing fancy,
-    just a total at the end.
+    Emma has a small script that reads her expenses file and adds up what
+    she spent in November.
 
-    Now, when a script like this goes wrong, it usually goes wrong in one of
-    two ways. The first is the loud way. The script crashes, stops halfway,
-    and throws red error text at you. Annoying? Sure. But at least you know for
-    sure that something broke.
+    When a script like that goes wrong, it goes wrong in one of two ways.
+    The first way is loud: the script crashes halfway and prints red error
+    text. That is annoying, but at least we know that something broke.
 
-    The second way is sneakier. The script runs all the way through with no
-    errors and gives you a total. It looks perfectly fine. But the total is
-    wrong! And unless you go looking, you’d never notice.
+    The second way is quieter, and it costs more. The script runs to the end
+    and prints a total of one thousand two hundred and fifty dollars. Is that
+    total right? The script counted every Food row twice, so it is eighty
+    dollars too high. Nothing in the output warns us, so the quiet bug is the
+    one that ends up in the report.
 
-    So here’s the real question. Before Emma trusts that report, how does she
-    catch both kinds of bugs, the loud one and the quiet one?
+    So before Emma trusts that report, she needs one habit that catches both
+    the loud bug and the quiet one.
 
-Same facts, same four visual beats. The difference is that a person is
-talking. The rest of this document breaks down exactly what changed.
+Same facts, same visual beats. The difference is that a person is talking.
+The rest of this document breaks down exactly what changed.
 
 ---
 
@@ -175,7 +212,7 @@ talking. The rest of this document breaks down exactly what changed.
 ### Rule 1. Every scene makes four moves, in order
 
 **a. Ground.** Say where we are and why it matters. Start from something the
-viewer already has: the running example, or the question the last scene ended
+viewer already has: the running example, or the thought the last scene ended
 on.
 
 **b. Deliver.** Make the key point in plain words.
@@ -183,127 +220,127 @@ on.
 **c. Show.** Apply the point to the running example, with its real names and
 numbers. Skip this only when the point is already concrete.
 
-**d. Follow up.** Wrap up what the viewer now knows, then open the next
-question so they want the next scene.
+**d. Follow up.** Wrap up what the viewer now knows, and carry the thought
+into what the next scene picks up.
 
-A move can take one line or several. In a long scene, the deliver and show
+A move can take one sentence or several. In a long scene, the deliver and show
 moves often repeat (point, example, point, example) before the follow-up.
 
 ### Rule 2. Ground before you deliver
 
 Never open a scene with a definition, a label or a number the viewer has no
-reason to care about yet. The first line of a scene answers the question "why
-are we looking at this now?"
+reason to care about yet. The first sentence of a scene answers the question
+"why are we looking at this now?", in at least eight words.
 
-### Worked example: Scene 1, line by line
+### Worked example: Scene 1, sentence by sentence
 
-    Let’s start with something simple. Emma has a small script that reads her
-    expenses file and adds up everything she spent in November. Nothing fancy,
-    just a total at the end.
+    Emma has a small script that reads her expenses file and adds up what
+    she spent in November.
 
 Move: Ground.
 
-- "Let’s start with something simple" tells the viewer the difficulty level
-  before anything else. They relax.
 - "Emma has a small script" introduces the running example with a person in
   it. A person is easier to follow than "the script".
-- "Nothing fancy, just a total at the end" sets the one thing to remember:
-  the output is a total. Every later scene depends on that.
+- "adds up what she spent in November" sets the one thing to remember: the
+  output is a total. Every later scene depends on that.
+- It is a complete sentence of eighteen words, so it opens the video without
+  announcing a topic.
 
-  Now, when a script like this goes wrong, it usually goes wrong in one of
-  two ways. The first is the loud way. The script crashes, stops halfway,
-  and throws red error text at you. Annoying? Sure. But at least you know for
-  sure that something broke.
+      When a script like that goes wrong, it goes wrong in one of two ways.
+      The first way is loud: the script crashes halfway and prints red error
+      text. That is annoying, but at least we know that something broke.
 
-Moves: Ground (first sentence), Deliver (second), Show (third), then a reaction.
+Moves: Deliver, then Show, then a reaction.
 
-- "when a script like this goes wrong" sets up the topic of the scene before
-  any detail arrives. The viewer now knows a list is coming.
+- "When a script like that goes wrong" sets up the subject before any detail
+  arrives. The viewer now knows a list is coming.
 - "one of two ways" promises a count. Viewers track a list far better when
   they know its length.
-- "the loud way" gives the idea a human, memorable name before the technical
-  one ("crash").
-- "Annoying? Sure." is a micro-question answered at once. It voices what the
-  viewer is thinking, which makes them feel understood.
-- "But at least you know for sure that something broke" gives the reason this
-  kind of bug matters: it is the easy one. That sets up the contrast.
+- "The first way is loud" gives the idea a human, memorable name before the
+  technical one ("crash").
+- "That is annoying" voices what the viewer is thinking, in a full sentence,
+  which makes them feel understood.
+- "at least we know that something broke" gives the reason this kind of bug
+  matters: it is the easy one. That sets up the second way.
 
-  The second way is sneakier. The script runs all the way through with no
-  errors and gives you a total. It looks perfectly fine. But the total is
-  wrong! And unless you go looking, you’d never notice.
+      The second way is quieter, and it costs more. The script runs to the
+      end and prints a total of one thousand two hundred and fifty dollars.
+      Is that total right? The script counted every Food row twice, so it is
+      eighty dollars too high. Nothing in the output warns us, so the quiet
+      bug is the one that ends up in the report.
 
-Moves: Deliver, Show, then the twist.
+Moves: Deliver, Show, then a question answered at once.
 
-- "The second way" pays off the count from the last line.
-- "is sneakier" frames the idea with a feeling before the facts. The viewer
-  knows to be suspicious.
-- "It looks perfectly fine." is a short sentence that sets up the reversal.
-- "But the total is wrong!" is the twist. It is short, it starts with "But",
-  and it earns its exclamation mark. One per scene, at most.
-- "And unless you go looking, you’d never notice" says why this is the
-  dangerous one, without the word "dangerous".
+- "The second way" pays off the count from the last sentence.
+- "is quieter, and it costs more" frames the idea with a feeling and a stake
+  before the facts. The viewer knows to be suspicious.
+- "one thousand two hundred and fifty dollars" is the real figure, spelled
+  the way the voice says it.
+- "Is that total right?" is the viewer’s own question, and the next sentence
+  answers it with the cause and the cost. A question followed by more set-up
+  would be a feint.
+- "Nothing in the output warns us" says why this is the dangerous one,
+  without the word "dangerous".
 
-  So here’s the real question. Before Emma trusts that report, how does she
-  catch both kinds of bugs, the loud one and the quiet one?
+      So before Emma trusts that report, she needs one habit that catches
+      both the loud bug and the quiet one.
 
 Move: Follow up.
 
-- "So here’s the real question" announces that a question is coming, so the
-  viewer is ready for it.
-- "Before Emma trusts that report" brings back the person and the stakes.
-- "the loud one and the quiet one" reuses the scene’s own names for the two
+- "before Emma trusts that report" brings back the person and the stakes.
+- "one habit" is the thought the next scene picks up and explains.
+- "the loud bug and the quiet one" reuses the scene’s own names for the two
   bugs, so the viewer hears the idea a second time in the same words.
 
-### Worked example: Scene 2, line by line
+### Worked example: Scene 2, sentence by sentence
 
-    The good news is that you don’t need a different trick for each one. You
-    can use the same simple loop every time.
+    The good news is that one habit handles both bugs, and it is the same
+    short loop every time.
 
-Move: Ground. It answers the last scene’s question directly.
+Move: Ground. It continues straight from the last scene’s closing thought.
 
-- "The good news is" is a warm opener that signals relief after a problem.
-- "you don’t need a different trick for each one" removes a worry the viewer
-  did not know they had, and sets up "one loop" as the answer.
+- "The good news is" is a warm opener that signals relief after a problem,
+  and the sentence goes on to say something.
+- "one habit handles both bugs" removes a worry the viewer did not know they
+  had, and sets up "one loop" as the answer.
 
-  And it always starts in the same place, you run the script and see what
-  actually happens.
+      It always starts in the same place: we run the script and see what
+      actually happens.
 
 Move: Deliver (step 1).
 
 - "always starts in the same place" teaches a habit, not just a step.
-- "see what actually happens" hints that what you expect and what happens may
+- "see what actually happens" hints that what we expect and what happens may
   differ, which is the whole theme of the video.
 
-  Next, you read. If it crashed, you read the error. If it finished, you read
-  the output and ask whether it looks right. Either way, this is where you
-  find out what went wrong.
+      Next, we read. If it crashed, we read the error. If it finished, we
+      read the output and ask whether the total looks right. Either way, this
+      is where we find out what went wrong.
 
 Move: Deliver and Show (step 2).
 
-- "Next, you read." is the step name inside a short spoken sentence. The pill
+- "Next, we read." is the step name inside a short spoken sentence. The pill
   on screen says "Read"; the voice says it the way a person would.
 - "If it crashed... If it finished..." ties the step back to both bugs from
-  Scene 1. The viewer sees the loop handles both.
+  Scene 1. The viewer hears that the loop handles both.
 - "Either way" closes the two branches with one conclusion.
 
-  Then, and this is the step people love to skip, you ask the agent to
-  explain why it went wrong. You don’t ask for a fix yet, just an
-  explanation. Once you understand the cause, you’ll be able to tell whether
-  a fix makes sense.
+      Then comes the step people love to skip, and we ask the agent to
+      explain why it went wrong. We ask for an explanation and no fix yet.
+      Once we understand the cause, we can tell whether a fix makes sense.
 
 Move: Deliver (step 3), with a named feeling and a reason.
 
-- "this is the step people love to skip" flags the step that matters and
-  names a habit the viewer may recognise in themselves.
-- "You don’t ask for a fix yet, just an explanation" heads off the obvious
-  shortcut.
-- "Once you understand the cause, you’ll be able to tell whether a fix makes
-  sense" gives the reason. A step with a reason sticks; a step without one is
-  a rule to forget.
+- "the step people love to skip" flags the step that matters and names a
+  habit the viewer may recognise in themselves.
+- "We ask for an explanation and no fix yet" heads off the obvious shortcut.
+- "Once we understand the cause, we can tell whether a fix makes sense"
+  gives the reason. A step with a reason sticks; a step without one is a
+  rule to forget.
 
-  Now you ask the agent for a fix, and specifically for the smallest change
-  that solves it. A small change is easy to check. A big one can hide
-  surprises.
+      Now we ask the agent for a fix, and specifically for the smallest
+      change that solves it. A small change is easy to check. A big one can
+      hide surprises.
 
 Move: Deliver (step 4) with a reason.
 
@@ -311,76 +348,80 @@ Move: Deliver (step 4) with a reason.
 - "A small change is easy to check. A big one can hide surprises." is a pair
   of short, parallel sentences. Parallel pairs are easy to remember.
 
-  Then it’s your turn. You look at the change the agent suggests and decide
-  whether to accept it or reject it. The agent proposes, and you decide.
+      Then it’s our turn. We look at the change the agent suggests and decide
+      whether to accept it or reject it. The agent proposes, and we decide.
 
 Move: Deliver (step 5).
 
-- "Then it’s your turn." shifts the spotlight to the viewer. Short, direct.
-- "The agent proposes, and you decide." sums up the step in six words. It is
+- "Then it’s our turn." shifts the spotlight to the people doing the work.
+  Short, direct.
+- "The agent proposes, and we decide." sums up the step in six words. It is
   the line people will repeat later.
 
-  Finally, you run the script again. This is the part that really matters: a
-  fix doesn’t count because it looks right. It counts when the output is
-  right. If it isn’t, you just go around the loop one more time.
+      Finally, we run the script again, and this step decides whether the fix
+      counts. A fix counts when the output is right, however tidy the change
+      looked. If the output is still wrong, we go around the loop one more
+      time.
 
 Move: Deliver (step 6) and the scene’s key point.
 
 - "Finally," tells the viewer the list is ending.
-- "This is the part that really matters:" is the scene’s one signpost.
-- "a fix doesn’t count because it looks right. It counts when the output is
-  right." is a contrast, and here the contrast is the lesson. That is the one
-  place a "not X, Y" pattern belongs.
-- "you just go around the loop one more time" makes the loop feel easy,
-  not like a failure.
+- "this step decides whether the fix counts" is the scene’s one flag, said
+  as a fact about the step.
+- "A fix counts when the output is right" states the rule as what it is.
+- "we go around the loop one more time" makes the loop feel easy, not like
+  a failure.
 
-  So we have two bugs and one loop. Which one should go through it first?
+      So we have two bugs and one loop. The crash goes through it first,
+      because it already tells us where it broke.
 
 Move: Follow up.
 
 - "two bugs and one loop" recaps both scenes in five words.
-- The question hands over to Scene 3, which opens by answering it.
+- "The crash goes through it first" carries the thought into Scene 3, which
+  opens on the crash.
 
 ---
 
 ## PART 3: STRUCTURE RULES
 
-### Rule 3. One idea per line, but room for that idea
+### Rule 3. One idea per passage, and room for that idea
 
-A line holds one idea. It uses two to five short sentences when they all
+A passage holds one idea. It uses two to five short sentences when they all
 serve that idea: a point and its reason, a point and its example, or a point,
-a reaction and a consequence.
+a reaction and a consequence. The sentences are cut into as many subtitle
+lines as they need.
 
 Good (one idea, four sentences):
-    The second way is sneakier. The script runs all the way through with no
-    errors and gives you a total. It looks perfectly fine. But the total is
-    wrong!
+    The second way is quieter, and it costs more. The script runs to the end
+    and prints a total of one thousand two hundred and fifty dollars. Is that
+    total right? The script counted every Food row twice, so it is eighty
+    dollars too high.
 
-Bad (two ideas in one line):
-    The second way is sneakier, and the fix for it is to compare against an
+Bad (two ideas in one passage):
+    The second way is quieter, and the fix for it is to compare against an
     expected report.
 The fix belongs to a later scene. Split it out.
 
 ### Rule 4. One visual beat per line
 
 Each line anchors exactly one visual beat: something appears, moves or
-changes. After the script, list the beat each line triggers, so the animator
-can sync it. When a line has several sentences, the beat lands on the
-sentence that names the thing on screen.
+changes. Every cue carries its beat, so the animator can sync it. Cut a long
+sentence so the beat lands on the line that names the thing on screen.
 
 ### Rule 5. Line and sentence length
 
-- A line runs at most 60 words, usually 25 to 45, and is always a full spoken thought (Part 0, rule 3).
-- Sentences inside a line stay short, mostly under 15 words.
+- A line (one subtitle line) runs at most 70 characters (Part 0, rule 3).
+- Sentences stay short, about fifteen words on average (`narration-style.md`).
 - Mix lengths. A run of long sentences tires the ear; a run of short ones
   sounds clipped. Put a short sentence right after a long one to land the
   point.
 
 ### Rule 6. Subtitles
 
-Subtitles are made from the lines, split at sentence or clause breaks into
-frames of 70 characters at most. Subtitles are never burned into the video.
-Timing lives in a separate subtitle file.
+The lines are the subtitles: each is a subtitle line of 70 characters at
+most, cut at a sentence or clause break. Subtitles are never burned into the
+video. Timing lives in a separate subtitle file.
 
 ---
 
@@ -390,20 +431,26 @@ Each technique below has: what it is, why it works, examples, and how to
 overdo it. Use them on purpose. A scene that uses every technique sounds
 like a game-show host.
 
-### Rule 7. Talk to the viewer
+### Rule 7. Speak as we
 
-Use "you" and "we". Use contractions: it’s, don’t, you’ll, here’s, let’s.
-Use everyday verbs: run, read, look, check, spot.
+The host and the viewer work the problem out together, so the narration says
+"we", "us" and "our" (`narration-style.md`, "The voice"). Use contractions:
+it’s, don’t, we’ll, that’s, let’s. Use everyday verbs: run, read, look,
+check, spot.
 
-Why: the viewer feels addressed, not lectured.
+"You" is an aside, at most twice a scene and never as an instruction: "you’ve
+probably seen a total like that" is fine; "you run the script" and "jump to
+the last line" are not. The checker warns on three or more.
+
+Why: the viewer feels included, not lectured.
 
 Examples:
 
-- "Then it’s your turn."
+- "Then it’s our turn."
 - "So we have two bugs and one loop."
-- "you’d never notice."
+- "Nothing in the output warns us."
 
-Overdoing it: "you" in every sentence becomes pushy. Let some sentences be
+Overdoing it: "we" in every sentence becomes a tic. Let some sentences be
 about Emma or the script.
 
 ### Rule 8. Name things the human way first
@@ -415,8 +462,8 @@ Why: a human name is a hook. The technical term then hangs on it.
 Examples:
 
 - "the loud way" before "crashes"
-- "sneakier" and "the quiet one" before "silent bug"
-- "that wall of text is called a traceback"
+- "quieter" and "the quiet one" before "silent bug"
+- "we call that wall of red text a traceback"
 
 Overdoing it: inventing a cute name for everything. Keep it to the two or
 three ideas the viewer must remember.
@@ -430,40 +477,45 @@ Why: a listener cannot scroll back. A count tells them where they are.
 
 Examples:
 
-- "it usually goes wrong in one of two ways. The first is the loud way."
-  then "The second way is sneakier."
-- "every diff goes through four checks."
+- "it goes wrong in one of two ways. The first way is loud." then "The second
+  way is quieter."
+- "every change goes through four checks."
 
 ### Rule 10. Voice the viewer’s reaction
 
 Ask the question the viewer is thinking and answer it at once, in the same
-line. Or say the feeling out loud.
+breath. Or say the feeling out loud, in a full sentence.
 
-Why: it shows you know how this feels from their side, so they trust you.
-
-Examples:
-
-- "Annoying? Sure. But at least you know for sure that something broke."
-- "It looks scary, but it’s actually trying to help you."
-- "This is the step people love to skip."
-
-Limit: one per scene. The micro-question must be answered in the same line;
-a question left hanging mid-scene confuses the flow.
-
-### Rule 11. Set up, then twist
-
-Before a surprise, say the thing that looks true in a short flat sentence.
-Then break it with "But".
-
-Why: the reversal is what the viewer remembers.
+Why: it shows we know how this feels from their side, so they trust us.
 
 Examples:
 
-- "It looks perfectly fine. But the total is wrong!"
-- "The crash disappears. But so does every row of data."
+- "That is annoying, but at least we know that something broke."
+- "It looks alarming, and it is actually trying to help us."
+- "Is that total right? The script counted every Food row twice, so it is
+  eighty dollars too high."
 
-An exclamation mark is allowed on the twist line only, and at most once per
-scene. Everywhere else, end with a full stop.
+Limit: one or two questions a content scene (`narration-style.md`, move 6),
+each answered by the next sentence. A question followed by more set-up is a
+feint, and a question left hanging confuses the flow.
+
+### Rule 11. Give a surprise its cause
+
+When a fact contradicts what the viewer expects, say what they would expect
+in one full sentence, then the fact and its cause in the next. Both are
+complete sentences with a verb: no verbless punchline, no stock lead-in, and
+no "not X, but Y" (`narration-style.md`, "Banned"; `writing.md`, "No
+contrastive constructions").
+
+Why: the cause is what the viewer remembers, and it makes the surprise
+believable.
+
+Examples:
+
+- "The output looks fine, and the total is eighty dollars too high, because
+  the script counted every Food row twice."
+- "The crash is gone, and so is every row of data the script was meant to
+  read."
 
 ### Rule 12. Give every step a reason
 
@@ -473,46 +525,50 @@ Why: a rule with a reason is understood; a rule without one is forgotten.
 
 Examples:
 
-- "Once you understand the cause, you’ll be able to tell whether a fix makes
-  sense."
+- "Once we understand the cause, we can tell whether a fix makes sense."
 - "A small change is easy to check. A big one can hide surprises."
-- "But at least you know for sure that something broke."
+- "That is annoying, but at least we know that something broke."
 
 ### Rule 13. Flag what matters most
 
-Once per scene, tell the viewer which line is the important one.
+Once per scene, make it clear which point matters most, as a full sentence
+that says why it matters. No stock signpost: the checker fails "here’s the
+thing" and its kin and "the real question is", and "if you remember one
+thing" is the same tell.
 
 Examples:
 
-- "This is the part that really matters:"
-- "Here’s the trick:"
-- "So here’s the real question."
+- "This step decides whether the fix counts, so it is the one we never skip."
+- "The last line of the traceback names the error, and it is the line that
+  tells us what broke."
 
-Overdoing it: if two lines in a scene are flagged, neither stands out.
+Overdoing it: if two points in a scene are flagged, neither stands out.
 
 ### Rule 14. Sum it up in a handful of words
 
-After a step or at the end of a scene, give a short line that compresses
-what was just said. Parallel structure helps.
+After a step or at the end of a scene, give a short sentence that compresses
+what was just said. Parallel structure helps. It is a sentence with a verb,
+never a verbless slogan.
 
 Examples:
 
-- "The agent proposes, and you decide."
+- "The agent proposes, and we decide."
 - "So we have two bugs and one loop."
-- "So in just two lines you know what broke, which value caused it, and
-  where to look."
+- "So in two lines we know what broke, which value caused it, and where it
+  happened."
 
 Why: this is the line people repeat to a colleague afterwards.
 
-### Rule 15. Translate jargon in the same line
+### Rule 15. Translate jargon in the same sentence
 
-When a term first appears, explain it in everyday words in that same line.
+When a term first appears, explain it in everyday words in that same
+sentence.
 
 Examples:
 
-- "That wall of text is called a traceback."
-- "Here it’s a ValueError, which basically means ‘I got a value I couldn’t
-  handle.’"
+- "We call that wall of red text a traceback."
+- "Here it’s a ValueError, which means the script got a value it couldn’t
+  handle."
 - "The agent shows a diff, which is just the exact lines it wants to change."
 
 Never use a term before it is introduced. If you cannot gloss it in a few
@@ -524,8 +580,8 @@ Do not use italics, capitals or symbols for emphasis. Voice engines ignore
 them and subtitles show them badly. To stress a word, put it at the end of a
 short sentence, or give it a sentence of its own.
 
-- Instead of "how does she catch *both*", write "how does she catch both
-  kinds of bugs, the loud one and the quiet one?"
+- Instead of "how does she catch *both*", write "she needs one habit that
+  catches both the loud bug and the quiet one."
 
 ---
 
@@ -536,11 +592,10 @@ short sentence, or give it a sentence of its own.
 Never write "here we see", "as shown", "on this slide", "in this animation"
 or "a simplified view". State what happens and why.
 
-Directing the viewer’s eyes is fine when it teaches a habit they will use
-later:
-
-- "Don’t read it from the top. Jump straight to the last line."
-- "Move up one line, and it tells you where it happened."
+The narration never directs the eye, not even to teach a habit (`writing.md`,
+"The narration never directs the eye"). State the habit as a fact about the
+thing: "Python names the error on the last line of the traceback", never
+"jump straight to the last line".
 
 ### Rule 18. Steps are sentences, not labels
 
@@ -548,12 +603,12 @@ For process steps, put the step word inside a natural spoken sentence, then
 say what happens and why.
 
 Robotic:  "Read: the error or the output tells you what went wrong."
-Human:    "Next, you read. If it crashed, you read the error. If it
-           finished, you read the output and ask whether it looks right."
+Human:    "Next, we read. If it crashed, we read the error. If it finished,
+           we read the output and ask whether the total looks right."
 
 Robotic:  "Review: you read the change and accept it or reject it."
-Human:    "Then it’s your turn. You look at the change the agent suggests
-           and decide whether to accept it or reject it."
+Human:    "Then it’s our turn. We look at the change the agent suggests and
+           decide whether to accept it or reject it."
 
 The on-screen pill carries the bare label (Read, Review). The voice speaks
 the way a person would.
@@ -561,15 +616,16 @@ the way a person would.
 ### Rule 19. Repeated steps share a rhythm, not a template
 
 Steps in a loop or list keep a recognisable rhythm: the step word early, then
-what happens, then why. Vary the connector each time (And it always starts,
-Next, Then, Now, Then it’s your turn, Finally) so it never sounds like a form
-being filled in.
+what happens, then why. Vary the connector each time (It always starts, Next,
+Then, Now, Then it’s our turn, Finally) so it never sounds like a form being
+filled in.
 
 ### Rule 20. One example, all the way through
 
 Reuse the same example, names and numbers in every scene. Emma, her November
-expenses, the 1,250.50 amount and the Food total appear from start to finish.
-Never bring in a new scenario mid-video.
+expenses, the total of one thousand two hundred and fifty dollars and the
+Food rows appear from start to finish. Never bring in a new scenario
+mid-video.
 
 ---
 
@@ -577,41 +633,54 @@ Never bring in a new scenario mid-video.
 
 ### Rule 21. Scenes form one argument
 
-The last line of each scene opens a gap or asks a question. The first line of
-the next scene answers it.
+Write the segment as one continuous talk, then cut it into scenes
+(`narration-style.md`, "One talk, cut into scenes"). The last sentence of each
+scene leaves a thought the next scene carries on; the first sentence of the
+next scene continues it. A question is answered in the same breath, inside
+the scene that asks it, never by the next scene.
 
 Examples of hand-offs:
 
-- End: "how does she catch both kinds of bugs, the loud one and the quiet
-  one?"
-  Next opens: "The good news is that you don’t need a different trick for
-  each one."
-- End: "Which one should go through it first?"
-  Next opens: "Let’s start with the crash, since it’s the one shouting at us."
-- End: "So what does this error actually mean?"
-  Next opens: "Now ask the agent to explain the error, and to change nothing
-  yet."
+- End: "So before Emma trusts that report, she needs one habit that catches
+  both the loud bug and the quiet one."
+  Next opens: "The good news is that one habit handles both bugs, and it is
+  the same short loop every time."
+- End: "The crash goes through it first, because it already tells us where it
+  broke."
+  Next opens: "The crash prints a long block of red text, and the line that
+  matters most is the last one."
+- End: "Python names the error on that last line, and the name tells us what
+  kind of value it could not handle."
+  Next opens: "Now that we know why it broke, we can ask the agent for the
+  smallest change that fixes it."
 
 ### Rule 22. Openers and closers
 
-Openers can be single connectors (So, But, Now, Next, Then, Finally) or short
-spoken phrases:
+An opener is a complete spoken sentence of at least eight words, with a
+subject and a verb, that continues the thought the last scene ended on
+(`writing.md`, "Narration: openers"). It may start with a connector (So, But,
+Now, Then) when the sentence goes on to say something; never a connector or a
+label on its own, never a topic announcement ("Now the loop", "Next, the
+numbers"), never a stock lead-in, and never a line that directs the eye.
 
-- "The good news is..."
-- "Let’s start with..."
-- "Here’s where it gets interesting."
-- "Now that we know why it broke..."
+- "The good news is that one habit handles both bugs, and it is the same
+  short loop every time."
+- "Let’s start with the crash, since it’s the one telling us where it
+  stopped."
+- "Now that we know why it broke, we can ask the agent for the smallest
+  change that fixes it."
 
-Closers vary between a question and a recap-plus-question:
+Closers vary between a recap and a recap that carries the thought forward. A
+closing question is answered in the same breath:
 
-- "Which one should go through it first?"
-- "So here’s the real question. Before Emma trusts that report, how does she
-  catch both kinds of bugs?"
-- "But knowing where it broke isn’t the same as knowing why. So what does
-  this error actually mean?"
+- "So we have two bugs and one loop."
+- "So before Emma trusts that report, she needs one habit that catches both
+  the loud bug and the quiet one."
+- "Knowing where it broke still leaves why, and the last line of the error
+  tells us."
 
-No two consecutive scenes share an opener. No opener starts more than two
-scenes.
+No two scenes open with the same five words (the checker fails it), and no
+connector opens more than two scenes or two scenes in a row (it warns).
 
 ### Rule 23. One motif
 
@@ -630,61 +699,62 @@ the title.
 ## PART 7: PHRASE BANK
 
 Use these as starting points, not templates. Do not use the same phrase twice
-in one video.
+in one video. Every opener here is a full sentence of eight words or more.
 
 Grounding (opening a scene):
 
-- Let’s start with something simple.
-- Let’s start with the crash, since it’s the one shouting at us.
-- The good news is that...
-- Now, when [thing] goes wrong, ...
-- Now that we know why it broke, ...
-- Here’s where it gets interesting.
+- Emma has a small script that reads her expenses file and adds up her
+  November spending.
+- Let’s start with the crash, since it’s the one telling us where it
+  stopped.
+- The good news is that one habit handles both bugs.
+- Now, when a script like Emma’s goes wrong, it usually goes wrong in one of
+  two ways.
+- Now that we know why it broke, we can ask for the smallest fix.
 
 Counting:
 
-- It usually goes one of two ways.
-- There are three things to check.
+- It usually goes wrong in one of two ways.
+- There are three things we check every time.
 - The first is... The second is... And the last one is...
 
 Reactions and feelings:
 
-- Annoying? Sure.
-- It looks scary, but it’s actually trying to help you.
+- That is annoying, but at least we know that something broke.
+- It looks alarming, and it is actually trying to help us.
 - This is the step people love to skip.
-- It sounds like a lot. It isn’t.
+- It sounds like a lot, and in practice it takes a minute.
 
-Twists:
+Surprises, each with its cause:
 
-- It looks perfectly fine. But...
-- The crash is gone. But so is...
-- Problem solved? Not quite.
+- The output looks fine, and the total is eighty dollars too high.
+- The crash is gone, and so is every row of data the script was meant to
+  read.
 
 Reasons:
 
 - That way, ...
-- Once you understand the cause, you’ll be able to...
+- Once we understand the cause, we can tell whether...
 - A small change is easy to check. A big one can hide surprises.
 
-Signposts:
+Flagging the point that matters:
 
-- Here’s the trick:
-- This is the part that really matters:
-- If you remember one thing, remember this:
+- This step decides whether the fix counts, so it is the one we never skip.
+- The last line names the error, and it is the line that tells us what broke.
 
 Recaps:
 
-- The agent proposes, and you decide.
+- The agent proposes, and we decide.
 - So we have two bugs and one loop.
-- So in just two lines, you know what broke, which value caused it, and
-  where to look.
+- So in two lines we know what broke, which value caused it, and where it
+  happened.
 
-Follow-up questions:
+Questions, answered in the same breath:
 
-- So here’s the real question.
-- Which one should go through it first?
-- So what does this error actually mean?
-- Is the Food total right, though?
+- Is the Food total right? The script counted every Food row twice, so it is
+  eighty dollars too high.
+- Which bug goes through the loop first? The crash goes first, because it
+  already tells us where it broke.
 
 ---
 
@@ -695,24 +765,28 @@ A five-step recipe:
 1. Find the fact. "A silent bug finishes the run and prints a wrong total."
 2. Add the ground. What does the viewer need to know first? (We are listing
    ways a script goes wrong; this is the second.)
-   "The second way is sneakier."
+   "The second way is quieter, and it costs more."
 3. Show it. Walk through what happens, in order, in short sentences.
-   "The script runs all the way through with no errors and gives you a total."
-4. Land it. Set up the false impression, then the twist.
-   "It looks perfectly fine. But the total is wrong!"
+   "The script runs to the end and prints a total of one thousand two
+   hundred and fifty dollars."
+4. Land it with the cause. Ask the viewer’s question and answer it at once.
+   "Is that total right? The script counted every Food row twice, so it is
+   eighty dollars too high."
 5. Give the reason it matters.
-   "And unless you go looking, you’d never notice."
+   "Nothing in the output warns us, so the quiet bug is the one that ends up
+   in the report."
 
-More before-and-after pairs:
+More before-and-after pairs (the human column is the narration; cut it into
+lines of 70 characters or fewer):
 
-| Robotic (old)                                                    | Human (new)                                                                                                                                                                                                                                             |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A crash stops the run with an error, so you notice it at once.   | Now, when a script like this goes wrong, it usually goes wrong in one of two ways. The first is the loud way. The script crashes, stops halfway, and throws red error text at you. Annoying? Sure. But at least you know for sure that something broke. |
-| So use one loop for every bug, and start the loop with a run.    | The good news is that you don’t need a different trick for each one. You can use the same simple loop every time. And it always starts in the same place, you run the script and see what actually happens.                                            |
-| Explain: the agent says why, before anyone touches the code.     | Then, and this is the step people love to skip, you ask the agent to explain why it went wrong. You don’t ask for a fix yet, just an explanation. Once you understand the cause, you’ll be able to tell whether a fix makes sense.                    |
-| Fix: the agent proposes the smallest change it can make.         | Now you ask the agent for a fix, and specifically for the smallest change that solves it. A small change is easy to check. A big one can hide surprises.                                                                                                |
-| Run again: the fix counts only when the output is right.         | Finally, you run the script again. This is the part that really matters: a fix doesn’t count because it looks right. It counts when the output is right. If it isn’t, you just go around the loop one more time.                                      |
-| Read from the bottom: the last line names the error, ValueError. | Here’s the trick: don’t read it from the top. Jump straight to the last line. That’s where Python tells you what kind of error it hit. Here it’s a ValueError, which basically means ‘I got a value I couldn’t handle.’                          |
+| Robotic (old)                                                    | Human (new)                                                                                                                                                                                                                 |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A crash stops the run with an error, so you notice it at once.   | When a script like Emma’s goes wrong, it usually goes wrong in one of two ways. The first way is loud: the script crashes halfway and prints red error text. That is annoying, but at least we know that something broke. |
+| So use one loop for every bug, and start the loop with a run.    | The good news is that one habit handles both bugs, and it is the same short loop every time. It always starts in the same place: we run the script and see what actually happens.                                       |
+| Explain: the agent says why, before anyone touches the code.     | The step people love to skip comes next, so we ask the agent to explain why it went wrong. We ask for an explanation and no fix yet. Once we understand the cause, we can tell whether a fix makes sense.               |
+| Fix: the agent proposes the smallest change it can make.         | Now we ask the agent for a fix, and specifically for the smallest change that solves it. A small change is easy to check. A big one can hide surprises.                                                                 |
+| Run again: the fix counts only when the output is right.         | The last step is the one that decides whether the fix counts. We run the script again, and a fix counts only when the output is right. If it is still wrong, we go around the loop one more time.                       |
+| Read from the bottom: the last line names the error, ValueError. | When the script crashes, Python prints a block of red text, and the last line names the kind of error it hit. Here it’s a ValueError, which means the script got a value it couldn’t handle.                             |
 
 ---
 
@@ -720,19 +794,20 @@ More before-and-after pairs:
 
 - **Friendly words, robotic shape.** Adding "So," and "Now," to bare facts
   does not help. Check for the ground and the reason.
-- **Overloaded charm.** Three jokes, two signposts and an exclamation in one
-  scene. Each technique at most once per scene.
-- **Hanging questions.** A question mid-scene that is never answered. Answer
-  micro-questions in the same line ("Annoying? Sure.") and save open questions
-  for the scene’s last line.
+- **Overloaded charm.** Three jokes, two flagged points and an exclamation in
+  one scene. Each technique at most once per scene.
+- **Hanging questions.** A question that is never answered, or answered only
+  after more set-up. Answer every question in the same breath, and never
+  leave one open across a scene boundary.
 - **Losing the example.** A line that talks about "a script" in general when
   Emma’s script is right there. Use the example.
 - **Jargon before gloss.** "Read the traceback" before the viewer knows what a
   traceback is.
 - **Narrating the screen.** "As you can see, the card turns red." Say what it
-  means instead: "The script crashes and throws red error text at you."
-- **Lines that outrun the visual.** Long lines need slower animation. A beat
-  that finishes while the voice is still mid-thought leaves the screen dead.
+  means instead: "The script crashes and prints red error text."
+- **Lines that outrun the visual.** Long sentences need slower animation. A
+  beat that finishes while the voice is still mid-thought leaves the screen
+  dead.
 
 ---
 
@@ -741,7 +816,9 @@ More before-and-after pairs:
 ### Rule 25. Line duration
 
 Line duration = the longer of (a) words / 2.4 + 0.3 s and (b) the time the
-visual needs to complete.
+visual needs to complete. Two point four words a second is the subtitle
+timing floor; 170 words a minute is the planning and runtime figure
+(`writing.md`, "Spoken forms").
 
 ### Rule 26. Budget for conversational length
 
@@ -773,131 +850,132 @@ Use typographic quotes and apostrophes. Avoid symbols the font may not have
 
 - No em or en dashes. Use a comma, a full stop or "and".
 - Active voice.
-- No evaluative filler (impressive, powerful, robust, seamless).
-- Exclamation marks only on a twist line, at most once per scene.
-- Question marks on real questions and on micro-questions answered at once.
+- No evaluative filler (impressive, powerful, robust, seamless, innovative;
+  the full list is in `writing.md`).
+- Exclamation marks: at most one per scene, and only where a person would
+  really raise their voice.
+- Every question is answered in the same breath.
 
 ### Rule 31. Grounding is not throat-clearing
 
-A grounding line earns its place by naming the example, the stakes or the
-question.
+A grounding sentence earns its place by naming the example, the stakes or the
+thought it continues.
 
-- Passes: "Let’s start with something simple. Emma has a small script that
-  adds up everything she spent in November."
+- Passes: "Emma has a small script that reads her expenses file and adds up
+  what she spent in November."
 - Fails: "In this video, we’re going to talk about bugs."
 
-### Rule 32. Contrast only when it is the lesson
+### Rule 32. No contrast constructions
 
-A "not X, but Y" contrast is allowed when the contrast is the point being
-taught, and at most once per scene.
+"Not X, but Y", "isn’t X, it’s Y" and "not just X" are banned in narration,
+even when the contrast is the lesson (`writing.md`, "No contrastive
+constructions"; the checker fails them). State what the thing is.
 
-- Allowed: "a fix doesn’t count because it looks right. It counts when the
-  output is right."
-- Not needed: "This isn’t hard, it’s simple." Just say "It’s simple."
+- Instead of "a fix doesn’t count because it looks right. It counts when the
+  output is right", write "A fix counts when the output is right, however
+  tidy the change looked."
+- Instead of "This isn’t hard, it’s simple", write "It’s simple."
 
-### Rule 33. Spoken text has no symbols
+### Rule 33. Spoken text has no symbols or digits
 
-Write "400,000 dollars", "28 percent". Spell numbers the way a person says
-them if the voice might stumble ("twelve fifty point five oh" if a voice reads
-1250.50 badly). Symbols are fine on screen.
+Write numbers the way a person says them: "four hundred thousand dollars",
+"twenty-eight percent", "one thousand two hundred and fifty dollars and fifty
+cents" (`writing.md`, "Spoken forms"). Digits and symbols are fine on screen.
 
 ---
 
 ## PROCESS
 
 1. Draft the scene order and the hand-off between each pair of scenes: what
-   question does each scene end on, and how does the next one answer it?
+   thought does each scene end on, and how does the next one carry it on?
 2. For each scene, note its four moves (ground, deliver, show, follow up)
-   before writing any line.
-3. Write the lines against the principles above.
+   before writing any sentence.
+3. Write the narration against the principles above, then cut it into lines.
 4. Read the whole script aloud once, start to finish, at speaking pace.
 5. Self-check, and fix before output:
-   - Every scene grounds before it delivers, and ends on a recap or a question.
+   - Every scene grounds before it delivers, and ends on a recap that carries
+     the thought forward.
    - Every step has a reason.
-   - Every cue has a "move"; each scene runs ground, then deliver and show,
-     then follow.
    - Every scene teaches like a teacher: it introduces, explains with a
      reason, shows a real example and follows up; nothing is padded to reach
-     a length. Every cue is 60 words or fewer; the segment is within the
-     profile's cap. Sentences are mostly under 15 words.
-   - `check_humanized.py` reports no ERROR.
-   - Every subtitle frame is 70 characters or fewer.
-   - No scene starts cold; each opens by answering the previous scene’s last line.
+     a length. The segment is within the profile's cap. Sentences average
+     about fifteen words.
+   - The check reports no ERROR.
+   - Every line is 70 characters or fewer.
+   - No scene starts cold; each opens with a full sentence that continues the
+     previous scene’s last thought.
    - No line opens with "Label:"; steps are spoken as sentences.
    - Every term gets a plain-words gloss where it first appears.
-   - Reactions, signposts, twists and exclamations: at most one each per scene.
-   - Micro-questions are answered in the same line.
+   - Reactions, flagged points and exclamations: at most one each per scene.
+   - Every question is answered in the same breath.
    - The motif word appears in the first scene and the last scene.
-   - There are no meta-commentary phrases.
+   - There are no meta-commentary phrases and nothing directs the eye.
    - The same example is used throughout.
    - Repeated steps share the same rhythm, with varied connectors.
    - Each line has one visual beat listed.
-6. Output the script in the requested format, followed by the beat list.
+6. Output the script in the requested format, with a beat on every line.
 
 ---
 
 ## How this maps onto this skill
 
-**Inputs.** Take them from the user’s request. The ones that change the script most are the audience, the running example
-and the single idea per scene. If the request does not give a running example or the audience, ask for those two
-(and only those) before writing. Do not ask for the rest: pick sensible values.
+**Inputs.** They come from the profile (audience, region, voice) and the
+segment plan (topic, running example, the single idea per scene). Nobody
+answers questions during a run: where the plan is silent, pick sensible values
+and record the choice as a plan deviation in the report.
 
-**Output format** is `script.json` (see SKILL.md). Where the principles say:
+**Output format** is the segment spec, which the build turns into
+`segment/scenes/script.json` (see `prompts/segment_agent.md` and
+`templates/segment-spec.md`). Where the principles say:
 
 | Principle                  | Where it lands in `script.json`                                                                                                                                                                                                  |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Output `{id, text, dur}` | every cue has `id`, `text` and `dur` (seconds, rule 25)                                                                                                                                                                      |
+| Output `{id, text, dur}` | every cue has `id`, `text`, `beat` and `dur` (seconds, rule 25)                                                                                                                                                              |
 | Beat list (4)              | every cue also has `"beat": "what appears / moves / changes"`. The player ignores it; it is the contract between this script and `scenes.js`: the animation code anchors that beat to this line with `h.seg(lineIndex, ...)` |
-| Scene shape (1, Part 0)    | required `"move"` on every cue: `ground`, `deliver`, `show` or `follow`. The player ignores it; `check_humanized.py` checks the order                                                                                  |
 | Motif (23)                 | top-level `"motif": "<one word>"`; `backend/engine/check_script.py` checks it is in the first and last scene                                                                                                                          |
 | Taglines (24)              | each scene’s `tagline` reuses the narration’s key words; it never repeats the `title`                                                                                                                                        |
 | `dur` (25, 26)           | `dur` = max(words / 2.4 + 0.3, seconds the beat needs), x1.3 to 1.5 in dense scenes. Round up to 0.1 s. It is a floor: never write a `dur` below words / 2.4 + 0.3                                                             |
 | Pacing (27, 28)            | already built into the player: 0.5 s before and 1.0 s after each scene, a pause after every voiced line (longer at a sentence end), final state held. In `scenes.js`, fade the old text fully out before the new one fades in    |
-| Subtitles (6)              | the `.srt` is separate and never burned in; a long line is split into frames of 70 characters at most, at sentence or clause breaks                                                                                              |
+| Subtitles (6)              | the `.srt` is separate and never burned in; every cue is one subtitle line of 70 characters at most, cut at sentence or clause breaks                                                                                            |
 | Typography (29)            | write ’ “ ” in `text`, `title` and `tagline`, and in labels inside `scenes.js`                                                                                                                                          |
 
-**Line length and the checker.** `check_script.py` was written for the old one-line, 70-character rule, and it is the
-reason earlier runs cut every line back to one short sentence. Under this brief the 70-character limit applies to
-subtitle frames only. Ignore every line-length or character-count message from `check_script.py`; never shorten a line
-because of it. `check_humanized.py` is the length gate.
+**Line length and the checker.** `check_script.py` fails any line over 70
+characters. When a sentence is longer, cut it into two or more lines at a
+clause break; never shorten the sentence to make it fit.
 
 **Voice-over interaction.** When the user exports with a voice-over, each line lasts as long as its own voice clip
 (the voice decides the timing), so `dur` is replaced by the real voice length. The text of a line is what gets spoken,
 so write it to be read aloud (rule 33).
 
-**Run the checks before building.** First `python check_humanized.py project/script.json`: fix every ERROR by adding
-what is missing, never by deleting cues. Then `python backend/engine/check_script.py project --review`, which enforces rules 17,
-21 and 22 (connector opener), 23, 25 and 29 and the beat requirement: fix its ERRORs except line-length ones (see above). Then read the script aloud once for what a
-machine cannot check: the four moves in every scene, a reason for every step, plain-words glosses, one example
-throughout, a shared rhythm for repeated steps, and whether the last line of each scene really opens the gap the next
-scene answers.
+**Run the checks before building.** Run `python backend/engine/check_animate.py <segment> --review` (the `check`
+action in a run). It applies the narration rules of `writing.md` and `narration-style.md` to each scene and runs
+`backend/engine/check_script.py` over the subtitle lines, which enforces rules 17, 23, 25 and 29, line length, the
+beat requirement and the logic flow. Fix every ERROR. Then read the script aloud once for what a machine cannot check:
+the four moves in every scene, a reason for every step, plain-words glosses, one example throughout, a shared rhythm
+for repeated steps, and whether the first sentence of each scene really continues the thought the last one ended on.
 
-**Connector variety.** `Yes:` is reserved for a closing line that is a yes/no question and is used at most twice; no
-other opener starts more than two scenes; consecutive scenes never share an opener. Vary among `Now`, `Next,`, `First,`,
-`Then`, `In practice,`, `Finally,`, `So`, `But`, `That is why`, `The good news is`, `Let’s start with`. Closing questions
-vary too. `check_script.py` warns on all of this.
+**Opener variety.** No two scenes open with the same five words (an error). `check_script.py` warns when `Yes:` opens
+more than two scenes, when any connector opens more than two scenes, and when two scenes in a row open with the same
+connector. A connector is never required: the first sentence of a scene is a complete sentence of eight words or more.
 
 **Logic flow.** A script must make sense when read in order, not only pass the line rules. An answer needs the question it
 answers: `Yes`, `No`, `Correct` and `Exactly` open a line only right after a yes/no question (`Can...?`, `Does...?`, `Is...?`),
-never after a statement and never after a what/why/how question. `Because` answers a why-question. An open question gets
-one answer, in the next line; two open questions in a row leave the first unanswered; the video does not end on a question
-nobody answers. A micro-question answered inside the same line ("Annoying? Sure.") is not an open question. The video
-itself cannot open with a connector (`So`, `But`, `Yes:`), because nothing came before it, and does not open with `It` or
-`This` before the thing is named. Nothing is used (a term, a number, a name) before the video introduces it. `First`,
-`Second`, `Third` run in order, and `Finally,` comes near the end. Run the checker and a read-through in the **review
-loop** (SKILL.md): check, read the `--review` flow sheet, fix, check again, until one round finds nothing (five rounds at
-most).
+never after a statement and never after a what/why/how question. `Because` answers a why-question. A question gets
+one answer, in the next sentence; two questions in a row leave the first unanswered; the video does not end on a question
+nobody answers. The video itself cannot open with a connector (`So`, `But`, `Yes:`), because nothing came before it, and
+does not open with `It` or `This` before the thing is named. Nothing is used (a term, a number, a name) before the video
+introduces it. `First`, `Second`, `Third` run in order, and `Finally,` comes near the end. Run the checker and a
+read-through in the review loop (`prompts/segment_agent.md`): check, read the `--review` flow sheet, fix, check again,
+until one round finds nothing (five rounds at most).
 
-**Writing style.** The team writing style guide, `references/subtitle-writing.md`, applies to every title, tagline,
-subtitle line and on-screen label. Where it conflicts with this brief, this brief wins on five points: Part 0 (length and shape) wins outright, lines may hold up
-to five short sentences (rule 3), a grounding line is not throat-clearing (rule 31), a "not X, but Y" contrast is allowed
-once per scene when it is the lesson (rule 32), and one exclamation mark per scene is allowed on a twist (rule 30).
+**Writing style.** `references/writing.md` and `references/narration-style.md` apply to every title, tagline, subtitle
+line and on-screen label. This file adds no exceptions to them (Part 0, "Precedence").
 
 **Lessons from use.**
 
-- *Region first.* Currency, units, spelling, names, local rules and paperwork are part of the example. Ask or state the
-  inferred region before drafting; changing it later means rewriting lines, labels and numbers together.
-- *Numbers are computed.* Work the example out in code so the twist is real, and reuse the exact figures in narration,
+- *Region first.* Currency, units, spelling, names, local rules and paperwork are part of the example. Take the region
+  from the profile and the plan before drafting; changing it later means rewriting lines, labels and numbers together.
+- *Numbers are computed.* Work the example out in code so the surprise is real, and reuse the exact figures in narration,
   labels and bar lengths.
 - *One vocabulary.* Narration, on-screen labels and taglines use the same words; a recurring step set (Run, Read,
   Explain, Fix, Review) keeps one rhythm, and a new label usually belongs under an existing one.

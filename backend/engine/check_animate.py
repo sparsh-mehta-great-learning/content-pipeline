@@ -5,11 +5,12 @@ check_animate.py: verify an animated segment before a human looks at it.
     python check_animate.py module5/animated-video/segment2            # JSON report, exit 1 on any error
     python check_animate.py module5/animated-video/segment2 --review   # also print the subtitle flow sheet
 
-Runs four families of checks on segment{N}/segment{N}.yaml and segment{N}/scenes/. Limits come from the spec's
+Runs five families of checks on segment{N}/segment{N}.yaml and segment{N}/scenes/. Limits come from the spec's
 profile (profiles/<name>/profile.yaml, `limits`); the numbers below are the defaults.
 
 1. Frame (references/segment-planning.md, "The segment frame"): scene 1 `cover`, scene 2 `agenda`, the last scene
-   `summary`, or in the final segment `summary`, the module close (`close`), then `landing`; at most the profile's content scenes.
+   `summary`, or in the final segment `summary`, the module close (`close`), then `landing`; at most the profile's
+   content scenes (the cover counts; segment 1's module objectives `list` does not).
 2. Narration, per scene (references/writing.md, plus the profile's rule packs):
    ERROR  em/en dash, contrastive construction, evaluative filler, hands-on in narration, a production artefact,
           a generic source reference, arc vocabulary, a numbered segment, eye-direction, a rule-pack hit (also in
@@ -24,7 +25,14 @@ profile (profiles/<name>/profile.yaml, `limits`); the numbers below are the defa
 3. Subtitles (backend/engine/check_script.py over scenes/script.json): line length, timing, straight quotes,
    dashes, contrast, filler, logic flow of answers and questions. Its ERRORs are errors here. Its connector-variety
    WARNs stay warnings: narration opens scenes per references/writing.md, "Narration: openers".
-4. The build: script.json in step with the yaml (rerun build_scenes.py if not), every line has a beat, scenes.js
+4. Storyline and screen text (references/narrative-arc.md, "The storyline"; references/scene-design.md, "No stale
+   text"):
+   ERROR  no `storyline` in the spec; template or placeholder text left in narration or on screen ({braces}, TODO,
+          TBD, lorem ipsum, placeholder, XXX)
+   WARN   a story scene (cover, teaching scenes, summary) whose narration names none of the storyline's anchors; an
+          on-screen label none of whose words the scene's narration says; segment 1's cover does not say in one
+          sentence what the learner already knows, when the spec or profile names prerequisites
+5. The build: script.json in step with the yaml (rerun build_scenes.py if not), every line has a beat, scenes.js
    defines every scene and no stub is left, Segment{N}_video.html newer than scenes.js and script.json.
 
 The visual checks (overlaps, bounds, scene errors at runtime) are backend/engine/verify.py; run them too.
@@ -43,6 +51,46 @@ from narrationrules import (ARC, GENERIC_SOURCE, HANDS_ON, PRODUCTION, SEGMENT_N
 from textrules import CONTRASTIVE, EVALUATIVE, scan_deixis, scan_self_correction, straight, voice_counts  # noqa: E402
 
 SHORT = ("agenda", "summary", "landing", "list", "close")
+NOT_STORY = ("agenda", "list", "close", "three_column", "landing")   # frame scenes; every other scene carries the story
+PLACEHOLDER = re.compile(r"\{[^{}]*\}|\bTODO\b|\bTBD\b|lorem ipsum|\bplaceholder\b|\bXXX\b|\?\?\?", re.I)
+STOP = set("the and for with from into that this what when then than they them their there here have has"
+           " about over under your ours each every only just more most less very also does done will would".split())
+
+
+def _stems(text):
+    return {w[:5] for w in re.findall(r"[a-z]+", straight(text).lower()) if len(w) >= 4 and w not in STOP}
+
+
+def story_checks(spec, errors, warnings):
+    """One story through the whole video; no stale or unexplained text; segment 1 builds on the prerequisites."""
+    slides = spec["slides"]
+    st = spec.get("storyline")
+    if not st:
+        errors.append("spec has no `storyline` (follows, situation, anchors): the video tells one story from the cover to "
+                      "the summary (references/narrative-arc.md, \"The storyline\")")
+    else:
+        anchors = [a.lower() for a in st["anchors"]]
+        for i, s in enumerate(slides, 1):
+            low = straight(s["narration"]).lower()
+            if s["layout"] not in NOT_STORY and not any(re.search(rf"\b{re.escape(a)}", low) for a in anchors):
+                warnings.append(f"scene {i} ({s['layout']}): the storyline drops out; the narration names none of "
+                                f"{', '.join(st['anchors'])}. Tie the scene's point back to the story")
+    for i, s in enumerate(slides, 1):
+        for where, text in (("narration", s["narration"]), ("on-screen text", B.slide_text(s))):
+            m = PLACEHOLDER.search(text)
+            if m:
+                errors.append(f"scene {i} {where}: template or placeholder text left in: \"{m.group(0)}\"")
+        said = _stems(s["narration"])
+        for lab in s.get("labels") or []:
+            words = _stems(lab)
+            if words and not re.search(r"\d", lab) and not words & said:
+                warnings.append(f"scene {i} label \"{lab}\": the narration never says it; on-screen text uses the "
+                                "narration's own words, or it goes")
+    pre = (spec.get("prerequisites") or spec["_profile"].get("prerequisites") or "").strip()
+    if pre and spec["segment"] == 1 and slides and slides[0]["layout"] == "cover":
+        if not re.search(r"\balready\b", straight(slides[0]["narration"]).lower()):
+            warnings.append("scene 1: segment 1's cover does not say what the learner already knows (one sentence, e.g. "
+                            "\"We already know how an agent plans its steps and calls its tools, so ...\"), then moves on")
 CLOSES = ("close", "three_column")      # three_column: the module close of a segment converted from slides
 
 
@@ -70,7 +118,8 @@ def frame_checks(spec, errors):
             errors.append(f"frame: scene {k} is a `summary`; one summary per segment, at its end")
         if lay == "landing" and k != len(lays):
             errors.append(f"frame: scene {k} is a `landing`; only the module's last scene is")
-    content = len(lays) - 2 - (2 if final else 0)      # the cover counts; agenda, summary, close and landing do not
+    # the cover counts; agenda, summary, close, landing and segment 1's module objectives `list` do not
+    content = len(lays) - 2 - (2 if final else 0) - lays.count("list")
     if content > cap:
         errors.append(f"frame: {content} content scenes (cover included); the cap is {cap}")
 
@@ -218,6 +267,11 @@ def build_checks(spec, folder, proj, errors, warnings):
     stubs = re.findall(r"SCENES\.(\w+) = \{ build\(h\) \{ return \{\}; \}, update\(h, s\) \{ \} \};", src)
     if stubs:
         errors.append(f"scenes.js still has {len(stubs)} stub scene(s): {', '.join(stubs[:8])}")
+    for lit in re.findall(r"(['\"`])((?:(?!\1).){1,200})\1", src):
+        m = PLACEHOLDER.search(lit[1]) if not lit[1].lstrip().startswith(("#", "M", "url(")) else None
+        if m and not re.fullmatch(r"\$?\{[\w.]+\}", m.group(0)):
+            errors.append(f"scenes.js shows template or placeholder text: \"{lit[1][:60]}\"")
+            break
     if "Date.now" in src or "requestAnimationFrame" in src or "setTimeout" in src:
         errors.append("scenes.js uses Date.now / requestAnimationFrame / setTimeout; update() must be a pure function of h.t")
     vf = proj / "voice.json"
@@ -254,6 +308,7 @@ def main():
     errors, warnings = [], []
     frame_checks(spec, errors)
     words = narration_checks(spec, errors, warnings)
+    story_checks(spec, errors, warnings)
     script = build_checks(spec, folder, proj, errors, warnings)
     sheet = subtitle_checks(proj, errors, warnings, review) if script else []
     wpm = spec["_profile"]["limits"]["wpm"]

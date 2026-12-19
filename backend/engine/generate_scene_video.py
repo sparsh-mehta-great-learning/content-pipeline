@@ -144,11 +144,11 @@ def openai_client():
     return OpenAI()
 
 
-def tts_scene(client, text, instructions, out_raw):
+def tts_scene(client, text, instructions, out_raw, voice=VOICE):
     for attempt in range(4):
         try:
             with client.audio.speech.with_streaming_response.create(
-                    model=TTS_MODEL, voice=VOICE, input=text, instructions=instructions, response_format="wav") as r:
+                    model=TTS_MODEL, voice=voice, input=text, instructions=instructions, response_format="wav") as r:
                 r.stream_to_file(str(out_raw))
             return
         except Exception as e:                             # network, 429, 5xx
@@ -283,7 +283,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("segment", nargs="?", help="segment folder, e.g. module5/animated-video/segment2")
     ap.add_argument("--engine", choices=["edge", "openai"], default="edge", help="voice engine (default: edge, free)")
-    ap.add_argument("--voice", help=f"Edge voice (default: the spec's edge_voice, else {EDGE_VOICE})")
+    ap.add_argument("--voice", help=f"voice name. Edge default: the spec's edge_voice, else {EDGE_VOICE}; OpenAI default: {VOICE}")
     ap.add_argument("--rate", help="Edge speaking rate, e.g. -5%% or +10%% (default: the spec's edge_rate, else " + EDGE_RATE.replace("%", "%%") + ")")
     ap.add_argument("--list-voices", metavar="PREFIX", help="list Edge voices starting with PREFIX (e.g. en-) and exit")
     ap.add_argument("--clean", action="store_true", help="discard cached voice and renders")
@@ -317,11 +317,12 @@ def main():
     instructions = TONE_INSTRUCTIONS + (" Voice notes: " + notes if notes else "")
     client = openai_client() if engine == "openai" else None
     edge_voice = a.voice or script.get("edge_voice") or EDGE_VOICE
+    openai_voice = a.voice or VOICE
     a.rate = a.rate or script.get("edge_rate") or EDGE_RATE
     if rate_problem(a.rate):
         sys.exit(f"--rate / edge_rate: {rate_problem(a.rate)}")
     log(f"voice: {engine}" + (f" ({edge_voice}, rate {a.rate})" if engine == "edge"
-                              else f" ({TTS_MODEL}, {VOICE})" if engine == "openai" else ""))
+                              else f" ({TTS_MODEL}, {openai_voice})" if engine == "openai" else ""))
 
     # 1-3: voice per scene, align, new line lengths
     scene_audio = []
@@ -333,7 +334,7 @@ def main():
             continue
         if engine == "openai" and len(text) > MAX_INPUT:          # edge-tts splits long text itself
             sys.exit(f"scene {si} is {len(text)} characters spoken; the TTS limit is {MAX_INPUT}. Split the slide.")
-        vkey = [edge_voice, a.rate] if engine == "edge" else [TTS_MODEL, VOICE, instructions] if engine == "openai" else []
+        vkey = [edge_voice, a.rate] if engine == "edge" else [TTS_MODEL, openai_voice, instructions] if engine == "openai" else []
         key = hashlib.sha256(json.dumps([engine, vkey, text]).encode()).hexdigest()[:16]
         wav, wj = voice_dir / f"scene{si:02d}-{key}.wav", voice_dir / f"scene{si:02d}-{key}.words.json"
         if not (wav.is_file() and wj.is_file()):
@@ -348,7 +349,7 @@ def main():
                 wj.write_text(json.dumps(words), encoding="utf-8")
             else:
                 raw = voice_dir / f"scene{si:02d}-{key}.raw.wav"
-                tts_scene(client, text, instructions, raw)
+                tts_scene(client, text, instructions, raw, openai_voice)
                 to_wav(ffmpeg, raw, wav)
                 raw.unlink(missing_ok=True)
                 wj.write_text(json.dumps(whisper_words(client, wav)), encoding="utf-8")

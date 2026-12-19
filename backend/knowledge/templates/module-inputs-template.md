@@ -12,6 +12,12 @@ This file is the source of truth for the run. The plan follows it, never the she
 
 {UNIT NAME}
 
+## Prerequisites
+
+{Optional: what learners already know before this unit (earlier units, a course they completed), one line each. The videos build on it and never re-teach it; segment 1 says it in one sentence. Delete the section when the profile's `prerequisites` already covers it.}
+
+- {what the learner already knows}
+
 ## Learning outcomes
 
 {One line each, numbered "1 - ". Each names something a learner can do or say afterwards, concrete enough to check. Every outcome is taught in a video or carried by a named deferred item.}

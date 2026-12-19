@@ -22,23 +22,34 @@ avatar PIP. `build_scenes.py` adds both whenever `segment{N}/intro_outro/` holds
 
 ### 1. Shared by both
 
-1. **Reusable in any order.** No pointer to another video: no "next", "up next", "in the previous video", no named
-   follow-up. Each video can sit anywhere in any course. *(checker: ERROR)*
-2. **Thirty seconds.** 65 to 88 spoken words at the pipeline's pace (Edge voice at its natural pace, about 170 words a minute with pauses).
-   *(checker: WARN outside the range)*
-3. **`references/writing.md` applies in full.** We-voice, with "you" at most twice and never as an instruction; no dashes;
-   no digits (numbers spelled as spoken); no contrastive constructions ("not X but Y"); no evaluative filler; active
-   voice; short declarative sentences; stakes told as a cost or a risk. *(checker: ERROR or WARN for each)*
+1. **Reusable in any order.** This applies to the intro and outro text only: neither points to another video: no
+   "next", "up next", "in the previous video", no named follow-up, so the intro and outro can sit in front of and
+   behind the video wherever it is placed. The segment's own narration still ends on its one-clause hand-off to the
+   next segment (`writing.md`, "Hand-offs"), because segments in a module play in order. *(checker: ERROR)*
+2. **Thirty seconds.** 65 to 88 spoken words at the pipeline's pace. 170 words a minute (Edge voice at its natural
+   pace, with pauses) is the planning and runtime figure; 2.4 words a second is only the subtitle timing floor
+   (`writing.md`, "Spoken forms"). *(checker: WARN outside the range)*
+3. **`references/writing.md` and `narration-style.md` apply in full.** We-voice, with "you" at most twice and never as
+   an instruction; no dashes; no digits (numbers spelled as spoken); no contrastive constructions ("not X but Y"); no
+   evaluative filler; active voice; short declarative sentences; stakes told as a cost or a risk. The checker runs the
+   same scans on the intro script and the outro voice-over. ERROR: a dash, a digit, a pointer to another video,
+   evaluative filler, a contrastive construction, a line that directs the eye, meta-commentary ("we can see", "as
+   shown"), production or source vocabulary, a numbered segment, first person singular, a machine word ("leverage",
+   "delve") or a generated-sounding phrase ("here's the thing"). WARN: the word count, "you" or "your" more than
+   twice, no "we", likely passive voice, sentences averaging over twenty-four or under nine words, a vocal filler, and
+   the intro and outro stock phrases below. "You" as an instruction is not machine-checked: read for it.
 4. **Sound like a person.** The first drafts were rejected as "very AI-ish". The tells we removed, and that the
    checker warns on where it can:
    - the same opener on every video ("Hi, and welcome."): keep the greeting short and go straight into a situation;
    - lists of three everywhere ("fix it, explain it or trust it");
-   - stock set-phrases ("The way through is", "let's dive in", "here's the thing", "unlock", "journey");
+   - stock set-phrases ("The way through is", "let's dive in", "unlock", "journey"; WARN), and the generated
+     phrases in `narration-style.md`, "Banned" ("here's the thing"; ERROR);
    - every outro built on one template and ending on the same line;
-   - tidy, writerly closers. Prefer what someone would say aloud: "That somebody is us." "Annoying, but at least we know."
+   - tidy, writerly closers. Prefer what someone would say aloud: "That somebody is us." "That's annoying, but at least we know."
    Give each video its own shape. Read every script aloud once before it is approved.
-5. **One worked example, named once.** The video's running example (Emma's expense report) appears in the intro to
-   anchor the topic and in the outro as the "known" half of known to unknown. Nowhere else.
+5. **One worked example, named once.** Within the intro and outro, the video's storyline (Emma's expense report;
+   `narrative-arc.md`, "The storyline") appears in the intro to anchor the topic and in the outro as the "known"
+   half of known to unknown, and nowhere else in those two. The segment itself tells it throughout.
 6. **Approve the words before building anything.** Draft all intros and outro scripts as text, show them together,
    revise, and build the slides only after approval.
 
@@ -46,7 +57,7 @@ avatar PIP. `build_scenes.py` adds both whenever `segment{N}/intro_outro/` holds
 
 | Part | Job | Length | Example (Version Control with Git) |
 |---|---|---|---|
-| Hello | A short greeting, nothing more | One sentence | "Hi everyone." |
+| Hello | A short greeting, nothing more, worded differently in each video; it starts with Hi, Hello or Hey (the checker warns otherwise) | One sentence, six words at most | "Hi there." |
 | Why it matters | A concrete situation the learner will meet, and what it costs or risks | 2 to 4 short sentences | "Most of us have a folder like this somewhere: report, report final, report final two, and one called final real. Nobody remembers which one works. Now add a coding agent that can change five files in a few seconds, and it gets messy quickly." |
 | The easy way through | The fix is smaller than it sounds: what the video gives, in plain words, and the example it uses | 2 to 3 sentences | "Version control sorts that out. We keep one folder, Git keeps a history of every change, and we can always go back. It's less work than it sounds, and VS Code already has it built in." |
 
@@ -67,11 +78,13 @@ avatar PIP. `build_scenes.py` adds both whenever `segment{N}/intro_outro/` holds
 Voice-over rules:
 - The first sentence names the subject: eight words or more, no colon, no opening connector or pronoun ("So", "That's",
   "Now", "It"). The video's previous line is not there to refer back to. *(checker: ERROR or WARN)*
-- Do not repeat the main video's closing line ("If you remember one thing...") word for word.
-- Avoid phrases the subtitle checker reads as commentary ("we can see"): say what happens ("Git shows it").
+- Do not repeat the main video's closing line word for word: the outro restates the principles in new sentences.
+- No commentary phrases ("we can see", "as shown"): say what happens ("Git shows it"). *(checker: ERROR)*
 
 On-screen rules (`writing.md`, "On-screen text"):
 - Title "Key principles"; grey tagline = the video's title.
+- **No digits on the cards.** `writing.md` allows digits in on-screen text; the outro cards are the exception: the
+  checker fails a digit or a dash in a card head or body, so spell numbers out there too.
 - Card **head**: a label of 2 to 5 words, no full stop, 30 characters at most.
 - Card **body**: one complete sentence, capital first, full stop last, 75 characters at most. A sentence cannot start
   with a lowercase command, so write "Running git add picks the changes..." rather than "git add picks...".

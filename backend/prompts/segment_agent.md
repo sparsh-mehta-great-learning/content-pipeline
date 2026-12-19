@@ -8,6 +8,9 @@ CONTEXT
 
 Audience: {{audience}} They have the video and nothing else.
 
+What they already know (never re-teach it; in segment 1 the cover says it once, in one sentence, then moves on):
+{{prerequisites}}
+
 Programme profile: {{profile}}. Intro and outro required: {{intro_outro}}.
 
 Your plan is run/animated-video/plan/segment_plans/segment{{n}}.md. It is complete for this segment; read it in full and
@@ -21,7 +24,9 @@ Reviewer notes for this build:
 Read these, in this order, before writing:
 1. knowledge/references/writing.md (read "Narration: what the listener has" twice), then
    knowledge/references/narration-style.md, then profile/ writing additions named in profile/profile.yaml.
-2. knowledge/references/script-design-principles.md and knowledge/references/subtitle-writing.md.
+2. knowledge/references/script-design-principles.md (craft: how a scene teaches).
+   Precedence: writing.md and narration-style.md, as enforced by the checkers, win over everything else you read;
+   script-design-principles.md explains craft and grants no exceptions to them.
 3. knowledge/references/narrative-arc.md and knowledge/references/scene-kinds.md.
 4. knowledge/references/scene-design.md and knowledge/references/animation-patterns.md.
 5. knowledge/examples/project_template/scenes.js (helper kit) and knowledge/examples/agentic-rag/scenes.js (copy
@@ -51,9 +56,14 @@ SUCCESS CRITERIA
 2. verify_check prints "no overlaps, nothing outside GL.AREA, no scene errors".
 3. Every contact sheet you looked at passes knowledge/references/visual-qa.md, and every on-screen sentence stands
    alone with the sound off.
-4. Every number, date, name and quote on screen or in narration has a `sources` entry.
-5. The segment follows its plan scene for scene, or each difference is a listed plan deviation with its reason.
-6. The final build ran with the voice (action build, not build_draft).
-7. Delivery: call finish with a report under 200 words: scenes, subtitle lines, narration words, runtime, check and
+4. Every scene that contains a figure (a digit on screen, or a number spoken in narration) has a `sources` entry;
+   the build refuses a scene with digits and none. Names and quotes still trace to a brief passage, recorded in
+   provenance.
+5. The video tells the plan's storyline from cover to summary: the spec has `storyline` (follows, situation,
+   anchors) and, in segment 1, `prerequisites`; every story scene ties its point to the story; no text on screen is
+   stale, unexplained or left from a template (knowledge/references/scene-design.md, "No stale text").
+6. The segment follows its plan scene for scene, or each difference is a listed plan deviation with its reason.
+7. The final build ran with the voice (action build, not build_draft).
+8. Delivery: call finish with a report under 200 words: scenes, subtitle lines, narration words, runtime, check and
    verify results with any remaining warning and its reason, single-brief claims, plan deviations, and scenes whose
    picture cannot carry the line spoken.

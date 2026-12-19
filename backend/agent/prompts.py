@@ -34,7 +34,7 @@ def profile(name: str) -> dict:
     d = config.PROFILES / name
     data = yaml.safe_load((d / "profile.yaml").read_text(encoding="utf-8")) or {}
     writing = d / (data.get("writing_additions") or "writing.md")
-    research = d / "research-prompt.md"
+    research = d / (data.get("research_prompt") or "research-prompt.md")
     return {
         "settings": data,
         "yaml": (d / "profile.yaml").read_text(encoding="utf-8"),

@@ -166,6 +166,8 @@ class SegmentAgent:
         return prompts.render(
             "segment_agent", n=self.n, title=titles.get(self.n, f"Segment {self.n}"), total=len(titles) or "?",
             profile=self.profile, audience=(prof["settings"].get("audience") or "").strip(),
+            prerequisites=(prof["settings"].get("prerequisites") or "").strip()
+            or "None named in the profile; see the Prerequisites section of run/input/module-inputs.md, if any.",
             intro_outro="yes" if prof["settings"].get("intro_outro") else "no",
             briefs="\n".join(f"- run/research/{b}" for b in briefs) or "- (none)",
             notes=self.notes.strip() or "None: this is the first build.")

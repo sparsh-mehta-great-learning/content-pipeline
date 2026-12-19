@@ -49,7 +49,7 @@ async def same_origin_writes(request: Request, call_next):
 
 # ------------------------------------------------------------------ models
 class Voice(BaseModel):
-    engine: str = Field("edge", pattern="^(edge|openai)$")
+    engine: str | None = Field(None, pattern="^(edge|openai)$")   # None: llm-config voice.default_engine
     voice: str | None = None
     rate: str | None = Field(None, pattern=r"^[+-]\d{1,3}%$")
 

@@ -3,7 +3,7 @@ a profile switches on with `rule_packs` (PACKS below). Taken from ainp-module's 
 """
 import re
 
-from textrules import EYE_OPENER, straight  # noqa: E402
+from textrules import EYE_OPENER, MACHINE_WORDS, straight  # noqa: E402
 
 # The learner has the video and nothing else (writing.md, "Narration: what the listener has").
 SPEECH_VERB = r"(says|said|say|has|have|had|gives|gave|dates|puts|put|reads|states|stated|reports|reported|found|finds|calls|called|could not|cannot|can't|couldn't|marks|notes|noted)"
@@ -134,11 +134,9 @@ def snippet(body, m, pad=12):
 QUOTED = re.compile(r"[\"\u201c][^\"\u201d]{0,300}[\"\u201d]")
 # The narration speaks as "we". A practitioner's own quoted words may say I.
 FIRST_SINGULAR = re.compile(r"\b(I|I'll|I'd|I've|I'm|me|my|mine|myself|let me)\b|\bLet me\b")
-# Words that read as machine-written or as marketing. "harness" and "unlock" are left out on purpose: a harness is a
-# subject this skill teaches. evaluative filler (impressive, seamless, ...) is in textrules.EVALUATIVE.
-BANNED_WORDS = ["leverage", "leveraging", "empower", "delve", "holistic", "synergy", "paradigm", "streamline", "elevate",
-                "unpack", "deep dive", "dive into", "game-changer", "navigate the landscape", "fast-paced world",
-                "in conclusion", "to sum up"]
+# Words that read as machine-written or as marketing: the shared list in textrules.MACHINE_WORDS ("harness" and "unlock"
+# are left out there on purpose). Evaluative filler (impressive, seamless, ...) is textrules.EVALUATIVE.
+BANNED_WORDS = MACHINE_WORDS
 # Phrases that sound generated. ERROR: unambiguous.
 AI_SPEAK = [
     (r"\bhere'?s the (thing|catch|point|trap|part|real)\b|\bhere is the (thing|catch|point|trap|part|real)\b", "here's the thing"),
